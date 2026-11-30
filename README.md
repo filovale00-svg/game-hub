@@ -19,7 +19,7 @@ Poi `git push` e l'altro riceve tutto con `git pull`.
 - `index.html`, `style.css`, `app.js`: il sito
 - `data/`: i contenuti
 - `CLAUDE.md`: le istruzioni che i nostri Claude leggono all'inizio di ogni sessione
-- `docs/PROMPT_AMICO.md`: il messaggio da dare al Claude di chi entra nel progetto
+- `docs/PROMPT_FORNA.md`: il messaggio da dare al Claude di chi entra nel progetto
 - `.env.example`: modello per le chiavi (Steam, Discord), da non caricare mai compilato
 
 ## Pubblicazione

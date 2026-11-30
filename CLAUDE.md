@@ -1,6 +1,6 @@
 # Game Hub
 
-Archivio condiviso di due amici che giocano insieme su Discord: giochi giocati, giochi da provare, offerte, link e immagini. Il progetto è costruito da due persone, ognuna con il proprio Claude Code.
+Archivio condiviso di Filippo e Forna, due amici che giocano insieme su Discord: giochi giocati, giochi da provare, offerte, link e immagini. Il progetto è costruito da due persone, ognuna con il proprio Claude Code.
 
 ## Come è fatto
 - Sito statico: `index.html`, `style.css`, `app.js`. Nessun framework, nessun backend.
