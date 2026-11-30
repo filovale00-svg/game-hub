@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Game Hub</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="top">
+    <h1>Game Hub</h1>
+    <p class="sub">L'archivio dei nostri giochi, delle offerte e dei link</p>
+    <nav id="tabs">
+      <button data-tab="played" class="active">Giocati</button>
+      <button data-tab="wishlist">Da provare</button>
+      <button data-tab="deals">Offerte</button>
+      <button data-tab="archive">Archivio</button>
+    </nav>
+    <input id="search" type="search" placeholder="Cerca per titolo o tag">
+  </header>
+
+  <main id="view"></main>
+
+  <footer>Dati in <code>data/</code>. Per aggiungere qualcosa basta chiedere al proprio Claude.</footer>
+  <script src="app.js"></script>
+</body>
+</html>
