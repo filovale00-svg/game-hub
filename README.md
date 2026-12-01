@@ -21,10 +21,18 @@ che aggiorna l'elenco `data/index.json` e controlla che sia tutto scritto bene. 
 
 I file in `data/steam/` li scrive solo l'importazione automatica da Steam: non vanno modificati a mano.
 
+## Importare i giochi da Steam
+1. Copiare `.env.example` in `.env` (resta solo sul proprio computer) e inserire la chiave Steam e gli account. I profili Steam devono essere pubblici.
+2. Lanciare:
+```
+python3 scripts/import_steam.py
+```
+3. Controllare il sito, poi `git push`.
+
 ## Struttura
 - `index.html`, `style.css`, `app.js`: il sito
 - `data/`: i contenuti (`games/` un file per gioco, `steam/` dati automatici di Steam, `archive/` link e immagini, `deals.json` offerte, `index.json` elenco generato)
-- `scripts/`: script di servizio (`build_index.py`)
+- `scripts/`: script di servizio (`build_index.py` per l'elenco dei file, `import_steam.py` per Steam)
 - `CLAUDE.md`: le istruzioni che i nostri Claude leggono all'inizio di ogni sessione
 - `docs/PROMPT_FORNA.md`: il messaggio da dare al Claude di chi entra nel progetto
 - `.env.example`: modello per le chiavi (Steam, Discord), da non caricare mai compilato

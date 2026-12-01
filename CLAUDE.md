@@ -87,6 +87,14 @@ Lo genera `python3 scripts/build_index.py`. **Va rilanciato ogni volta che si ag
 
 Se si cambia lo schema, aggiornare insieme questa sezione, `app.js` e `scripts/build_index.py`, con una pull request.
 
+## Importare i giochi da Steam
+1. Una volta sola: copiare `.env.example` in `.env` e compilarlo con la chiave Steam (gratuita, da https://steamcommunity.com/dev/apikey) e gli account (`STEAM_ID_FILIPPO`, `STEAM_ID_FORNA`: SteamID64 di 17 cifre o link al profilo). Profilo e "Dettagli dei giochi" devono essere pubblici.
+2. Lanciare `python3 scripts/import_steam.py` (oppure `python3 scripts/import_steam.py filippo` per un solo account).
+3. Lo script scrive `data/steam/<nome>.json` con giochi posseduti, minuti giocati e copertina, poi aggiorna `data/index.json`. Se un profilo è privato o Steam non risponde, avvisa e lascia il file precedente com'era.
+4. Controllare il sito con `python3 -m http.server 8000`, poi commit e push di `data/steam/` e `data/index.json` (sono contenuti, vanno su `main`).
+
+Regole: la chiave sta solo in `.env`, non va mai stampata, scritta in altri file o messa nei messaggi di commit. Prima di ogni commit controllare con `git status` che `.env` non compaia. Se un dato manca, resta `null`: niente ore, prezzi o voti inventati.
+
 ## Regole di lavoro
 - Prima di iniziare, `git pull`. Prima di chiudere, commit chiari in italiano e `git push`.
 - **Contenuti** (aggiungere un gioco, un link, un'offerta): si creano o modificano solo i file in `data/`, direttamente su `main`, mantenendo lo schema qui sopra. Dopo aver aggiunto o tolto un file, lanciare `python3 scripts/build_index.py`. Non toccare il codice per un semplice contenuto.
@@ -107,6 +115,7 @@ Aggiungere qui ogni nuova decisione, con data, in fondo alla tabella. Le discuss
 | 2026-12-01 | Obiettivo finale: pagina leggera installabile su iPhone e Windows, con un bottone che apre direttamente il canale vocale Discord. Webhook Discord in una fase successiva. |
 | 2026-12-01 | Per provare il sito in locale si usa `python3 -m http.server`, non l'apertura diretta di `index.html`. |
 | 2026-12-01 | Dati divisi in un file per gioco (`data/games/`), con i dati automatici di Steam separati (`data/steam/`, uno per account) da voti e note scritti a mano. Voti per persona. Elenco dei file generato da `scripts/build_index.py`. |
+| 2026-12-01 | Importazione Steam con `scripts/import_steam.py`, solo libreria standard di Python. Chiave in `.env`. Copertine dal CDN di Steam (immagine `header.jpg` del gioco). La variabile `STEAM_ID_AMICO` diventa `STEAM_ID_FORNA` (il nome vecchio è ancora accettato). |
 
 ## Cosa vogliamo costruire, in ordine
 1. Archivio base: giochi giocati, da provare, link e immagini (fatto in versione iniziale).
