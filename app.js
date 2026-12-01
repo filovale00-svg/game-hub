@@ -89,7 +89,8 @@ function hours(g) {
 }
 
 function cover(g) {
-  return g.cover ? `<img class="thumb" src="${esc(g.cover)}" alt="${esc(g.title)}" loading="lazy">` : "";
+  // Se la copertina non esiste (succede con alcuni giochi Steam), la nasconde.
+  return g.cover ? `<img class="thumb" src="${esc(g.cover)}" alt="${esc(g.title)}" loading="lazy" onerror="this.remove()">` : "";
 }
 
 const meta = parts => parts.filter(Boolean).join(" · ");
