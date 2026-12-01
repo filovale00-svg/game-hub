@@ -1,0 +1,630 @@
+{
+  "account": "forna",
+  "updatedAt": "2026-12-01T22:29:49Z",
+  "games": [
+    {
+      "appid": 1172470,
+      "name": "Apex Legends",
+      "playtimeMinutes": 205,
+      "cover": "https://cdn.cloudflare.steamstatic.com/steam/apps/1172470/header.jpg"
+    },
+    {
+      "appid": 244210,
+      "name": "Assetto Corsa",
+      "playtimeMinutes": 68,
+      "cover": "https://cdn.cloudflare.steamstatic.com/steam/apps/244210/header.jpg"
+    },
+    {
+      "appid": 805550,
+      "name": "Assetto Corsa Competizione",
+      "playtimeMinutes": 251,
+      "cover": "https://cdn.cloudflare.steamstatic.com/steam/apps/805550/header.jpg"
+    },
+    {
+      "appid": 208650,
+      "name": "Batman™: Arkham Knight",
+      "playtimeMinutes": 1101,
+      "cover": "https://cdn.cloudflare.steamstatic.com/steam/apps/208650/header.jpg"
+    },
+    {
+      "appid": 209000,
+      "name": "Batman™: Arkham Origins",
+      "playtimeMinutes": 0,
+      "cover": "https://cdn.cloudflare.steamstatic.com/steam/apps/209000/header.jpg"
+    },
+    {
+      "appid": 1238840,
+      "name": "Battlefield™ 1",
+      "playtimeMinutes": 753,
+      "cover": "https://cdn.cloudflare.steamstatic.com/steam/apps/1238840/header.jpg"
+    },
+    {
+      "appid": 2807960,
+      "name": "Battlefield™ 6",
+      "playtimeMinutes": 776,
+      "cover": "https://cdn.cloudflare.steamstatic.com/steam/apps/2807960/header.jpg"
+    },
+    {
+      "appid": 475550,
+      "name": "Beholder",
+      "playtimeMinutes": 0,
+      "cover": "https://cdn.cloudflare.steamstatic.com/steam/apps/475550/header.jpg"
+    },
+    {
+      "appid": 582660,
+      "name": "Black Desert",
+      "playtimeMinutes": 0,
+      "cover": "https://cdn.cloudflare.steamstatic.com/steam/apps/582660/header.jpg"
+    },
+    {
+      "appid": 365670,
+      "name": "Blender",
+      "playtimeMinutes": 52,
+      "cover": "https://cdn.cloudflare.steamstatic.com/steam/apps/365670/header.jpg"
+    },
+    {
+      "appid": 2406770,
+      "name": "Bodycam",
+      "playtimeMinutes": 51,
+      "cover": "https://cdn.cloudflare.steamstatic.com/steam/apps/2406770/header.jpg"
+    },
+    {
+      "appid": 291550,
+      "name": "Brawlhalla",
+      "playtimeMinutes": 10920,
+      "cover": "https://cdn.cloudflare.steamstatic.com/steam/apps/291550/header.jpg"
+    },
+    {
+      "appid": 204450,
+      "name": "Call of Juarez Gunslinger",
+      "playtimeMinutes": 0,
+      "cover": "https://cdn.cloudflare.steamstatic.com/steam/apps/204450/header.jpg"
+    },
+    {
+      "appid": 1903340,
+      "name": "Clair Obscur: Expedition 33",
+      "playtimeMinutes": 4705,
+      "cover": "https://cdn.cloudflare.steamstatic.com/steam/apps/1903340/header.jpg"
+    },
+    {
+      "appid": 2281730,
+      "name": "Combat Master",
+      "playtimeMinutes": 513,
+      "cover": "https://cdn.cloudflare.steamstatic.com/steam/apps/2281730/header.jpg"
+    },
+    {
+      "appid": 231430,
+      "name": "Company of Heroes 2",
+      "playtimeMinutes": 0,
+      "cover": "https://cdn.cloudflare.steamstatic.com/steam/apps/231430/header.jpg"
+    },
+    {
+      "appid": 1396240,
+      "name": "Contraband Police: Prologue",
+      "playtimeMinutes": 47,
+      "cover": "https://cdn.cloudflare.steamstatic.com/steam/apps/1396240/header.jpg"
+    },
+    {
+      "appid": 730,
+      "name": "Counter-Strike 2",
+      "playtimeMinutes": 135,
+      "cover": "https://cdn.cloudflare.steamstatic.com/steam/apps/730/header.jpg"
+    },
+    {
+      "appid": 4252340,
+      "name": "CPM 2",
+      "playtimeMinutes": 18,
+      "cover": "https://cdn.cloudflare.steamstatic.com/steam/apps/4252340/header.jpg"
+    },
+    {
+      "appid": 1782210,
+      "name": "Crab Game",
+      "playtimeMinutes": 32,
+      "cover": "https://cdn.cloudflare.steamstatic.com/steam/apps/1782210/header.jpg"
+    },
+    {
+      "appid": 268910,
+      "name": "Cuphead",
+      "playtimeMinutes": 184,
+      "cover": "https://cdn.cloudflare.steamstatic.com/steam/apps/268910/header.jpg"
+    },
+    {
+      "appid": 1091500,
+      "name": "Cyberpunk 2077",
+      "playtimeMinutes": 939,
+      "cover": "https://cdn.cloudflare.steamstatic.com/steam/apps/1091500/header.jpg"
+    },
+    {
+      "appid": 332950,
+      "name": "Dark Deception",
+      "playtimeMinutes": 22,
+      "cover": "https://cdn.cloudflare.steamstatic.com/steam/apps/332950/header.jpg"
+    },
+    {
+      "appid": 744900,
+      "name": "Dead Frontier 2",
+      "playtimeMinutes": 292,
+      "cover": "https://cdn.cloudflare.steamstatic.com/steam/apps/744900/header.jpg"
+    },
+    {
+      "appid": 1085660,
+      "name": "Destiny 2",
+      "playtimeMinutes": 3082,
+      "cover": "https://cdn.cloudflare.steamstatic.com/steam/apps/1085660/header.jpg"
+    },
+    {
+      "appid": 1222140,
+      "name": "Detroit: Become Human",
+      "playtimeMinutes": 0,
+      "cover": "https://cdn.cloudflare.steamstatic.com/steam/apps/1222140/header.jpg"
+    },
+    {
+      "appid": 2592160,
+      "name": "Dispatch",
+      "playtimeMinutes": 449,
+      "cover": "https://cdn.cloudflare.steamstatic.com/steam/apps/2592160/header.jpg"
+    },
+    {
+      "appid": 4331760,
+      "name": "Drawquarium Demo",
+      "playtimeMinutes": 120,
+      "cover": "https://cdn.cloudflare.steamstatic.com/steam/apps/4331760/header.jpg"
+    },
+    {
+      "appid": 5020310,
+      "name": "Dub Together",
+      "playtimeMinutes": 16,
+      "cover": "https://cdn.cloudflare.steamstatic.com/steam/apps/5020310/header.jpg"
+    },
+    {
+      "appid": 3405690,
+      "name": "EA SPORTS FC™ 26",
+      "playtimeMinutes": 8629,
+      "cover": "https://cdn.cloudflare.steamstatic.com/steam/apps/3405690/header.jpg"
+    },
+    {
+      "appid": 4080220,
+      "name": "EA SPORTS FC™ 27",
+      "playtimeMinutes": 1609,
+      "cover": "https://cdn.cloudflare.steamstatic.com/steam/apps/4080220/header.jpg"
+    },
+    {
+      "appid": 996470,
+      "name": "eFootball PES 2020",
+      "playtimeMinutes": 269,
+      "cover": "https://cdn.cloudflare.steamstatic.com/steam/apps/996470/header.jpg"
+    },
+    {
+      "appid": 1665460,
+      "name": "eFootball™",
+      "playtimeMinutes": 206,
+      "cover": "https://cdn.cloudflare.steamstatic.com/steam/apps/1665460/header.jpg"
+    },
+    {
+      "appid": 1301720,
+      "name": "Escape Room - The Sick Colleague",
+      "playtimeMinutes": 112,
+      "cover": "https://cdn.cloudflare.steamstatic.com/steam/apps/1301720/header.jpg"
+    },
+    {
+      "appid": 1134570,
+      "name": "F1 2021",
+      "playtimeMinutes": 4073,
+      "cover": "https://cdn.cloudflare.steamstatic.com/steam/apps/1134570/header.jpg"
+    },
+    {
+      "appid": 1506830,
+      "name": "FIFA 22",
+      "playtimeMinutes": 16720,
+      "cover": "https://cdn.cloudflare.steamstatic.com/steam/apps/1506830/header.jpg"
+    },
+    {
+      "appid": 1826570,
+      "name": "First Class Escape 2: Head in the Clouds",
+      "playtimeMinutes": 653,
+      "cover": "https://cdn.cloudflare.steamstatic.com/steam/apps/1826570/header.jpg"
+    },
+    {
+      "appid": 1915380,
+      "name": "Garden Life: A Cozy Simulator",
+      "playtimeMinutes": 25,
+      "cover": "https://cdn.cloudflare.steamstatic.com/steam/apps/1915380/header.jpg"
+    },
+    {
+      "appid": 5066010,
+      "name": "Here Comes the Horde",
+      "playtimeMinutes": 264,
+      "cover": "https://cdn.cloudflare.steamstatic.com/steam/apps/5066010/header.jpg"
+    },
+    {
+      "appid": 1583230,
+      "name": "High On Life",
+      "playtimeMinutes": 0,
+      "cover": "https://cdn.cloudflare.steamstatic.com/steam/apps/1583230/header.jpg"
+    },
+    {
+      "appid": 374280,
+      "name": "Hired Ops",
+      "playtimeMinutes": 80,
+      "cover": "https://cdn.cloudflare.steamstatic.com/steam/apps/374280/header.jpg"
+    },
+    {
+      "appid": 613100,
+      "name": "House Flipper",
+      "playtimeMinutes": 200,
+      "cover": "https://cdn.cloudflare.steamstatic.com/steam/apps/613100/header.jpg"
+    },
+    {
+      "appid": 3934270,
+      "name": "How Many Dudes?",
+      "playtimeMinutes": 203,
+      "cover": "https://cdn.cloudflare.steamstatic.com/steam/apps/3934270/header.jpg"
+    },
+    {
+      "appid": 3326230,
+      "name": "Hozy",
+      "playtimeMinutes": 402,
+      "cover": "https://cdn.cloudflare.steamstatic.com/steam/apps/3326230/header.jpg"
+    },
+    {
+      "appid": 783770,
+      "name": "Ironsight",
+      "playtimeMinutes": 856,
+      "cover": "https://cdn.cloudflare.steamstatic.com/steam/apps/783770/header.jpg"
+    },
+    {
+      "appid": 1977170,
+      "name": "Jusant",
+      "playtimeMinutes": 32,
+      "cover": "https://cdn.cloudflare.steamstatic.com/steam/apps/1977170/header.jpg"
+    },
+    {
+      "appid": 424840,
+      "name": "Little Nightmares",
+      "playtimeMinutes": 0,
+      "cover": "https://cdn.cloudflare.steamstatic.com/steam/apps/424840/header.jpg"
+    },
+    {
+      "appid": 2149010,
+      "name": "Little Nightmares Enhanced Edition",
+      "playtimeMinutes": 0,
+      "cover": "https://cdn.cloudflare.steamstatic.com/steam/apps/2149010/header.jpg"
+    },
+    {
+      "appid": 1817070,
+      "name": "Marvel’s Spider-Man Remastered",
+      "playtimeMinutes": 423,
+      "cover": "https://cdn.cloudflare.steamstatic.com/steam/apps/1817070/header.jpg"
+    },
+    {
+      "appid": 43110,
+      "name": "Metro 2033",
+      "playtimeMinutes": 0,
+      "cover": "https://cdn.cloudflare.steamstatic.com/steam/apps/43110/header.jpg"
+    },
+    {
+      "appid": 489520,
+      "name": "Minion Masters",
+      "playtimeMinutes": 0,
+      "cover": "https://cdn.cloudflare.steamstatic.com/steam/apps/489520/header.jpg"
+    },
+    {
+      "appid": 1818750,
+      "name": "MultiVersus",
+      "playtimeMinutes": 211,
+      "cover": "https://cdn.cloudflare.steamstatic.com/steam/apps/1818750/header.jpg"
+    },
+    {
+      "appid": 3472040,
+      "name": "NBA 2K26",
+      "playtimeMinutes": 14050,
+      "cover": "https://cdn.cloudflare.steamstatic.com/steam/apps/3472040/header.jpg"
+    },
+    {
+      "appid": 275850,
+      "name": "No Man's Sky",
+      "playtimeMinutes": 1455,
+      "cover": "https://cdn.cloudflare.steamstatic.com/steam/apps/275850/header.jpg"
+    },
+    {
+      "appid": 224260,
+      "name": "No More Room in Hell",
+      "playtimeMinutes": 12,
+      "cover": "https://cdn.cloudflare.steamstatic.com/steam/apps/224260/header.jpg"
+    },
+    {
+      "appid": 302590,
+      "name": "Of Guards And Thieves",
+      "playtimeMinutes": 22,
+      "cover": "https://cdn.cloudflare.steamstatic.com/steam/apps/302590/header.jpg"
+    },
+    {
+      "appid": 1118520,
+      "name": "Paralives",
+      "playtimeMinutes": 226,
+      "cover": "https://cdn.cloudflare.steamstatic.com/steam/apps/1118520/header.jpg"
+    },
+    {
+      "appid": 218620,
+      "name": "PAYDAY 2",
+      "playtimeMinutes": 0,
+      "cover": "https://cdn.cloudflare.steamstatic.com/steam/apps/218620/header.jpg"
+    },
+    {
+      "appid": 3527290,
+      "name": "PEAK",
+      "playtimeMinutes": 462,
+      "cover": "https://cdn.cloudflare.steamstatic.com/steam/apps/3527290/header.jpg"
+    },
+    {
+      "appid": 739630,
+      "name": "Phasmophobia",
+      "playtimeMinutes": 1224,
+      "cover": "https://cdn.cloudflare.steamstatic.com/steam/apps/739630/header.jpg"
+    },
+    {
+      "appid": 2903560,
+      "name": "Platform 8",
+      "playtimeMinutes": 25,
+      "cover": "https://cdn.cloudflare.steamstatic.com/steam/apps/2903560/header.jpg"
+    },
+    {
+      "appid": 1241100,
+      "name": "POLYGON",
+      "playtimeMinutes": 32,
+      "cover": "https://cdn.cloudflare.steamstatic.com/steam/apps/1241100/header.jpg"
+    },
+    {
+      "appid": 658430,
+      "name": "Professor Watts Word Search: Into The Ocean",
+      "playtimeMinutes": 0,
+      "cover": "https://cdn.cloudflare.steamstatic.com/steam/apps/658430/header.jpg"
+    },
+    {
+      "appid": 1961460,
+      "name": "Project Playtime",
+      "playtimeMinutes": 18,
+      "cover": "https://cdn.cloudflare.steamstatic.com/steam/apps/1961460/header.jpg"
+    },
+    {
+      "appid": 1131720,
+      "name": "Prop and Seek retired",
+      "playtimeMinutes": 464,
+      "cover": "https://cdn.cloudflare.steamstatic.com/steam/apps/1131720/header.jpg"
+    },
+    {
+      "appid": 1363430,
+      "name": "Propagation VR",
+      "playtimeMinutes": 96,
+      "cover": "https://cdn.cloudflare.steamstatic.com/steam/apps/1363430/header.jpg"
+    },
+    {
+      "appid": 351510,
+      "name": "Quiplash",
+      "playtimeMinutes": 0,
+      "cover": "https://cdn.cloudflare.steamstatic.com/steam/apps/351510/header.jpg"
+    },
+    {
+      "appid": 211500,
+      "name": "RaceRoom Racing Experience ",
+      "playtimeMinutes": 9,
+      "cover": "https://cdn.cloudflare.steamstatic.com/steam/apps/211500/header.jpg"
+    },
+    {
+      "appid": 1144200,
+      "name": "Ready or Not",
+      "playtimeMinutes": 226,
+      "cover": "https://cdn.cloudflare.steamstatic.com/steam/apps/1144200/header.jpg"
+    },
+    {
+      "appid": 1404210,
+      "name": "Red Dead Online",
+      "playtimeMinutes": 3432,
+      "cover": "https://cdn.cloudflare.steamstatic.com/steam/apps/1404210/header.jpg"
+    },
+    {
+      "appid": 1557990,
+      "name": "Retail Royale",
+      "playtimeMinutes": 13,
+      "cover": "https://cdn.cloudflare.steamstatic.com/steam/apps/1557990/header.jpg"
+    },
+    {
+      "appid": 4262460,
+      "name": "ROB RUN",
+      "playtimeMinutes": 36,
+      "cover": "https://cdn.cloudflare.steamstatic.com/steam/apps/4262460/header.jpg"
+    },
+    {
+      "appid": 872200,
+      "name": "Rogue Company",
+      "playtimeMinutes": 19,
+      "cover": "https://cdn.cloudflare.steamstatic.com/steam/apps/872200/header.jpg"
+    },
+    {
+      "appid": 1482620,
+      "name": "Slappyball",
+      "playtimeMinutes": 51,
+      "cover": "https://cdn.cloudflare.steamstatic.com/steam/apps/1482620/header.jpg"
+    },
+    {
+      "appid": 1173370,
+      "name": "Slapshot: Rebound",
+      "playtimeMinutes": 10,
+      "cover": "https://cdn.cloudflare.steamstatic.com/steam/apps/1173370/header.jpg"
+    },
+    {
+      "appid": 1326470,
+      "name": "Sons Of The Forest",
+      "playtimeMinutes": 440,
+      "cover": "https://cdn.cloudflare.steamstatic.com/steam/apps/1326470/header.jpg"
+    },
+    {
+      "appid": 677620,
+      "name": "Splitgate",
+      "playtimeMinutes": 1494,
+      "cover": "https://cdn.cloudflare.steamstatic.com/steam/apps/677620/header.jpg"
+    },
+    {
+      "appid": 2709570,
+      "name": "Supermarket Together",
+      "playtimeMinutes": 16,
+      "cover": "https://cdn.cloudflare.steamstatic.com/steam/apps/2709570/header.jpg"
+    },
+    {
+      "appid": 46500,
+      "name": "Syberia",
+      "playtimeMinutes": 0,
+      "cover": "https://cdn.cloudflare.steamstatic.com/steam/apps/46500/header.jpg"
+    },
+    {
+      "appid": 46510,
+      "name": "Syberia 2",
+      "playtimeMinutes": 0,
+      "cover": "https://cdn.cloudflare.steamstatic.com/steam/apps/46510/header.jpg"
+    },
+    {
+      "appid": 1180660,
+      "name": "Tell Me Why",
+      "playtimeMinutes": 0,
+      "cover": "https://cdn.cloudflare.steamstatic.com/steam/apps/1180660/header.jpg"
+    },
+    {
+      "appid": 939850,
+      "name": "The Dark Pictures Anthology: Man of Medan",
+      "playtimeMinutes": 236,
+      "cover": "https://cdn.cloudflare.steamstatic.com/steam/apps/939850/header.jpg"
+    },
+    {
+      "appid": 2242760,
+      "name": "The Escape: Together",
+      "playtimeMinutes": 66,
+      "cover": "https://cdn.cloudflare.steamstatic.com/steam/apps/2242760/header.jpg"
+    },
+    {
+      "appid": 2653790,
+      "name": "The Exit 8",
+      "playtimeMinutes": 85,
+      "cover": "https://cdn.cloudflare.steamstatic.com/steam/apps/2653790/header.jpg"
+    },
+    {
+      "appid": 242760,
+      "name": "The Forest",
+      "playtimeMinutes": 199,
+      "cover": "https://cdn.cloudflare.steamstatic.com/steam/apps/242760/header.jpg"
+    },
+    {
+      "appid": 1087760,
+      "name": "The Gunk",
+      "playtimeMinutes": 36,
+      "cover": "https://cdn.cloudflare.steamstatic.com/steam/apps/1087760/header.jpg"
+    },
+    {
+      "appid": 1888930,
+      "name": "The Last of Us™ Part I",
+      "playtimeMinutes": 126,
+      "cover": "https://cdn.cloudflare.steamstatic.com/steam/apps/1888930/header.jpg"
+    },
+    {
+      "appid": 2531310,
+      "name": "The Last of Us™ Part II Remastered",
+      "playtimeMinutes": 0,
+      "cover": "https://cdn.cloudflare.steamstatic.com/steam/apps/2531310/header.jpg"
+    },
+    {
+      "appid": 1304930,
+      "name": "The Outlast Trials",
+      "playtimeMinutes": 0,
+      "cover": "https://cdn.cloudflare.steamstatic.com/steam/apps/1304930/header.jpg"
+    },
+    {
+      "appid": 1703340,
+      "name": "The Stanley Parable: Ultra Deluxe",
+      "playtimeMinutes": 150,
+      "cover": "https://cdn.cloudflare.steamstatic.com/steam/apps/1703340/header.jpg"
+    },
+    {
+      "appid": 497730,
+      "name": "The Wardrobe",
+      "playtimeMinutes": 91,
+      "cover": "https://cdn.cloudflare.steamstatic.com/steam/apps/497730/header.jpg"
+    },
+    {
+      "appid": 292030,
+      "name": "The Witcher 3: Wild Hunt — Remastered",
+      "playtimeMinutes": 95,
+      "cover": "https://cdn.cloudflare.steamstatic.com/steam/apps/292030/header.jpg"
+    },
+    {
+      "appid": 253710,
+      "name": "theHunter Classic",
+      "playtimeMinutes": 49,
+      "cover": "https://cdn.cloudflare.steamstatic.com/steam/apps/253710/header.jpg"
+    },
+    {
+      "appid": 475150,
+      "name": "Titan Quest Anniversary Edition",
+      "playtimeMinutes": 0,
+      "cover": "https://cdn.cloudflare.steamstatic.com/steam/apps/475150/header.jpg"
+    },
+    {
+      "appid": 1550270,
+      "name": "Togges",
+      "playtimeMinutes": 0,
+      "cover": "https://cdn.cloudflare.steamstatic.com/steam/apps/1550270/header.jpg"
+    },
+    {
+      "appid": 359550,
+      "name": "Tom Clancy's Rainbow Six Siege",
+      "playtimeMinutes": 3184,
+      "cover": "https://cdn.cloudflare.steamstatic.com/steam/apps/359550/header.jpg"
+    },
+    {
+      "appid": 623990,
+      "name": "Tom Clancy's Rainbow Six Siege - Test Server",
+      "playtimeMinutes": 0,
+      "cover": "https://cdn.cloudflare.steamstatic.com/steam/apps/623990/header.jpg"
+    },
+    {
+      "appid": 408900,
+      "name": "Unfortunate Spacemen",
+      "playtimeMinutes": 22,
+      "cover": "https://cdn.cloudflare.steamstatic.com/steam/apps/408900/header.jpg"
+    },
+    {
+      "appid": 304930,
+      "name": "Unturned",
+      "playtimeMinutes": 20,
+      "cover": "https://cdn.cloudflare.steamstatic.com/steam/apps/304930/header.jpg"
+    },
+    {
+      "appid": 760160,
+      "name": "Vampire: The Masquerade - Bloodhunt",
+      "playtimeMinutes": 19,
+      "cover": "https://cdn.cloudflare.steamstatic.com/steam/apps/760160/header.jpg"
+    },
+    {
+      "appid": 438100,
+      "name": "VRChat",
+      "playtimeMinutes": 230,
+      "cover": "https://cdn.cloudflare.steamstatic.com/steam/apps/438100/header.jpg"
+    },
+    {
+      "appid": 431960,
+      "name": "Wallpaper Engine",
+      "playtimeMinutes": 884,
+      "cover": "https://cdn.cloudflare.steamstatic.com/steam/apps/431960/header.jpg"
+    },
+    {
+      "appid": 230410,
+      "name": "Warframe",
+      "playtimeMinutes": 124,
+      "cover": "https://cdn.cloudflare.steamstatic.com/steam/apps/230410/header.jpg"
+    },
+    {
+      "appid": 582500,
+      "name": "We Were Here",
+      "playtimeMinutes": 17,
+      "cover": "https://cdn.cloudflare.steamstatic.com/steam/apps/582500/header.jpg"
+    }
+  ]
+}
