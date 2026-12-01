@@ -13,11 +13,18 @@ I dati sono nei file della cartella `data/`. Il modo più comodo è chiedere al 
 
 > Aggiungi Hades ai giochi giocati, piattaforma Steam, voto 9, tag roguelike.
 
-Poi `git push` e l'altro riceve tutto con `git pull`.
+Ogni gioco ha il suo file in `data/games/` (per esempio `data/games/hades.json`), così non ci pestiamo i piedi. Dopo aver aggiunto o tolto un file si lancia:
+```
+python3 scripts/build_index.py
+```
+che aggiorna l'elenco `data/index.json` e controlla che sia tutto scritto bene. Poi `git push` e l'altro riceve tutto con `git pull`.
+
+I file in `data/steam/` li scrive solo l'importazione automatica da Steam: non vanno modificati a mano.
 
 ## Struttura
 - `index.html`, `style.css`, `app.js`: il sito
-- `data/`: i contenuti
+- `data/`: i contenuti (`games/` un file per gioco, `steam/` dati automatici di Steam, `archive/` link e immagini, `deals.json` offerte, `index.json` elenco generato)
+- `scripts/`: script di servizio (`build_index.py`)
 - `CLAUDE.md`: le istruzioni che i nostri Claude leggono all'inizio di ogni sessione
 - `docs/PROMPT_FORNA.md`: il messaggio da dare al Claude di chi entra nel progetto
 - `.env.example`: modello per le chiavi (Steam, Discord), da non caricare mai compilato
