@@ -6,5 +6,7 @@
   "archive": [
     "esempio-guida-ai-trofei.json"
   ],
-  "steam": []
+  "steam": [
+    "filippo.json"
+  ]
 }
