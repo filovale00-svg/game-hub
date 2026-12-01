@@ -72,9 +72,21 @@ def call(method, params, key):
         raise SteamError("Steam ha risposto in modo inatteso") from None
 
 
+def looks_like_key(value):
+    """Una chiave Steam è fatta di 32 caratteri esadecimali."""
+    return re.fullmatch(r"[0-9A-Fa-f]{32}", value) is not None
+
+
 def resolve_id(value, key):
-    """Accetta lo SteamID64 (17 cifre), il link al profilo o il nome personalizzato."""
+    """Accetta lo SteamID64 (17 cifre), il link al profilo o il nome personalizzato.
+
+    Nei messaggi di errore non ripete mai il valore scritto in .env:
+    se per sbaglio contiene una chiave, non deve comparire a schermo.
+    """
     value = value.strip().rstrip("/")
+    if looks_like_key(value) or (key and key in value):
+        raise SteamError("al posto del profilo sembra esserci una chiave Steam: "
+                         "metti il link al profilo (https://steamcommunity.com/...)")
     m = re.search(r"/profiles/(\d{17})$", value) or re.fullmatch(r"(\d{17})", value)
     if m:
         return m.group(1)
@@ -82,7 +94,8 @@ def resolve_id(value, key):
     vanity = m.group(1) if m else value
     data = call("ISteamUser/ResolveVanityURL/v1", {"vanityurl": vanity}, key).get("response", {})
     if data.get("success") != 1:
-        raise SteamError(f"non trovo il profilo Steam '{vanity}'")
+        raise SteamError("non trovo questo profilo Steam: controlla il link in .env "
+                         "(https://steamcommunity.com/profiles/... oppure /id/...)")
     return data["steamid"]
 
 
