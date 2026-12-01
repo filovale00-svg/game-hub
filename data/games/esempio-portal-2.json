@@ -1,0 +1,9 @@
+{
+  "title": "Esempio: Portal 2",
+  "status": "giocato",
+  "platform": "Steam",
+  "steamAppId": 620,
+  "scores": { "filippo": 9 },
+  "notes": "Voce di esempio da sostituire con i vostri giochi veri.",
+  "tags": ["coop", "puzzle"]
+}

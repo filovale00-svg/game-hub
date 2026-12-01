@@ -15,7 +15,8 @@ Archivio condiviso di Filippo e Forna, due amici che giocano insieme su Discord:
 
 ## Come è fatto
 - Sito statico: `index.html`, `style.css`, `app.js`. Nessun framework, nessun backend.
-- I dati stanno in `data/*.json` (played, wishlist, deals, archive). `app.js` li carica con `fetch` e li mostra.
+- I dati stanno in `data/`, **un file per gioco** (vedi "Schema dei dati"), così Filippo e Forna non vanno in conflitto. `app.js` legge `data/index.json`, carica i file con `fetch` e li mostra.
+- `scripts/build_index.py` rigenera `data/index.json` e controlla che i file siano scritti bene.
 - Pubblicazione prevista con GitHub Pages dal ramo `main`.
 
 ## Come provarlo in locale
@@ -28,37 +29,40 @@ python3 -m http.server 8000
 Su Windows, se `python3` non esiste, usare `python -m http.server 8000`. Poi aprire http://localhost:8000 e controllare che tutte e quattro le schede mostrino i dati senza errori nella console del browser. Per fermare il server: `Ctrl+C`.
 
 ## Schema dei dati
-Ogni file in `data/` è un array JSON di oggetti. Campi facoltativi: se un dato non c'è, ometterlo o lasciarlo vuoto, mai inventarlo.
+Ogni elemento sta nel proprio file JSON. Il nome del file è il titolo in minuscolo con trattini, per esempio `data/games/hades.json`. Campi facoltativi: se un dato non c'è, ometterlo, mai inventarlo.
 
-`data/played.json`: giochi giocati
+### `data/games/<nome>.json`: un file per gioco, scritto a mano
+Qui vanno solo i dati che decidiamo noi. Ore e copertine dei giochi Steam arrivano in automatico dalla cartella `data/steam/`.
+
 | Campo | Tipo | Obbligatorio | Note |
 |---|---|---|---|
 | `title` | testo | sì | Nome del gioco |
+| `status` | `giocato` o `da-provare` | sì | In quale scheda compare |
 | `platform` | testo | no | Es. `Steam`, `GOG` |
-| `hours` | numero | no | Ore giocate, solo se note davvero |
-| `score` | numero 0–10 | no | Voto dato da noi |
+| `steamAppId` | numero intero | no | Numero del gioco su Steam (è nell'indirizzo della pagina dello store). Serve per collegare ore e copertina |
+| `scores` | oggetto | no | Voti da 0 a 10 di ciascuno, es. `{"filippo": 9, "forna": 8}` |
+| `hours` | numero | no | Ore scritte a mano, solo per giochi non Steam (es. GOG) |
+| `image` | link | no | Copertina a mano, se non c'è quella di Steam |
+| `proposedBy` | testo | no | Chi l'ha proposto (`Filippo` o `Forna`), utile per `da-provare` |
+| `targetPrice` | numero (€) | no | Prezzo sotto cui comprarlo |
 | `notes` | testo | no | Commento libero |
 | `tags` | lista di testi | no | Es. `["coop", "puzzle"]` |
 
-`data/wishlist.json`: giochi da provare
-| Campo | Tipo | Obbligatorio | Note |
-|---|---|---|---|
-| `title` | testo | sì | |
-| `proposedBy` | testo | no | `Filippo` o `Forna` |
-| `targetPrice` | numero (€) | no | Prezzo sotto cui comprarlo |
-| `notes` | testo | no | |
-| `tags` | lista di testi | no | |
+### `data/steam/<persona>.json`: dati automatici di Steam
+Un file per account (`filippo.json`, `forna.json`). **Li scrive solo `scripts/import_steam.py`: non modificarli a mano.**
 
-`data/deals.json`: offerte
-| Campo | Tipo | Obbligatorio | Note |
-|---|---|---|---|
-| `title` | testo | sì | |
-| `store` | testo | no | Negozio |
-| `price` | numero (€) | sì | Prezzo reale visto nel negozio |
-| `date` | testo `AAAA-MM-GG` | no | Quando è stata vista l'offerta |
-| `url` | link | no | Link all'offerta (G2A solo come link manuale) |
+```json
+{
+  "account": "filippo",
+  "updatedAt": "2026-12-01T20:00:00Z",
+  "games": [
+    { "appid": 620, "name": "Portal 2", "playtimeMinutes": 480, "cover": "https://..." }
+  ]
+}
+```
+Se Steam non fornisce un dato, il campo resta `null`.
 
-`data/archive.json`: link e immagini
+### `data/archive/<nome>.json`: un file per link o immagine
 | Campo | Tipo | Obbligatorio | Note |
 |---|---|---|---|
 | `title` | testo | sì | |
@@ -69,11 +73,23 @@ Ogni file in `data/` è un array JSON di oggetti. Campi facoltativi: se un dato 
 | `notes` | testo | no | |
 | `tags` | lista di testi | no | |
 
-Se si cambia lo schema, aggiornare insieme questa sezione e `app.js`, con una pull request.
+### `data/deals.json`: offerte (lista)
+| Campo | Tipo | Obbligatorio | Note |
+|---|---|---|---|
+| `title` | testo | sì | |
+| `store` | testo | no | Negozio |
+| `price` | numero (€) | sì | Prezzo reale visto nel negozio |
+| `date` | testo `AAAA-MM-GG` | no | Quando è stata vista l'offerta |
+| `url` | link | no | Link all'offerta (G2A solo come link manuale) |
+
+### `data/index.json`: elenco dei file
+Lo genera `python3 scripts/build_index.py`. **Va rilanciato ogni volta che si aggiunge, rinomina o toglie un file** in `data/games`, `data/archive` o `data/steam`. Se git segnala un conflitto su questo file, basta rilanciare lo script.
+
+Se si cambia lo schema, aggiornare insieme questa sezione, `app.js` e `scripts/build_index.py`, con una pull request.
 
 ## Regole di lavoro
 - Prima di iniziare, `git pull`. Prima di chiudere, commit chiari in italiano e `git push`.
-- **Contenuti** (aggiungere un gioco, un link, un'offerta): si modificano solo i file in `data/`, direttamente su `main`, mantenendo lo schema qui sopra. Non toccare il codice per un semplice contenuto.
+- **Contenuti** (aggiungere un gioco, un link, un'offerta): si creano o modificano solo i file in `data/`, direttamente su `main`, mantenendo lo schema qui sopra. Dopo aver aggiunto o tolto un file, lanciare `python3 scripts/build_index.py`. Non toccare il codice per un semplice contenuto.
 - **Codice e documentazione** (`index.html`, `style.css`, `app.js`, script, `CLAUDE.md`, schema dei dati): su un ramo (`git switch -c nome-modifica`) e con una pull request, così l'altro può guardarle prima.
 - Mai committare chiavi o token. Le chiavi vanno in `.env`, che è ignorato da git. Mai scrivere chiavi dentro file pubblicati dal sito.
 - Una modifica alla volta, piccola e verificabile. Dopo ogni modifica avviare `python3 -m http.server 8000` e controllare che la pagina funzioni (vedi "Come provarlo in locale").
@@ -90,6 +106,7 @@ Aggiungere qui ogni nuova decisione, con data, in fondo alla tabella. Le discuss
 | 2026-12-01 | Ruoli: Filippo cura struttura, dati, importazione Steam e Discord; Forna cura grafica e identità visiva. |
 | 2026-12-01 | Obiettivo finale: pagina leggera installabile su iPhone e Windows, con un bottone che apre direttamente il canale vocale Discord. Webhook Discord in una fase successiva. |
 | 2026-12-01 | Per provare il sito in locale si usa `python3 -m http.server`, non l'apertura diretta di `index.html`. |
+| 2026-12-01 | Dati divisi in un file per gioco (`data/games/`), con i dati automatici di Steam separati (`data/steam/`, uno per account) da voti e note scritti a mano. Voti per persona. Elenco dei file generato da `scripts/build_index.py`. |
 
 ## Cosa vogliamo costruire, in ordine
 1. Archivio base: giochi giocati, da provare, link e immagini (fatto in versione iniziale).
