@@ -49,7 +49,12 @@
 
 * { box-sizing: border-box; }
 
-html { background: var(--nero); overflow-x: clip; }
+html {
+  background: var(--nero);
+  overflow-x: clip;
+  scrollbar-color: rgba(217, 174, 85, 0.35) var(--nero);
+  caret-color: var(--oro-chiaro);
+}
 
 body {
   margin: 0;
@@ -440,11 +445,36 @@ img.thumb {
   box-shadow: 0 18px 30px -12px rgba(0, 0, 0, 0.9);
 }
 
-/* Nessuna copertina */
+/* Nessuna copertina: ne disegniamo una noi, col titolo grande come su una locandina */
 .card.poster:not(:has(img.thumb)) {
   background:
-    repeating-linear-gradient(135deg, rgba(255, 244, 240, 0.03) 0 12px, transparent 12px 24px),
-    linear-gradient(160deg, rgba(122, 20, 36, 0.55), #0c0607 70%);
+    radial-gradient(120% 70% at 15% 0%, rgba(163, 32, 58, 0.55), transparent 65%),
+    linear-gradient(170deg, #2a080f, #0c0607 72%);
+}
+.copertina-vuota { display: none; }
+.card.poster:not(:has(img.thumb)) .copertina-vuota {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+  gap: 14px;
+  padding: clamp(16px, 9%, 26px);
+  color: rgba(242, 234, 225, 0.92);
+  font-family: var(--font-titoli);
+  font-size: clamp(1.3rem, 2.4vw, 2rem);
+  font-weight: 700;
+  line-height: 0.98;
+  letter-spacing: -0.02em;
+  text-wrap: balance;
+  overflow-wrap: anywhere;
+}
+/* Il quadratino oro del marchio, sotto il titolo */
+.copertina-vuota::after {
+  content: "";
+  width: 0.32em;
+  height: 0.32em;
+  background: var(--oro);
 }
 
 /* Le copertine si aprono con un clic */
@@ -663,8 +693,7 @@ img.thumb {
   align-items: center;
   justify-content: space-between;
   gap: 12px;
-  margin-top: 14px;
-  padding: 0 7%;
+  margin-top: 16px;
 }
 .vetrina-frecce { display: flex; gap: 6px; }
 
@@ -1302,7 +1331,9 @@ html.con-stanza body > :not(#stanza) { visibility: hidden; }
     transform-origin: 50% 100%;
   }
   #stanza.personalizzando .stanza-fondo-comandi { visibility: hidden; }
-  .torna-stanza { order: 3; }
+  .top { align-items: center; }
+  .torna-stanza { order: 1; margin-left: auto; }
+  .top .sub { order: 2; flex-basis: 100%; }
 }
 @media (prefers-reduced-motion: reduce) {
   .stanza-carica span::after { animation-duration: 3s; }
@@ -1533,15 +1564,34 @@ html.con-stanza body > :not(#stanza) { visibility: hidden; }
 
 /* ---------- Altro ---------- */
 .empty {
+  --mirino-c: rgba(217, 174, 85, 0.55);
   grid-column: 1 / -1;
-  margin: 40px 0;
-  padding: 40px 20px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  margin: 24px auto 40px;
+  width: min(100%, 560px);
+  padding: 44px 28px 40px;
   text-align: center;
+  color: var(--avorio);
+  font-family: var(--font-titoli);
+  font-size: 1.15rem;
+  font-weight: 600;
+  background: var(--mirino), var(--vetro);
+  background-origin: border-box;
+  border: 1px solid var(--bordo);
+  border-radius: 4px;
+}
+.empty svg { margin-bottom: 10px; color: var(--oro-chiaro); }
+.empty-aiuto {
+  margin: 0;
+  max-width: 40ch;
   color: var(--grigio);
-  font-size: 1.05rem;
-  background: var(--vetro);
-  border: 1px dashed var(--bordo-forte);
-  border-radius: var(--raggio);
+  font-family: var(--font-testo);
+  font-size: 0.95rem;
+  font-weight: 400;
+  text-wrap: balance;
 }
 
 a { color: var(--oro-chiaro); text-underline-offset: 3px; }
@@ -1549,12 +1599,32 @@ a:hover { color: #fff; }
 .card a { overflow-wrap: anywhere; }
 
 footer {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 4px 10px;
   max-width: var(--larghezza);
-  margin: 0 auto;
-  padding: 24px 20px 40px;
+  margin: 24px auto 0;
   text-align: center;
+  padding: 28px 20px 44px;
   color: var(--grigio);
-  font-size: 0.88rem;
+  font-size: 0.9rem;
+  border-top: 1px solid var(--bordo);
+}
+.piede-marchio {
+  white-space: nowrap;
+  color: var(--avorio);
+  font-family: var(--font-titoli);
+  font-weight: 700;
+}
+.piede-marchio::after {
+  content: "";
+  display: inline-block;
+  width: 0.3em;
+  height: 0.3em;
+  margin-left: 0.12em;
+  background: var(--oro);
 }
 code {
   padding: 1px 6px;

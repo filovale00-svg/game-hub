@@ -53,6 +53,13 @@
       for (const el of [...card.children]) if (!el.matches("img")) info.append(el);
       card.append(info);
 
+      // Copertina disegnata col titolo: si vede solo se l'immagine manca (lo decide lo stile)
+      const vuota = document.createElement("span");
+      vuota.className = "copertina-vuota";
+      vuota.setAttribute("aria-hidden", "true");
+      vuota.textContent = card.dataset.flipId || "";
+      card.prepend(vuota);
+
       const img = card.querySelector("img.thumb");
       if (!img) continue;
       const originale = img.getAttribute("src");
@@ -157,9 +164,33 @@
     });
   }
 
+  // ---------- Lista vuota: un mirino e due parole su cosa fare ----------
+  const AIUTO = {
+    played: "I giochi che abbiamo provato finiscono qui.",
+    wishlist: "Proponi un gioco e lo mettiamo qui.",
+    deals: "Quando troviamo un prezzo buono lo segniamo qui.",
+    archive: "Guide, link e immagini da tenere finiscono qui.",
+  };
+  const ICONA_VUOTA = `<svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><path d="M4 8V4h4M16 4h4v4M20 16v4h-4M8 20H4v-4"/><rect x="9.5" y="9.5" width="5" height="5" rx="0.6" fill="currentColor" stroke="none"/></svg>`;
+  function decoraVuoto() {
+    const vuoto = view.querySelector(".empty:not(.decorato)");
+    if (!vuoto) return;
+    vuoto.classList.add("decorato");
+    const cercato = search.value.trim();
+    const testo = cercato ? `Nessun risultato per “${cercato}”. Prova con un'altra parola.` : AIUTO[sezioneAttiva()];
+    vuoto.insertAdjacentHTML("afterbegin", ICONA_VUOTA);
+    if (testo) {
+      const aiuto = document.createElement("span");
+      aiuto.className = "empty-aiuto";
+      aiuto.textContent = testo;
+      vuoto.append(aiuto);
+    }
+  }
+
   // app.js ha appena ridisegnato la lista (succede prima che lo schermo si aggiorni)
   const quandoCambiaLista = () => {
     preparaSchede();
+    decoraVuoto();
     if (!anima()) return;
     const schede = [...view.querySelectorAll(".card, .empty")];
     if (prossimaEntrata) {
