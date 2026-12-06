@@ -1,0 +1,252 @@
+// Game Hub: effetti grafici (cura di Forna).
+// Solo aspetto e movimento: non legge e non cambia i dati, che restano compito di app.js.
+// Usa GSAP (gratuito, caricato in index.html) per le animazioni. Se GSAP o questo file
+// non si caricano, il sito funziona lo stesso, solo senza movimento.
+//
+// - i giochi diventano copertine verticali (immagine "library" di Steam, se esiste)
+// - "pillola" che scivola sotto la sezione attiva
+// - entrata delle copertine quando si apre la pagina o si cambia sezione
+// - mentre cerchi, le copertine scivolano al loro nuovo posto (GSAP Flip)
+// - copertine che si inclinano appena seguendo il mouse
+// - sfondo che prende i colori della copertina sotto il mouse
+// - intestazione che si compatta quando si scorre
+// Chi ha attivato "riduci animazioni" nel sistema vede una versione ferma.
+
+(() => {
+  const g = window.gsap;
+  const Flip = window.Flip;
+  if (g && Flip) g.registerPlugin(Flip);
+
+  const calma = matchMedia("(prefers-reduced-motion: reduce)");
+  const mouse = matchMedia("(hover: hover) and (pointer: fine)");
+  const anima = () => g && !calma.matches;
+  const view = document.getElementById("view");
+  const tabs = document.getElementById("tabs");
+  const search = document.getElementById("search");
+  const SEZIONI_GIOCHI = ["played", "wishlist"];
+
+  const sezioneAttiva = () => tabs.querySelector("button.active")?.dataset.tab || "";
+
+  // ---------- Copertine verticali ----------
+  // app.js mette la copertina orizzontale di Steam (header.jpg). Qui proviamo
+  // quella verticale dello stesso gioco; se non c'è, teniamo l'orizzontale
+  // con uno sfondo sfocato dietro.
+  function preparaSchede() {
+    view.dataset.sezione = sezioneAttiva();
+    if (!SEZIONI_GIOCHI.includes(view.dataset.sezione)) return;
+    for (const card of view.querySelectorAll(".card:not(.poster)")) {
+      card.classList.add("poster");
+      const titolo = card.querySelector("h3");
+      if (titolo) card.dataset.flipId = titolo.textContent.trim();
+
+      // Titolo, ore, note e tag in un pannello di vetro
+      const info = document.createElement("div");
+      info.className = "info";
+      for (const el of [...card.children]) if (!el.matches("img")) info.append(el);
+      card.append(info);
+
+      const img = card.querySelector("img.thumb");
+      if (!img) continue;
+      const originale = img.getAttribute("src");
+      if (!/\/header\.jpg(\?|$)/.test(originale)) {
+        usaOrizzontale(card, img, originale);
+        continue;
+      }
+      img.onerror = () => {
+        // Nemmeno l'orizzontale? Allora resta il riquadro "senza copertina"
+        img.onerror = () => {
+          img.remove();
+          card.querySelector(".sfondo-sfocato")?.remove();
+          card.classList.remove("orizzontale");
+        };
+        img.src = originale;
+        usaOrizzontale(card, img, originale);
+      };
+      img.src = originale.replace(/header\.jpg/, "library_600x900.jpg");
+    }
+  }
+
+  function usaOrizzontale(card, img, src) {
+    card.classList.add("orizzontale");
+    const sfondo = document.createElement("span");
+    sfondo.className = "sfondo-sfocato";
+    sfondo.style.backgroundImage = `url("${src.replace(/"/g, "%22")}")`;
+    card.prepend(sfondo);
+  }
+
+  // ---------- Pillola sotto la sezione attiva ----------
+  const pillola = document.createElement("span");
+  pillola.className = "indicatore";
+  pillola.setAttribute("aria-hidden", "true");
+  tabs.prepend(pillola);
+  tabs.classList.add("con-indicatore");
+
+  function spostaPillola(subito) {
+    const attivo = tabs.querySelector("button.active");
+    if (!attivo) return;
+    const pos = { x: attivo.offsetLeft, width: attivo.offsetWidth };
+    if (subito || !anima()) {
+      pillola.style.width = pos.width + "px";
+      pillola.style.transform = `translateX(${pos.x}px)`;
+    } else {
+      g.to(pillola, { x: pos.x, width: pos.width, duration: 0.45, ease: "power3.out", overwrite: true });
+    }
+    if (tabs.scrollWidth > tabs.clientWidth) {
+      attivo.scrollIntoView({ block: "nearest", inline: "center", behavior: anima() ? "smooth" : "auto" });
+    }
+  }
+  spostaPillola(true);
+  addEventListener("resize", () => spostaPillola(true));
+  document.fonts?.ready.then(() => spostaPillola(true));
+
+  // ---------- Cambio di sezione, ricerca e entrata ----------
+  let prossimaEntrata = true; // all'apertura della pagina e a ogni cambio di sezione
+  let statoFlip = null;
+
+  new MutationObserver(() => {
+    spostaPillola();
+    prossimaEntrata = true;
+    statoFlip = null;
+    if (window.scrollY > 0) window.scrollTo({ top: 0, behavior: anima() ? "smooth" : "auto" });
+  }).observe(tabs, { subtree: true, attributes: true, attributeFilter: ["class"] });
+
+  // Prima che app.js ridisegni la lista per la ricerca, ci segniamo dove stavano le copertine
+  search.addEventListener("input", () => {
+    if (anima() && Flip) statoFlip = Flip.getState(view.querySelectorAll(".card[data-flip-id]"));
+  });
+
+  function entrata(schede) {
+    const visibili = schede.filter(el => el.getBoundingClientRect().top < innerHeight);
+    g.from(visibili, {
+      autoAlpha: 0,
+      y: 18,
+      duration: 0.5,
+      ease: "power3.out",
+      stagger: 0.03,
+      clearProps: "opacity,visibility,transform",
+    });
+  }
+
+  // app.js ha appena ridisegnato la lista (succede prima che lo schermo si aggiorni)
+  const quandoCambiaLista = () => {
+    preparaSchede();
+    if (!anima()) return;
+    const schede = [...view.querySelectorAll(".card, .empty")];
+    if (prossimaEntrata) {
+      prossimaEntrata = false;
+      entrata(schede);
+    } else if (statoFlip) {
+      Flip.from(statoFlip, {
+        targets: schede,
+        duration: 0.45,
+        ease: "power2.inOut",
+        onEnter: els => g.fromTo(els, { autoAlpha: 0, scale: 0.94 }, { autoAlpha: 1, scale: 1, duration: 0.3 }),
+      });
+      statoFlip = null;
+    }
+  };
+  new MutationObserver(quandoCambiaLista).observe(view, { childList: true });
+  // Se app.js ha già disegnato la lista prima che questo file arrivasse
+  if (view.children.length) quandoCambiaLista();
+
+  // Entrata dell'intestazione, una volta sola all'apertura
+  if (anima()) {
+    g.from([".top h1", ".top .sub", "#search", "#tabs"], {
+      autoAlpha: 0,
+      y: 12,
+      duration: 0.6,
+      ease: "power3.out",
+      stagger: 0.06,
+      clearProps: "opacity,visibility,transform",
+    });
+  }
+
+  // ---------- Intestazione compatta ----------
+  let compatta = false;
+  function controllaScorrimento() {
+    const y = window.scrollY;
+    if (!compatta && y > 120) compatta = true;
+    else if (compatta && y < 30) compatta = false;
+    document.body.classList.toggle("scorrendo", compatta);
+  }
+  addEventListener("scroll", controllaScorrimento, { passive: true });
+  controllaScorrimento();
+
+  // ---------- Sfondo con i colori della copertina ----------
+  const ambiente = document.createElement("div");
+  ambiente.id = "ambiente";
+  ambiente.setAttribute("aria-hidden", "true");
+  const strati = [new Image(), new Image()];
+  strati.forEach(img => { img.alt = ""; img.decoding = "async"; ambiente.append(img); });
+  document.body.prepend(ambiente);
+  let stratoAttivo = 0;
+  let copertinaAttuale = "";
+  let timerUscita = 0;
+
+  function mostraCopertina(src) {
+    clearTimeout(timerUscita);
+    if (!src || src === copertinaAttuale) return;
+    copertinaAttuale = src;
+    const prossimo = strati[1 - stratoAttivo];
+    const precedente = strati[stratoAttivo];
+    prossimo.onload = () => {
+      if (copertinaAttuale !== src) return;
+      prossimo.classList.add("visibile");
+      precedente.classList.remove("visibile");
+      stratoAttivo = 1 - stratoAttivo;
+    };
+    prossimo.src = src;
+  }
+  function nascondiCopertina() {
+    clearTimeout(timerUscita);
+    timerUscita = setTimeout(() => {
+      copertinaAttuale = "";
+      strati.forEach(img => img.classList.remove("visibile"));
+    }, 400);
+  }
+
+  // ---------- Inclinazione leggera delle copertine ----------
+  const MAX_GRADI = 4;
+  let schedaAttiva = null;
+  let ruotaX = null;
+  let ruotaY = null;
+
+  function lasciaScheda() {
+    if (!schedaAttiva) return;
+    if (anima()) g.to(schedaAttiva, { rotationX: 0, rotationY: 0, duration: 0.6, ease: "power3.out" });
+    schedaAttiva = null;
+  }
+
+  view.addEventListener("pointermove", e => {
+    if (e.pointerType !== "mouse") return;
+    const scheda = e.target.closest(".card.poster");
+    if (scheda !== schedaAttiva) {
+      lasciaScheda();
+      if (!scheda) return nascondiCopertina();
+      schedaAttiva = scheda;
+      const img = scheda.querySelector("img.thumb");
+      if (img && img.complete && img.naturalWidth) mostraCopertina(img.currentSrc || img.src);
+      else nascondiCopertina();
+      if (anima() && mouse.matches) {
+        g.set(scheda, { transformPerspective: 900 });
+        ruotaX = g.quickTo(scheda, "rotationX", { duration: 0.5, ease: "power3.out" });
+        ruotaY = g.quickTo(scheda, "rotationY", { duration: 0.5, ease: "power3.out" });
+      }
+    }
+    if (!scheda) return;
+    const r = scheda.getBoundingClientRect();
+    const x = (e.clientX - r.left) / r.width;
+    const y = (e.clientY - r.top) / r.height;
+    scheda.style.setProperty("--mx", (x * 100).toFixed(1) + "%");
+    scheda.style.setProperty("--my", (y * 100).toFixed(1) + "%");
+    if (ruotaX && anima() && mouse.matches) {
+      ruotaY((x - 0.5) * 2 * MAX_GRADI);
+      ruotaX((0.5 - y) * 2 * MAX_GRADI);
+    }
+  });
+
+  view.addEventListener("pointerleave", () => {
+    lasciaScheda();
+    nascondiCopertina();
+  });
+})();

@@ -1,63 +1,503 @@
+/* Game Hub: grafica "vetro scuro e borgogna", con qualche accento oro.
+   Qui c'è tutto quello che si vede. I movimenti (con la libreria GSAP)
+   stanno in effetti.js: senza quel file il sito funziona lo stesso. */
+
 :root {
-  --bg: #0f1117;
-  --card: #181b24;
-  --line: #262b38;
-  --ink: #e8eaf0;
-  --muted: #8a92a6;
-  --accent: #7c5cff;
-  --good: #3ecf8e;
+  /* Colori */
+  --nero: #050304;
+  --avorio: #f2eae1;
+  --grigio: #a39890;
+  --borgogna: #7a1424;
+  --borgogna-viva: #a3203a;
+  --oro: #b98a2e;
+  --oro-chiaro: #d9ae55;
+
+  /* Vetro */
+  --vetro: rgba(255, 244, 240, 0.045);
+  --bordo: rgba(255, 244, 240, 0.09);
+  --bordo-forte: rgba(255, 244, 240, 0.16);
+  --sfocatura: blur(16px) saturate(1.3);
+
+  /* Caratteri */
+  --font-titoli: "Chakra Petch", "Segoe UI", sans-serif;
+  --font-testo: "Hanken Grotesk", system-ui, -apple-system, "Segoe UI", sans-serif;
+
+  /* Misure */
+  --larghezza: 1240px;
+  --raggio: 18px;
+  --raggio-piccolo: 12px;
+  --morbido: cubic-bezier(0.2, 0.8, 0.2, 1);
+
+  /* Colonne della griglia dei giochi: cambia qui per averne di più o di meno */
+  --colonne: 5;
 }
+@media (max-width: 1100px) { :root { --colonne: 4; } }
+@media (max-width: 820px)  { :root { --colonne: 3; } }
+@media (max-width: 560px)  { :root { --colonne: 2; } }
+
 * { box-sizing: border-box; }
+
+html { background: var(--nero); overflow-x: clip; }
+
 body {
   margin: 0;
-  background: var(--bg);
-  color: var(--ink);
-  font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
-  line-height: 1.5;
-}
-.top { padding: 28px 20px 12px; max-width: 900px; margin: 0 auto; }
-h1 { margin: 0; font-size: 2rem; letter-spacing: -0.02em; }
-.sub { margin: 4px 0 18px; color: var(--muted); }
-nav { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 14px; }
-nav button {
-  background: var(--card);
-  color: var(--muted);
-  border: 1px solid var(--line);
-  border-radius: 999px;
-  padding: 8px 16px;
-  font-size: 0.95rem;
-  cursor: pointer;
-}
-nav button.active { background: var(--accent); color: #fff; border-color: var(--accent); }
-#search {
-  width: 100%;
-  background: var(--card);
-  color: var(--ink);
-  border: 1px solid var(--line);
-  border-radius: 10px;
-  padding: 10px 14px;
+  min-height: 100vh;
+  color: var(--avorio);
+  font-family: var(--font-testo);
   font-size: 1rem;
+  line-height: 1.55;
+  -webkit-font-smoothing: antialiased;
+  isolation: isolate;
 }
-main { max-width: 900px; margin: 0 auto; padding: 8px 20px 40px; display: grid; gap: 12px; }
+
+/* ---------- Sfondo: luci borgogna che si spostano molto lentamente ---------- */
+body::before {
+  content: "";
+  position: fixed;
+  inset: -20%;
+  z-index: -2;
+  background:
+    radial-gradient(38% 32% at 18% 18%, rgba(163, 32, 58, 0.36), transparent 70%),
+    radial-gradient(30% 28% at 85% 10%, rgba(122, 20, 36, 0.32), transparent 70%),
+    radial-gradient(34% 30% at 70% 82%, rgba(122, 20, 36, 0.24), transparent 70%),
+    radial-gradient(18% 16% at 28% 88%, rgba(185, 138, 46, 0.08), transparent 70%);
+  filter: blur(20px);
+  animation: deriva 70s ease-in-out infinite alternate;
+}
+@keyframes deriva {
+  from { transform: translate3d(-1.5%, 1%, 0); }
+  to   { transform: translate3d(1.5%, -1%, 0); }
+}
+
+/* ---------- Grana pellicola, ferma ---------- */
+body::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  pointer-events: none;
+  opacity: 0.08;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 0.9 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23g)'/%3E%3C/svg%3E");
+}
+
+/* Sfondo che prende i colori della copertina sotto il mouse (lo crea effetti.js) */
+#ambiente {
+  position: fixed;
+  inset: -10%;
+  z-index: -1;
+  pointer-events: none;
+}
+#ambiente img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  filter: blur(100px) saturate(1.4) brightness(0.6);
+  opacity: 0;
+  transition: opacity 1.2s var(--morbido);
+}
+#ambiente img.visibile { opacity: 0.28; }
+
+/* ---------- Intestazione in vetro ---------- */
+.top {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  display: grid;
+  grid-template-columns: 1fr minmax(220px, 340px);
+  grid-template-areas:
+    "titolo cerca"
+    "sotto  sotto"
+    "schede schede";
+  align-items: end;
+  column-gap: 24px;
+  max-width: calc(var(--larghezza) + 40px);
+  margin: 0 auto;
+  padding: 28px 20px 16px;
+}
+.top::before {
+  content: "";
+  position: absolute;
+  inset: 0 calc(50% - 50vw);
+  z-index: -1;
+  background: linear-gradient(to bottom, rgba(5, 3, 4, 0.75), rgba(5, 3, 4, 0.4));
+  backdrop-filter: var(--sfocatura);
+  -webkit-backdrop-filter: var(--sfocatura);
+  border-bottom: 1px solid transparent;
+  opacity: 0;
+  transition: opacity 0.4s var(--morbido), border-color 0.4s var(--morbido);
+}
+body.scorrendo .top::before { opacity: 1; border-bottom-color: var(--bordo); }
+
+h1 {
+  grid-area: titolo;
+  margin: 0;
+  font-family: var(--font-titoli);
+  font-weight: 700;
+  font-size: clamp(2.4rem, 6vw, 4.4rem);
+  line-height: 0.95;
+  letter-spacing: -0.02em;
+  transition: font-size 0.45s var(--morbido);
+}
+/* Piccolo segno oro, come il cursore di un menu di gioco */
+h1::after {
+  content: "";
+  display: inline-block;
+  width: 0.2em;
+  height: 0.2em;
+  margin-left: 0.12em;
+  background: var(--oro);
+}
+
+.sub {
+  grid-area: sotto;
+  margin: 10px 0 20px;
+  max-width: 60ch;
+  max-height: 3em;
+  overflow: hidden;
+  color: var(--grigio);
+  font-size: 1.05rem;
+  transition: opacity 0.3s, margin 0.45s var(--morbido), max-height 0.45s var(--morbido);
+}
+
+body.scorrendo .top { padding-top: 14px; padding-bottom: 12px; }
+body.scorrendo h1 { font-size: 1.6rem; }
+body.scorrendo .sub { opacity: 0; max-height: 0; margin: 0 0 10px; }
+
+/* ---------- Sezioni (Giocati, Da provare...) ---------- */
+nav {
+  grid-area: schede;
+  position: relative;
+  display: inline-flex;
+  justify-self: start;
+  gap: 2px;
+  max-width: 100%;
+  padding: 5px;
+  overflow-x: auto;
+  scrollbar-width: none;
+  background: var(--vetro);
+  border: 1px solid var(--bordo);
+  border-radius: 999px;
+  backdrop-filter: var(--sfocatura);
+  -webkit-backdrop-filter: var(--sfocatura);
+}
+nav::-webkit-scrollbar { display: none; }
+
+nav button {
+  position: relative;
+  z-index: 1;
+  flex: none;
+  padding: 9px 18px;
+  color: var(--grigio);
+  font-family: var(--font-titoli);
+  font-size: 0.98rem;
+  font-weight: 600;
+  letter-spacing: 0.01em;
+  background: none;
+  border: 0;
+  border-radius: 999px;
+  cursor: pointer;
+  transition: color 0.25s var(--morbido);
+}
+nav button:hover { color: var(--avorio); }
+nav button.active { color: #fff; }
+nav:not(.con-indicatore) button.active { background: var(--borgogna); }
+
+/* La "pillola" sotto la sezione attiva (la crea e la sposta effetti.js) */
+.indicatore {
+  position: absolute;
+  z-index: 0;
+  top: 5px;
+  bottom: 5px;
+  left: 0;
+  width: 0;
+  border-radius: 999px;
+  background: linear-gradient(180deg, var(--borgogna-viva), var(--borgogna));
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.18);
+}
+.indicatore::after {
+  content: "";
+  position: absolute;
+  left: 30%;
+  right: 30%;
+  bottom: -1px;
+  height: 2px;
+  border-radius: 2px;
+  background: var(--oro-chiaro);
+}
+
+/* ---------- Ricerca ---------- */
+#search {
+  grid-area: cerca;
+  width: 100%;
+  padding: 11px 16px 11px 42px;
+  color: var(--avorio);
+  font: inherit;
+  background:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='18' height='18' fill='none' stroke='%23a39890' stroke-width='2' stroke-linecap='round'%3E%3Ccircle cx='8' cy='8' r='6'/%3E%3Cpath d='m13 13 4 4'/%3E%3C/svg%3E") no-repeat 16px center,
+    var(--vetro);
+  border: 1px solid var(--bordo);
+  border-radius: 999px;
+  backdrop-filter: var(--sfocatura);
+  -webkit-backdrop-filter: var(--sfocatura);
+  transition: border-color 0.25s, box-shadow 0.25s;
+}
+#search::placeholder { color: var(--grigio); }
+#search:focus {
+  outline: none;
+  border-color: rgba(217, 174, 85, 0.55);
+  box-shadow: 0 0 0 4px rgba(185, 138, 46, 0.14);
+}
+
+/* ---------- Griglia ---------- */
+main {
+  max-width: calc(var(--larghezza) + 40px);
+  margin: 0 auto;
+  padding: 18px 20px 60px;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 300px), 1fr));
+  gap: 22px 18px;
+}
+/* Giochi: colonne di copertine verticali */
+:is(#view[data-sezione="played"], #view[data-sezione="wishlist"]) {
+  grid-template-columns: repeat(var(--colonne), minmax(0, 1fr));
+}
+
+/* ---------- Schede semplici (Offerte, Archivio) ---------- */
 .card {
-  background: var(--card);
-  border: 1px solid var(--line);
-  border-radius: 14px;
-  padding: 16px;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  padding: 10px 10px 18px;
+  background: var(--vetro);
+  border: 1px solid var(--bordo);
+  border-radius: var(--raggio);
+  backdrop-filter: var(--sfocatura);
+  -webkit-backdrop-filter: var(--sfocatura);
+  box-shadow: 0 1px 0 rgba(255, 255, 255, 0.05) inset, 0 20px 40px -24px rgba(0, 0, 0, 0.8);
+  transition: border-color 0.35s var(--morbido), background-color 0.35s var(--morbido);
 }
-.card h3 { margin: 0 0 4px; font-size: 1.1rem; }
-.meta { color: var(--muted); font-size: 0.9rem; }
-.tags { display: flex; gap: 6px; flex-wrap: wrap; margin-top: 8px; }
+.card:hover { border-color: var(--bordo-forte); background-color: rgba(255, 244, 240, 0.065); }
+
+.card h3 {
+  margin: 0;
+  padding: 0 8px;
+  font-family: var(--font-titoli);
+  font-size: 1.12rem;
+  font-weight: 600;
+  line-height: 1.25;
+}
+.score {
+  display: block;
+  margin-top: 3px;
+  color: var(--oro-chiaro);
+  font-size: 0.9rem;
+  font-weight: 600;
+}
+.meta {
+  margin-top: 6px;
+  padding: 0 8px;
+  color: var(--grigio);
+  font-size: 0.92rem;
+  font-variant-numeric: tabular-nums;
+}
+.meta strong { color: var(--avorio); }
+.card p { margin: 10px 8px 0; font-size: 0.95rem; }
+
+img.thumb {
+  order: -1;
+  display: block;
+  width: 100%;
+  aspect-ratio: 460 / 215;
+  object-fit: cover;
+  margin: 0 0 14px;
+  border-radius: var(--raggio-piccolo);
+  background: rgba(255, 244, 240, 0.04);
+}
+
+.tags { display: flex; gap: 6px; flex-wrap: wrap; margin: 12px 8px 0; }
 .tag {
+  padding: 2px 10px;
   font-size: 0.78rem;
-  background: #232838;
-  color: var(--muted);
-  padding: 2px 9px;
+  color: var(--avorio);
+  background: rgba(122, 20, 36, 0.4);
+  border: 1px solid rgba(163, 32, 58, 0.5);
   border-radius: 999px;
 }
-.score { color: var(--good); font-weight: 700; }
-.empty { color: var(--muted); text-align: center; padding: 40px 0; }
-a { color: var(--accent); }
-img.thumb { width: 100%; border-radius: 10px; margin-top: 10px; }
-footer { text-align: center; color: var(--muted); font-size: 0.85rem; padding: 20px; }
-code { background: #232838; padding: 1px 6px; border-radius: 5px; }
+
+/* ---------- Copertine verticali dei giochi (effetti.js aggiunge la classe "poster") ---------- */
+.card.poster {
+  --mx: 50%;
+  --my: 50%;
+  display: block;
+  aspect-ratio: 2 / 3;
+  padding: 0;
+  overflow: hidden;
+  background: #140a0c;
+  border-radius: var(--raggio);
+  box-shadow: 0 24px 40px -26px rgba(0, 0, 0, 0.95);
+  cursor: default;
+  transition: border-color 0.35s var(--morbido), box-shadow 0.35s var(--morbido);
+}
+.card.poster:hover {
+  border-color: rgba(217, 174, 85, 0.45);
+  box-shadow: 0 34px 50px -26px rgba(0, 0, 0, 1);
+}
+
+/* La copertina riempie tutta la scheda */
+.card.poster img.thumb {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  aspect-ratio: auto;
+  margin: 0;
+  border-radius: 0;
+  object-fit: cover;
+  transition: transform 0.8s var(--morbido), filter 0.4s;
+}
+.card.poster:hover img.thumb { transform: scale(1.05); filter: saturate(1.1); }
+
+/* Sfumatura scura in basso, per leggere bene il titolo */
+.card.poster::before {
+  content: "";
+  position: absolute;
+  inset: 45% 0 0;
+  z-index: 1;
+  pointer-events: none;
+  background: linear-gradient(to top, rgba(5, 3, 4, 0.92), rgba(5, 3, 4, 0.5) 45%, transparent);
+}
+
+/* Riflesso dorato che segue il mouse */
+.card.poster::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  pointer-events: none;
+  background: radial-gradient(260px circle at var(--mx) var(--my), rgba(217, 174, 85, 0.14), transparent 60%);
+  opacity: 0;
+  transition: opacity 0.4s var(--morbido);
+}
+.card.poster:hover::after { opacity: 1; }
+
+/* Pannello di vetro con titolo e ore */
+.card.poster .info {
+  position: absolute;
+  left: 8px;
+  right: 8px;
+  bottom: 8px;
+  z-index: 2;
+  padding: 10px 12px 11px;
+  background: rgba(20, 10, 12, 0.42);
+  border: 1px solid rgba(255, 244, 240, 0.1);
+  border-radius: var(--raggio-piccolo);
+  backdrop-filter: blur(14px) saturate(1.4);
+  -webkit-backdrop-filter: blur(14px) saturate(1.4);
+}
+.card.poster h3 { padding: 0; font-size: 1rem; line-height: 1.2; }
+.card.poster .meta { margin-top: 4px; padding: 0; font-size: 0.8rem; line-height: 1.35; color: #c9bdb4; }
+.card.poster .score { font-size: 0.82rem; }
+.card.poster p,
+.card.poster .tags { margin: 8px 0 0; font-size: 0.85rem; }
+
+/* Note e tag compaiono quando passi sopra (su telefono restano visibili) */
+@media (hover: hover) {
+  .card.poster p,
+  .card.poster .tags {
+    display: none;
+  }
+  .card.poster:hover p,
+  .card.poster:hover .tags {
+    display: block;
+  }
+  .card.poster:hover .tags { display: flex; }
+}
+
+/* Copertina orizzontale (quando manca quella verticale): sfondo sfocato dietro */
+.card.poster .sfondo-sfocato {
+  position: absolute;
+  inset: -20px;
+  background: center / cover no-repeat;
+  filter: blur(22px) brightness(0.55) saturate(1.3);
+}
+.card.poster.orizzontale img.thumb {
+  inset: 18% 0 auto;
+  height: auto;
+  aspect-ratio: 460 / 215;
+  box-shadow: 0 18px 30px -12px rgba(0, 0, 0, 0.9);
+}
+
+/* Nessuna copertina */
+.card.poster:not(:has(img.thumb)) {
+  background:
+    repeating-linear-gradient(135deg, rgba(255, 244, 240, 0.03) 0 12px, transparent 12px 24px),
+    linear-gradient(160deg, rgba(122, 20, 36, 0.55), #0c0607 70%);
+}
+
+/* ---------- Altro ---------- */
+.empty {
+  grid-column: 1 / -1;
+  margin: 40px 0;
+  padding: 40px 20px;
+  text-align: center;
+  color: var(--grigio);
+  font-size: 1.05rem;
+  background: var(--vetro);
+  border: 1px dashed var(--bordo-forte);
+  border-radius: var(--raggio);
+}
+
+a { color: var(--oro-chiaro); text-underline-offset: 3px; }
+a:hover { color: #fff; }
+.card a { overflow-wrap: anywhere; }
+
+footer {
+  max-width: var(--larghezza);
+  margin: 0 auto;
+  padding: 24px 20px 40px;
+  text-align: center;
+  color: var(--grigio);
+  font-size: 0.88rem;
+}
+code {
+  padding: 1px 6px;
+  font-size: 0.9em;
+  background: rgba(255, 244, 240, 0.07);
+  border-radius: 5px;
+}
+
+:focus-visible { outline: 2px solid var(--oro-chiaro); outline-offset: 3px; }
+#search:focus-visible { outline: none; }
+::selection { background: var(--borgogna-viva); color: #fff; }
+
+/* ---------- Telefono ---------- */
+@media (max-width: 640px) {
+  .top {
+    grid-template-columns: 1fr;
+    grid-template-areas:
+      "titolo"
+      "sotto"
+      "cerca"
+      "schede";
+    row-gap: 10px;
+    padding: 22px 16px 12px;
+  }
+  .sub { margin: 0; font-size: 0.98rem; }
+  nav { justify-self: stretch; }
+  nav button { flex: 1 0 auto; padding: 8px 11px; font-size: 0.9rem; }
+  body.scorrendo h1 { font-size: 1.3rem; }
+  body.scorrendo .sub { margin: 0; }
+  main { padding: 14px 14px 48px; gap: 14px 12px; }
+  .card.poster .info { left: 6px; right: 6px; bottom: 6px; padding: 8px 9px; }
+  .card.poster h3 { font-size: 0.92rem; }
+  .card.poster .meta { font-size: 0.74rem; }
+}
+
+/* ---------- Chi preferisce meno movimento ---------- */
+@media (prefers-reduced-motion: reduce) {
+  body::before { animation: none; }
+  .card.poster img.thumb, #ambiente img { transition: none; }
+  .card.poster:hover img.thumb { transform: none; }
+}

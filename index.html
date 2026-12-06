@@ -4,7 +4,11 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Game Hub</title>
-  <link rel="stylesheet" href="style.css">
+  <meta name="theme-color" content="#050304">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;600;700&family=Hanken+Grotesk:wght@400;500;600&display=swap">
+  <link rel="stylesheet" href="style.css?v=3">
 </head>
 <body>
   <header class="top">
@@ -22,6 +26,10 @@
   <main id="view"></main>
 
   <footer>Dati in <code>data/</code>. Per aggiungere qualcosa basta chiedere al proprio Claude.</footer>
+  <!-- Animazioni: GSAP e il suo plugin Flip, gratuiti -->
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/gsap.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/Flip.min.js"></script>
   <script src="app.js"></script>
+  <script src="effetti.js?v=3"></script>
 </body>
 </html>
