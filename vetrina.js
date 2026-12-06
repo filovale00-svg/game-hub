@@ -442,6 +442,18 @@
     const persone = Object.entries(gm.orePersone).sort(([a], [b]) => a.localeCompare(b));
     const tot = totaleOre(gm);
     const massimo = Math.max(1, ...persone.map(([, h]) => h));
+    // Chi ha giocato di più (solo dai dati di Steam, niente di inventato)
+    const classifica = [...persone].sort(([, a], [, b]) => b - a);
+    let inTesta = null;
+    let sfida = "";
+    if (classifica.length >= 2) {
+      const scarto = classifica[0][1] - classifica[1][1];
+      if (scarto < 0.5) sfida = "Siete praticamente pari";
+      else {
+        inTesta = classifica[0][0];
+        sfida = `${nomeDi(inTesta)} è avanti di ${ore(scarto)} ore`;
+      }
+    }
     const voti = Object.entries(gm.scores || {}).filter(([, v]) => v != null);
     const etichette = [
       gm.status === "da-provare" ? "Da provare" : "Giocato insieme",
@@ -465,8 +477,9 @@
           ${tot != null ? `
           <div class="scheda-ore">
             <div class="scheda-totale"><strong data-conta="${tot}">${ore(tot)}</strong> ore giocate in totale</div>
+            ${sfida ? `<p class="scheda-sfida">${esc(sfida)}</p>` : ""}
             ${persone.map(([who, h]) => `
-              <div class="riga-ore">
+              <div class="riga-ore${who === inTesta ? " in-testa" : ""}">
                 <b>${esc(nomeDi(who))}</b>
                 <div class="ore-traccia"><div class="ore-pieno" style="width:${(h / massimo) * 100}%"></div></div>
                 <output>${ore(h)} ore</output>
@@ -481,7 +494,7 @@
             <button class="bottone bottone-vetro" type="button" data-azione="chiudi">Torna alla lista</button>
           </div>
         </div>
-        <div class="scheda-poster" data-flip-id="poster-aperto"></div>
+        <div class="scheda-poster" data-flip-id="poster-aperto"><span class="scheda-mirino" aria-hidden="true"></span></div>
       </div>`;
   }
 
@@ -502,7 +515,7 @@
 
     scheda.innerHTML = contenutoScheda(gm);
     const poster = scheda.querySelector(".scheda-poster");
-    poster.append(immagine(gm.poster, gm.orizzontale, ""));
+    poster.prepend(immagine(gm.poster, gm.orizzontale, ""));
 
     // Sfondo largo di Steam; se manca, la copertina sfocata
     const sfondo = scheda.querySelector(".scheda-sfondo");

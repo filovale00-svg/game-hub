@@ -732,14 +732,17 @@ img.thumb {
   position: fixed;
   inset: 0;
   background: center top / cover no-repeat;
+  /* Stesso trattamento della vetrina: colori più spenti, così il testo resta in primo piano */
+  filter: saturate(0.7) brightness(0.8);
 }
 .scheda-sfondo::after {
   content: "";
   position: absolute;
   inset: 0;
   background:
-    linear-gradient(90deg, rgba(5, 3, 4, 0.96) 0%, rgba(5, 3, 4, 0.78) 42%, rgba(5, 3, 4, 0.25) 100%),
-    linear-gradient(to top, var(--nero) 0%, transparent 55%);
+    linear-gradient(90deg, rgba(5, 3, 4, 0.97) 0%, rgba(5, 3, 4, 0.88) 38%, rgba(5, 3, 4, 0.35) 75%, rgba(5, 3, 4, 0.2) 100%),
+    linear-gradient(to top, var(--nero) 0%, transparent 50%),
+    linear-gradient(rgba(92, 14, 28, 0.3), rgba(92, 14, 28, 0.3));
 }
 
 .scheda-contenuto {
@@ -792,22 +795,26 @@ img.thumb {
 }
 .scheda-etichette .stato { background: rgba(122, 20, 36, 0.55); border-color: rgba(163, 32, 58, 0.7); }
 
-/* Ore di gioco in stile HUD */
+/* Ore di gioco: la "sfida" tra Filippo e Forna */
 .scheda-ore {
   width: 100%;
-  padding: 20px 22px;
-  background: rgba(20, 10, 12, 0.5);
-  border: 1px solid var(--bordo);
-  border-radius: var(--raggio);
-  backdrop-filter: var(--sfocatura);
-  -webkit-backdrop-filter: var(--sfocatura);
+  max-width: 520px;
+  padding-top: 18px;
+  border-top: 1px solid var(--bordo-forte);
 }
 .scheda-totale {
   display: flex;
   align-items: baseline;
   gap: 10px;
-  margin-bottom: 16px;
+  margin-bottom: 6px;
   color: var(--grigio);
+}
+.scheda-sfida {
+  margin: 0 0 14px;
+  color: var(--oro-chiaro);
+  font-family: var(--font-titoli);
+  font-size: 0.98rem;
+  font-weight: 600;
 }
 .scheda-totale strong {
   color: var(--avorio);
@@ -826,6 +833,17 @@ img.thumb {
   font-size: 0.95rem;
 }
 .riga-ore b { font-family: var(--font-titoli); font-weight: 600; }
+/* Chi è in testa ha il quadratino oro, lo stesso del titolo "Game Hub" */
+.riga-ore.in-testa b::after {
+  content: "";
+  display: inline-block;
+  width: 0.42em;
+  height: 0.42em;
+  margin-left: 0.4em;
+  vertical-align: 0.08em;
+  background: var(--oro-chiaro);
+  border-radius: 1px;
+}
 .riga-ore output { font-variant-numeric: tabular-nums; color: #d6cac1; }
 .ore-traccia {
   height: 8px;
@@ -852,14 +870,24 @@ img.thumb {
   position: relative;
   justify-self: end;
   width: 100%;
+  max-width: 300px;
   aspect-ratio: 2 / 3;
   overflow: hidden;
-  border-radius: 22px;
+  border-radius: 14px;
   border: 1px solid var(--bordo-forte);
   box-shadow: 0 40px 70px -30px rgba(0, 0, 0, 1);
   background: #140a0c;
 }
 .scheda-poster img { width: 100%; height: 100%; object-fit: cover; display: block; }
+/* Mirino oro sulla copertina, come in vetrina */
+.scheda-mirino {
+  position: absolute;
+  inset: 12px;
+  z-index: 1;
+  pointer-events: none;
+  background: var(--mirino);
+  opacity: 0.9;
+}
 
 .scheda-chiudi {
   position: fixed;
