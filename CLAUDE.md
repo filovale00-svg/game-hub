@@ -11,10 +11,11 @@ Archivio condiviso di Filippo e Forna, due amici che giocano insieme su Discord:
 - **Filippo**: struttura del progetto, dati e schema, importazione da Steam, integrazione con Discord.
 - **Forna**: grafica e identità visiva (`style.css`, colori, font, icone, immagini del sito).
 - Prima di cambiare l'aspetto del sito (colori, layout, font) parlarne con Forna o proporlo in una pull request da fargli vedere. Al contrario, Forna avvisa Filippo prima di toccare `app.js` o la struttura dei dati.
-- Tema attuale: scuro con accento viola.
+- Tema attuale: scuro "vetro e borgogna" con pochi accenti oro scuro, grana pellicola, font Chakra Petch (titoli) e Hanken Grotesk (testi).
 
 ## Come è fatto
 - Sito statico: `index.html`, `style.css`, `app.js`. Nessun framework, nessun backend.
+- Grafica e movimento (cura di Forna): `effetti.js` (copertine verticali, animazioni della lista) e `vetrina.js` (vetrina a rotazione in cima e scheda dettagliata del gioco). Leggono i dati solo per mostrarli, non li modificano. Usano GSAP con i plugin Flip e SplitText, gratuiti, caricati da CDN in `index.html`; se GSAP non si carica il sito funziona lo stesso, senza animazioni.
 - I dati stanno in `data/`, **un file per gioco** (vedi "Schema dei dati"), così Filippo e Forna non vanno in conflitto. `app.js` legge `data/index.json`, carica i file con `fetch` e li mostra.
 - `scripts/build_index.py` rigenera `data/index.json` e controlla che i file siano scritti bene.
 - Pubblicazione prevista con GitHub Pages dal ramo `main`.
@@ -116,6 +117,7 @@ Aggiungere qui ogni nuova decisione, con data, in fondo alla tabella. Le discuss
 | 2026-12-01 | Per provare il sito in locale si usa `python3 -m http.server`, non l'apertura diretta di `index.html`. |
 | 2026-12-01 | Dati divisi in un file per gioco (`data/games/`), con i dati automatici di Steam separati (`data/steam/`, uno per account) da voti e note scritti a mano. Voti per persona. Elenco dei file generato da `scripts/build_index.py`. |
 | 2026-12-01 | Importazione Steam con `scripts/import_steam.py`, solo libreria standard di Python. Chiave in `.env`. Copertine dal CDN di Steam (immagine `header.jpg` del gioco). La variabile `STEAM_ID_AMICO` diventa `STEAM_ID_FORNA` (il nome vecchio è ancora accettato). |
+| 2026-12-06 | Nuova grafica di Forna: tema borgogna/oro con vetro e grana, copertine verticali di Steam (`library_600x900.jpg`), vetrina a rotazione in cima, scheda del gioco nella stessa pagina (link diretto `#gioco-<steamAppId>`). Animazioni con GSAP (Flip, SplitText) da CDN, nei file `effetti.js` e `vetrina.js`. |
 
 ## Cosa vogliamo costruire, in ordine
 1. Archivio base: giochi giocati, da provare, link e immagini (fatto in versione iniziale).

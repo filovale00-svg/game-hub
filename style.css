@@ -99,46 +99,24 @@ body::after {
 }
 #ambiente img.visibile { opacity: 0.28; }
 
-/* ---------- Intestazione in vetro ---------- */
+/* ---------- Intestazione ---------- */
 .top {
-  position: sticky;
-  top: 0;
-  z-index: 10;
-  display: grid;
-  grid-template-columns: 1fr minmax(220px, 340px);
-  grid-template-areas:
-    "titolo cerca"
-    "sotto  sotto"
-    "schede schede";
-  align-items: end;
-  column-gap: 24px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 6px 24px;
   max-width: calc(var(--larghezza) + 40px);
   margin: 0 auto;
-  padding: 28px 20px 16px;
+  padding: 28px 20px 18px;
 }
-.top::before {
-  content: "";
-  position: absolute;
-  inset: 0 calc(50% - 50vw);
-  z-index: -1;
-  background: linear-gradient(to bottom, rgba(5, 3, 4, 0.75), rgba(5, 3, 4, 0.4));
-  backdrop-filter: var(--sfocatura);
-  -webkit-backdrop-filter: var(--sfocatura);
-  border-bottom: 1px solid transparent;
-  opacity: 0;
-  transition: opacity 0.4s var(--morbido), border-color 0.4s var(--morbido);
-}
-body.scorrendo .top::before { opacity: 1; border-bottom-color: var(--bordo); }
-
 h1 {
-  grid-area: titolo;
   margin: 0;
   font-family: var(--font-titoli);
   font-weight: 700;
-  font-size: clamp(2.4rem, 6vw, 4.4rem);
+  font-size: clamp(2rem, 4.6vw, 3.4rem);
   line-height: 0.95;
   letter-spacing: -0.02em;
-  transition: font-size 0.45s var(--morbido);
 }
 /* Piccolo segno oro, come il cursore di un menu di gioco */
 h1::after {
@@ -149,25 +127,44 @@ h1::after {
   margin-left: 0.12em;
   background: var(--oro);
 }
-
 .sub {
-  grid-area: sotto;
-  margin: 10px 0 20px;
+  margin: 0;
   max-width: 60ch;
-  max-height: 3em;
-  overflow: hidden;
   color: var(--grigio);
-  font-size: 1.05rem;
-  transition: opacity 0.3s, margin 0.45s var(--morbido), max-height 0.45s var(--morbido);
+  font-size: 1rem;
 }
 
-body.scorrendo .top { padding-top: 14px; padding-bottom: 12px; }
-body.scorrendo h1 { font-size: 1.6rem; }
-body.scorrendo .sub { opacity: 0; max-height: 0; margin: 0 0 10px; }
+/* ---------- Barra con sezioni e ricerca: resta in alto quando scorri ---------- */
+.barra {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px 20px;
+  max-width: calc(var(--larghezza) + 40px);
+  margin: 0 auto;
+  padding: 14px 20px;
+}
+.barra::before {
+  content: "";
+  position: absolute;
+  inset: 0 calc(50% - 50vw);
+  z-index: -1;
+  background: linear-gradient(to bottom, rgba(5, 3, 4, 0.8), rgba(5, 3, 4, 0.5));
+  backdrop-filter: var(--sfocatura);
+  -webkit-backdrop-filter: var(--sfocatura);
+  border-bottom: 1px solid var(--bordo);
+  opacity: 0;
+  transition: opacity 0.4s var(--morbido);
+}
+body.scorrendo .barra::before { opacity: 1; }
+.barra #search { flex: 0 1 340px; }
 
 /* ---------- Sezioni (Giocati, Da provare...) ---------- */
 nav {
-  grid-area: schede;
   position: relative;
   display: inline-flex;
   justify-self: start;
@@ -229,7 +226,6 @@ nav:not(.con-indicatore) button.active { background: var(--borgogna); }
 
 /* ---------- Ricerca ---------- */
 #search {
-  grid-area: cerca;
   width: 100%;
   padding: 11px 16px 11px 42px;
   color: var(--avorio);
@@ -436,6 +432,395 @@ img.thumb {
     linear-gradient(160deg, rgba(122, 20, 36, 0.55), #0c0607 70%);
 }
 
+/* Le copertine si aprono con un clic */
+.card.poster { cursor: pointer; }
+.card.poster:focus-visible { outline-offset: 4px; }
+
+/* ==========================================================
+   VETRINA: strisce di copertine a rotazione (vetrina.js)
+   ========================================================== */
+#vetrina {
+  max-width: calc(var(--larghezza) + 40px);
+  margin: 0 auto;
+  padding: 0 20px 6px;
+}
+#vetrina:empty { display: none; }
+
+.vetrina-pannello {
+  position: relative;
+  padding: 10px;
+  background: var(--vetro);
+  border: 1px solid var(--bordo);
+  border-radius: 28px;
+  backdrop-filter: var(--sfocatura);
+  -webkit-backdrop-filter: var(--sfocatura);
+  box-shadow: 0 1px 0 rgba(255, 255, 255, 0.06) inset, 0 40px 80px -40px rgba(0, 0, 0, 0.9);
+}
+
+.vetrina-strisce {
+  display: flex;
+  gap: 8px;
+  height: clamp(380px, 60vh, 600px);
+}
+
+.striscia {
+  position: relative;
+  flex: 1 1 0;
+  min-width: 0;
+  padding: 0;
+  overflow: hidden;
+  color: inherit;
+  font: inherit;
+  text-align: left;
+  background: #140a0c;
+  border: 0;
+  border-radius: 20px;
+  cursor: pointer;
+  transition: flex-grow 0.9s var(--morbido);
+  -webkit-tap-highlight-color: transparent;
+}
+.striscia.attiva { flex-grow: 6; }
+
+.striscia img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  filter: saturate(0.7) brightness(0.62);
+  transition: filter 0.8s var(--morbido), transform 1.4s var(--morbido);
+}
+.striscia:hover img { filter: saturate(0.9) brightness(0.8); }
+.striscia.attiva img { filter: none; transform: scale(1.02); }
+
+/* Sfumatura per leggere il titolo sulla striscia aperta */
+.striscia::after {
+  content: "";
+  position: absolute;
+  inset: 40% 0 0;
+  pointer-events: none;
+  background: linear-gradient(to top, rgba(5, 3, 4, 0.95), rgba(5, 3, 4, 0.55) 45%, transparent);
+  opacity: 0.6;
+  transition: opacity 0.6s var(--morbido);
+}
+.striscia.attiva::after { opacity: 1; }
+
+/* Nome in verticale sulle strisce chiuse */
+.striscia-nome {
+  position: absolute;
+  left: 50%;
+  bottom: 18px;
+  z-index: 2;
+  max-height: 75%;
+  overflow: hidden;
+  font-family: var(--font-titoli);
+  font-size: 0.85rem;
+  font-weight: 600;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  writing-mode: vertical-rl;
+  transform: translateX(-50%) rotate(180deg);
+  transition: opacity 0.35s var(--morbido);
+}
+.striscia.attiva .striscia-nome { opacity: 0; }
+
+/* Titolo e ore sulla striscia aperta */
+.striscia-info {
+  position: absolute;
+  left: clamp(16px, 3vw, 30px);
+  right: clamp(16px, 3vw, 30px);
+  bottom: clamp(16px, 3vw, 28px);
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 8px;
+  visibility: hidden;
+}
+.striscia.attiva .striscia-info { visibility: visible; }
+.striscia-titolo {
+  max-width: 16ch;
+  font-family: var(--font-titoli);
+  font-size: clamp(1.7rem, 3.4vw, 3rem);
+  font-weight: 700;
+  line-height: 0.98;
+  letter-spacing: -0.015em;
+  text-wrap: balance;
+}
+.striscia-ore {
+  color: #d6cac1;
+  font-size: 0.95rem;
+  font-variant-numeric: tabular-nums;
+}
+.striscia-apri {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 4px;
+  padding: 8px 14px;
+  font-family: var(--font-titoli);
+  font-size: 0.88rem;
+  font-weight: 600;
+  background: rgba(255, 244, 240, 0.12);
+  border: 1px solid rgba(255, 244, 240, 0.2);
+  border-radius: 999px;
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  transition: background-color 0.3s;
+}
+.striscia:hover .striscia-apri { background: rgba(255, 244, 240, 0.2); }
+
+/* Linea oro che scorre: quanto manca al prossimo gioco */
+.striscia-tempo {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 0;
+  z-index: 3;
+  height: 3px;
+  background: var(--oro-chiaro);
+  transform: scaleX(0);
+  transform-origin: left;
+}
+
+.striscia:focus-visible { outline: 2px solid var(--oro-chiaro); outline-offset: -2px; }
+
+/* Comandi sotto le strisce */
+.vetrina-comandi {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-top: 10px;
+  padding: 2px 4px;
+}
+.vetrina-frecce { display: flex; gap: 8px; }
+
+.bottone {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 12px 20px;
+  color: #fff;
+  font-family: var(--font-titoli);
+  font-size: 1rem;
+  font-weight: 600;
+  text-decoration: none;
+  background: linear-gradient(180deg, var(--borgogna-viva), var(--borgogna));
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 999px;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.2), 0 10px 24px -12px rgba(0, 0, 0, 0.9);
+  cursor: pointer;
+  /* Niente transizione CSS su transform: la gestisce GSAP, e le due cose insieme si intralciano */
+  transition: filter 0.25s, background-color 0.25s;
+}
+.bottone:hover { color: #fff; filter: brightness(1.12); }
+.bottone:active { transform: scale(0.97); }
+.bottone svg { flex: none; }
+.bottone[disabled] { cursor: progress; filter: saturate(0.6); }
+
+.bottone-vetro {
+  background: var(--vetro);
+  border-color: var(--bordo-forte);
+  box-shadow: none;
+  backdrop-filter: var(--sfocatura);
+  -webkit-backdrop-filter: var(--sfocatura);
+}
+.bottone-tondo {
+  justify-content: center;
+  width: 46px;
+  height: 46px;
+  padding: 0;
+}
+
+/* ==========================================================
+   SCHEDA DEL GIOCO: si apre nella stessa pagina (vetrina.js)
+   ========================================================== */
+#scheda-gioco {
+  position: fixed;
+  inset: 0;
+  z-index: 60;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  visibility: hidden;
+}
+#scheda-gioco.aperta { visibility: visible; }
+
+.scheda-fondo {
+  position: fixed;
+  inset: 0;
+  background: var(--nero);
+}
+.scheda-sfondo {
+  position: fixed;
+  inset: 0;
+  background: center top / cover no-repeat;
+}
+.scheda-sfondo::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(90deg, rgba(5, 3, 4, 0.96) 0%, rgba(5, 3, 4, 0.78) 42%, rgba(5, 3, 4, 0.25) 100%),
+    linear-gradient(to top, var(--nero) 0%, transparent 55%);
+}
+
+.scheda-contenuto {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(220px, 330px);
+  align-items: center;
+  gap: clamp(28px, 5vw, 64px);
+  max-width: calc(var(--larghezza) + 40px);
+  min-height: 100%;
+  margin: 0 auto;
+  padding: 96px 20px 64px;
+}
+
+.scheda-testo { display: flex; flex-direction: column; align-items: flex-start; gap: 22px; max-width: 640px; }
+
+.scheda-logo {
+  display: block;
+  max-width: min(460px, 100%);
+  max-height: 170px;
+  object-fit: contain;
+  object-position: left bottom;
+  filter: drop-shadow(0 10px 30px rgba(0, 0, 0, 0.7));
+}
+.scheda-titolo {
+  margin: 0;
+  font-family: var(--font-titoli);
+  font-size: clamp(2.2rem, 5vw, 4.2rem);
+  font-weight: 700;
+  line-height: 0.95;
+  letter-spacing: -0.02em;
+  text-wrap: balance;
+}
+.solo-lettori {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+.scheda-etichette { display: flex; flex-wrap: wrap; gap: 8px; }
+.scheda-etichette span {
+  padding: 4px 12px;
+  font-size: 0.85rem;
+  background: rgba(255, 244, 240, 0.08);
+  border: 1px solid var(--bordo-forte);
+  border-radius: 999px;
+}
+.scheda-etichette .stato { background: rgba(122, 20, 36, 0.55); border-color: rgba(163, 32, 58, 0.7); }
+
+/* Ore di gioco in stile HUD */
+.scheda-ore {
+  width: 100%;
+  padding: 20px 22px;
+  background: rgba(20, 10, 12, 0.5);
+  border: 1px solid var(--bordo);
+  border-radius: var(--raggio);
+  backdrop-filter: var(--sfocatura);
+  -webkit-backdrop-filter: var(--sfocatura);
+}
+.scheda-totale {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+  margin-bottom: 16px;
+  color: var(--grigio);
+}
+.scheda-totale strong {
+  color: var(--avorio);
+  font-family: var(--font-titoli);
+  font-size: clamp(2.4rem, 5vw, 3.4rem);
+  font-weight: 700;
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+}
+.riga-ore {
+  display: grid;
+  grid-template-columns: 76px 1fr auto;
+  align-items: center;
+  gap: 14px;
+  margin-top: 10px;
+  font-size: 0.95rem;
+}
+.riga-ore b { font-family: var(--font-titoli); font-weight: 600; }
+.riga-ore output { font-variant-numeric: tabular-nums; color: #d6cac1; }
+.ore-traccia {
+  height: 8px;
+  overflow: hidden;
+  background: rgba(255, 244, 240, 0.08);
+  border-radius: 999px;
+}
+.ore-pieno {
+  height: 100%;
+  border-radius: inherit;
+  background: linear-gradient(90deg, var(--borgogna), var(--borgogna-viva));
+  transform-origin: left;
+}
+.riga-ore:nth-child(odd) .ore-pieno { background: linear-gradient(90deg, #8a7f78, var(--avorio)); }
+
+.scheda-voti { display: flex; flex-wrap: wrap; gap: 18px; }
+.scheda-voti div { display: flex; align-items: baseline; gap: 6px; color: var(--grigio); }
+.scheda-voti strong { color: var(--oro-chiaro); font-family: var(--font-titoli); font-size: 2rem; line-height: 1; }
+
+.scheda-note { margin: 0; font-size: 1.05rem; line-height: 1.6; max-width: 60ch; }
+.scheda-azioni { display: flex; flex-wrap: wrap; gap: 10px; }
+
+.scheda-poster {
+  position: relative;
+  justify-self: end;
+  width: 100%;
+  aspect-ratio: 2 / 3;
+  overflow: hidden;
+  border-radius: 22px;
+  border: 1px solid var(--bordo-forte);
+  box-shadow: 0 40px 70px -30px rgba(0, 0, 0, 1);
+  background: #140a0c;
+}
+.scheda-poster img { width: 100%; height: 100%; object-fit: cover; display: block; }
+
+.scheda-chiudi {
+  position: fixed;
+  top: 18px;
+  right: 18px;
+  z-index: 4;
+  background: rgba(12, 6, 8, 0.6);
+}
+.scheda-chiudi:hover { background: rgba(122, 20, 36, 0.8); }
+
+@media (max-width: 760px) {
+  /* Sul telefono l'immagine grande sta in alto e il testo sotto; la copertina verticale non serve */
+  .scheda-contenuto {
+    grid-template-columns: 1fr;
+    align-items: start;
+    padding-top: 34vh;
+  }
+  .scheda-poster { display: none; }
+  .scheda-sfondo { background-size: auto 46vh; background-position: 30% top; }
+  .scheda-sfondo::after {
+    background: linear-gradient(to top, var(--nero) 52%, rgba(5, 3, 4, 0.6) 66%, rgba(5, 3, 4, 0.1) 85%);
+  }
+}
+
+@media (max-width: 640px) {
+  #vetrina { padding: 0 14px 6px; }
+  .vetrina-pannello { padding: 8px; border-radius: 24px; }
+  .vetrina-strisce { gap: 6px; height: 440px; }
+  .striscia { border-radius: 16px; }
+  .striscia.attiva { flex-grow: 9; }
+  .striscia-nome { font-size: 0.75rem; }
+  .bottone { padding: 11px 16px; font-size: 0.95rem; white-space: nowrap; }
+  /* Sul telefono si tocca direttamente la striscia: le frecce non servono */
+  .vetrina-frecce { display: none; }
+  .vetrina-comandi .bottone { flex: 1; justify-content: center; }
+  .bottone-tondo { width: 44px; height: 44px; padding: 0; }
+}
+
 /* ---------- Altro ---------- */
 .empty {
   grid-column: 1 / -1;
@@ -474,21 +859,12 @@ code {
 
 /* ---------- Telefono ---------- */
 @media (max-width: 640px) {
-  .top {
-    grid-template-columns: 1fr;
-    grid-template-areas:
-      "titolo"
-      "sotto"
-      "cerca"
-      "schede";
-    row-gap: 10px;
-    padding: 22px 16px 12px;
-  }
-  .sub { margin: 0; font-size: 0.98rem; }
-  nav { justify-self: stretch; }
+  .top { padding: 20px 16px 14px; }
+  .sub { font-size: 0.95rem; }
+  .barra { padding: 10px 14px; }
+  .barra nav { flex: 1 1 100%; justify-self: stretch; }
+  .barra #search { flex: 1 1 100%; }
   nav button { flex: 1 0 auto; padding: 8px 11px; font-size: 0.9rem; }
-  body.scorrendo h1 { font-size: 1.3rem; }
-  body.scorrendo .sub { margin: 0; }
   main { padding: 14px 14px 48px; gap: 14px 12px; }
   .card.poster .info { left: 6px; right: 6px; bottom: 6px; padding: 8px 9px; }
   .card.poster h3 { font-size: 0.92rem; }
@@ -498,6 +874,7 @@ code {
 /* ---------- Chi preferisce meno movimento ---------- */
 @media (prefers-reduced-motion: reduce) {
   body::before { animation: none; }
+  .striscia, .striscia img { transition: none; }
   .card.poster img.thumb, #ambiente img { transition: none; }
   .card.poster:hover img.thumb { transform: none; }
 }

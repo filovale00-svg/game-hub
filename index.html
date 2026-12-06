@@ -8,28 +8,36 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;600;700&family=Hanken+Grotesk:wght@400;500;600&display=swap">
-  <link rel="stylesheet" href="style.css?v=3">
+  <link rel="stylesheet" href="style.css?v=5">
 </head>
 <body>
   <header class="top">
     <h1>Game Hub</h1>
     <p class="sub">L'archivio dei nostri giochi, delle offerte e dei link</p>
+  </header>
+
+  <!-- Vetrina: giochi a rotazione (la riempie vetrina.js) -->
+  <section id="vetrina" aria-label="Giochi in vetrina"></section>
+
+  <div class="barra">
     <nav id="tabs">
       <button data-tab="played" class="active">Giocati</button>
       <button data-tab="wishlist">Da provare</button>
       <button data-tab="deals">Offerte</button>
       <button data-tab="archive">Archivio</button>
     </nav>
-    <input id="search" type="search" placeholder="Cerca per titolo o tag">
-  </header>
+    <input id="search" type="search" placeholder="Cerca per titolo o tag" aria-label="Cerca per titolo o tag">
+  </div>
 
   <main id="view"></main>
 
   <footer>Dati in <code>data/</code>. Per aggiungere qualcosa basta chiedere al proprio Claude.</footer>
-  <!-- Animazioni: GSAP e il suo plugin Flip, gratuiti -->
+  <!-- Animazioni: GSAP con i plugin Flip e SplitText, gratuiti -->
   <script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/gsap.min.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/Flip.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/SplitText.min.js"></script>
   <script src="app.js"></script>
-  <script src="effetti.js?v=3"></script>
+  <script src="effetti.js?v=5"></script>
+  <script src="vetrina.js?v=5"></script>
 </body>
 </html>

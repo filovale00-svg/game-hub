@@ -37,7 +37,13 @@
     for (const card of view.querySelectorAll(".card:not(.poster)")) {
       card.classList.add("poster");
       const titolo = card.querySelector("h3");
-      if (titolo) card.dataset.flipId = titolo.textContent.trim();
+      if (titolo) {
+        card.dataset.flipId = titolo.textContent.trim();
+        // Si apre con un clic o con Invio (la scheda la gestisce vetrina.js)
+        card.tabIndex = 0;
+        card.setAttribute("role", "button");
+        card.setAttribute("aria-label", `${card.dataset.flipId}: apri la scheda`);
+      }
 
       // Titolo, ore, note e tag in un pannello di vetro
       const info = document.createElement("div");
@@ -107,7 +113,9 @@
     spostaPillola();
     prossimaEntrata = true;
     statoFlip = null;
-    if (window.scrollY > 0) window.scrollTo({ top: 0, behavior: anima() ? "smooth" : "auto" });
+    // Se la lista è già stata scorsa, si torna al suo inizio (sotto la vetrina)
+    const inizioLista = view.getBoundingClientRect().top + window.scrollY - (barra?.offsetHeight || 0) - 10;
+    if (window.scrollY > inizioLista) window.scrollTo({ top: inizioLista, behavior: anima() ? "smooth" : "auto" });
   }).observe(tabs, { subtree: true, attributes: true, attributeFilter: ["class"] });
 
   // Prima che app.js ridisegni la lista per la ricerca, ci segniamo dove stavano le copertine
@@ -151,7 +159,7 @@
 
   // Entrata dell'intestazione, una volta sola all'apertura
   if (anima()) {
-    g.from([".top h1", ".top .sub", "#search", "#tabs"], {
+    g.from([".top h1", ".top .sub", ".barra"], {
       autoAlpha: 0,
       y: 12,
       duration: 0.6,
@@ -161,13 +169,10 @@
     });
   }
 
-  // ---------- Intestazione compatta ----------
-  let compatta = false;
+  // ---------- Barra in vetro quando resta attaccata in alto ----------
+  const barra = document.querySelector(".barra");
   function controllaScorrimento() {
-    const y = window.scrollY;
-    if (!compatta && y > 120) compatta = true;
-    else if (compatta && y < 30) compatta = false;
-    document.body.classList.toggle("scorrendo", compatta);
+    document.body.classList.toggle("scorrendo", !!barra && barra.getBoundingClientRect().top <= 0.5);
   }
   addEventListener("scroll", controllaScorrimento, { passive: true });
   controllaScorrimento();
@@ -197,13 +202,22 @@
     };
     prossimo.src = src;
   }
+  // La vetrina può indicare la copertina "di riposo" (quella del gioco in evidenza)
+  let copertinaRiposo = "";
   function nascondiCopertina() {
     clearTimeout(timerUscita);
     timerUscita = setTimeout(() => {
+      if (copertinaRiposo) return mostraCopertina(copertinaRiposo);
       copertinaAttuale = "";
       strati.forEach(img => img.classList.remove("visibile"));
     }, 400);
   }
+  window.GameHubEffetti = {
+    sfondoPredefinito(src) {
+      copertinaRiposo = src || "";
+      if (!schedaAttiva) mostraCopertina(copertinaRiposo);
+    },
+  };
 
   // ---------- Inclinazione leggera delle copertine ----------
   const MAX_GRADI = 4;
