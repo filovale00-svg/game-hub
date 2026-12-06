@@ -11,7 +11,9 @@ Non servono chiavi. Lo script:
 3. per i giochi multiplayer che servono davvero (quelli "da provare" e quelli che ha solo
    uno dei due, così l'altro può comprarlo per giocarci insieme) cerca i prezzi su
    Epic Games Store, GOG, Green Man Gaming e Fanatical tramite CheapShark (gratuito);
-4. scrive data/multiplayer.json, che il sito usa per il filtro "Multiplayer" e per la
+4. aggiunge giochi multiplayer che nessuno dei due ha: i più venduti del momento su Steam
+   ("tendenza") e quelli con sconti enormi e ottime recensioni ("super-sconto");
+5. scrive data/multiplayer.json, che il sito usa per il filtro "Multiplayer" e per la
    scheda "Offerte". Non va modificato a mano.
 
 Prezzi: quelli di Steam sono in euro (store italiano). CheapShark fornisce solo prezzi
@@ -21,12 +23,14 @@ Se un dato manca resta vuoto (null). Usa solo la libreria standard di Python.
 """
 
 import json
+import re
 import sys
 import time
 import urllib.error
 import urllib.parse
 import urllib.request
 from datetime import datetime, timedelta, timezone
+from html import unescape
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -59,6 +63,16 @@ DETAILS_MAX_AGE = timedelta(days=30)
 PAUSE_STEAM = 1.6   # lo store di Steam accetta circa 200 richieste ogni 5 minuti
 PAUSE_SHARK = 1.0
 
+# Giochi nuovi (che nessuno dei due ha), dalla ricerca dello store di Steam filtrata
+# sulla categoria "Multigiocatore".
+STEAM_SEARCH = "https://store.steampowered.com/search/results/"
+TRENDING_MAX = 12          # i più venduti del momento
+TRENDING_MIN_REVIEWS = 200 # anche tra i più venduti, niente giochi appena usciti e senza recensioni
+SUPER_MAX = 15             # i super sconti
+SUPER_MIN_CUT = 70         # sconto minimo per un "super sconto"
+SUPER_MIN_RATING = 80      # recensioni positive minime (%)
+SUPER_MIN_REVIEWS = 1000   # numero minimo di recensioni, per evitare giochi sconosciuti
+
 
 def now():
     return datetime.now(timezone.utc).replace(microsecond=0)
@@ -90,6 +104,65 @@ def read(path, fallback):
         return json.loads(path.read_text(encoding="utf-8"))
     except (OSError, json.JSONDecodeError):
         return fallback
+
+
+def steam_search(params, pages=1, per_page=100):
+    """Righe della ricerca dello store: appid, nome, sconto, prezzo e recensioni."""
+    rows = []
+    for page in range(pages):
+        data = get_json(STEAM_SEARCH, {**params, "category3": 1, "json": 1, "infinite": 1, "cc": "it",
+                                       "start": page * per_page, "count": per_page}) or {}
+        html = data.get("results_html") or ""
+        for block in html.split('data-ds-appid="')[1:]:
+            appid = block.split('"', 1)[0]
+            if not appid.isdigit():
+                continue  # pacchetti con più giochi
+            title = re.search(r'<span class="title">([^<]+)', block)
+            cut = re.search(r'data-discount="(\d+)"', block)
+            final = re.search(r'data-price-final="(\d+)"', block)
+            review = re.search(r"(\d+)% of the ([\d,.]+) user reviews", block)
+            rows.append({
+                "appid": int(appid),
+                "name": unescape(title.group(1)).strip() if title else None,
+                "cut": int(cut.group(1)) if cut else 0,
+                "priceFinal": int(final.group(1)) if final else None,
+                "rating": int(review.group(1)) if review else None,
+                "reviews": int(re.sub(r"[,.]", "", review.group(2))) if review else None,
+            })
+        time.sleep(PAUSE_STEAM)
+    return rows
+
+
+def discover(owned):
+    """Giochi multiplayer che nessuno dei due ha: di tendenza e super sconti."""
+    found = {}
+
+    def add(row, badge):
+        if row["appid"] in owned or not row["priceFinal"]:
+            return False  # già nostro, gratis o senza prezzo
+        e = found.setdefault(row["appid"], {"name": row["name"], "ownedBy": [], "wishlist": False,
+                                            "badges": [], "rating": row["rating"], "reviews": row["reviews"]})
+        if badge not in e["badges"]:
+            e["badges"].append(badge)
+        return True
+
+    trending = 0
+    for row in steam_search({"filter": "topsellers"}, pages=1, per_page=50):
+        if (row["reviews"] or 0) < TRENDING_MIN_REVIEWS:
+            continue
+        if trending < TRENDING_MAX and add(row, "tendenza"):
+            trending += 1
+
+    good = [r for r in steam_search({"filter": "topsellers", "specials": 1}, pages=3)
+            if r["cut"] >= SUPER_MIN_CUT and (r["rating"] or 0) >= SUPER_MIN_RATING
+            and (r["reviews"] or 0) >= SUPER_MIN_REVIEWS]
+    good.sort(key=lambda r: (r["cut"] * r["rating"], r["reviews"]), reverse=True)
+    super_count = 0
+    for row in good:
+        if super_count < SUPER_MAX and add(row, "super-sconto"):
+            super_count += 1
+    print(f"Novità: {trending} di tendenza, {super_count} super sconti (giochi che nessuno dei due ha)")
+    return found
 
 
 def known_games():
@@ -201,6 +274,10 @@ def main():
     old = read(OUT, {}).get("games", {})
     fresh_after = now() - DETAILS_MAX_AGE
     print(f"Giochi conosciuti: {len(games)} (account: {', '.join(accounts) or 'nessuno'})")
+    try:
+        games.update(discover(set(games)))
+    except (urllib.error.URLError, TimeoutError) as e:
+        print(f"Ricerca delle novità non riuscita ({e}): continuo con i nostri giochi.")
 
     # 1. Categorie (multiplayer o no), con cache di 30 giorni.
     details = {}
@@ -278,6 +355,11 @@ def main():
             "wishlist": g["wishlist"],
             "checkedAt": d["checkedAt"],
         }
+        if g.get("badges"):
+            # Giochi nuovi: "tendenza" e/o "super-sconto", con le recensioni di Steam.
+            entry["badges"] = g["badges"]
+            entry["rating"] = g.get("rating")
+            entry["reviews"] = g.get("reviews")
         if appid in targets:
             offers = []
             s = fresh_prices.get(appid)

@@ -1787,3 +1787,7 @@ code {
   border-radius: 999px;
 }
 .nota-prezzi { grid-column: 1 / -1; margin: 18px 8px 0; color: var(--grigio); font-size: 0.82rem; }
+.sezione-offerte { grid-column: 1 / -1; margin: 22px 8px 4px; }
+.sezione-offerte:first-child { margin-top: 0; }
+.sezione-offerte h2 { margin: 0; font-family: var(--font-titoli); font-size: 1.25rem; color: var(--avorio); }
+.sezione-offerte p { margin: 4px 0 0; color: var(--grigio); font-size: 0.9rem; }

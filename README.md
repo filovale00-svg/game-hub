@@ -25,7 +25,7 @@ I file in `data/steam/` li scrive solo l'importazione automatica da Steam: non v
 ```
 python scripts/import_deals.py
 ```
-Cerca i prezzi dei giochi multiplayer che abbiamo in "Da provare" o che ha solo uno dei due, su Steam, Epic Games Store, GOG, Green Man Gaming e Fanatical. Non servono chiavi. Scrive `data/multiplayer.json` (da non modificare a mano), poi `git push`.
+Cerca i prezzi dei giochi multiplayer che abbiamo in "Da provare" o che ha solo uno dei due, su Steam, Epic Games Store, GOG, Green Man Gaming e Fanatical, più le novità multiplayer che nessuno dei due ha (di tendenza o con super sconti). Non servono chiavi. Scrive `data/multiplayer.json` (da non modificare a mano), poi `git push`.
 
 ## Importare i giochi da Steam
 1. Copiare `.env.example` in `.env` (resta solo sul proprio computer) e inserire la chiave Steam e gli account. I profili Steam devono essere pubblici.

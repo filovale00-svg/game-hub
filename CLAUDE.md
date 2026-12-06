@@ -103,7 +103,8 @@ Se Steam non fornisce un dato, il campo resta `null`.
 }
 ```
 - `modes`: `multiplayer`, `co-op`, `pvp`, `online`, `locale`, `mmo`, dalle categorie dello store di Steam. `[]` se non è multiplayer, `null` se Steam non lo dice (gioco tolto dallo store).
-- `offers` c'è solo per i giochi multiplayer non gratuiti che sono "da provare" o che mancano a uno dei due.
+- `offers` c'è solo per i giochi multiplayer non gratuiti che sono "da provare", che mancano a uno dei due, oppure novità.
+- Novità (giochi che nessuno dei due ha, `ownedBy: []`): hanno `badges` (`tendenza` = tra i 12 multiplayer più venduti su Steam con almeno 200 recensioni; `super-sconto` = fino a 15 multiplayer scontati almeno del 70% con almeno l'80% di recensioni positive su almeno 1000), più `rating` (% positive) e `reviews` (numero). Cambiano a ogni importazione.
 - Prezzi: Steam in euro (store italiano); Epic, GOG, Green Man Gaming e Fanatical in dollari da CheapShark (`"currency": "USD"`), **mai convertiti**. Il sito mostra la valuta vera e lo sconto.
 
 ### `data/index.json`: elenco dei file
@@ -112,7 +113,7 @@ Lo genera `python scripts/build_index.py`. **Va rilanciato ogni volta che si agg
 Se si cambia lo schema, aggiornare insieme questa sezione, `app.js` e `scripts/build_index.py`, con una pull request.
 
 ## Offerte dei giochi multiplayer
-`python scripts/import_deals.py`, senza chiavi (store di Steam e CheapShark sono pubblici). Legge librerie e `data/games/`, chiede a Steam le modalità di ogni gioco (rilette solo dopo 30 giorni) e i prezzi dei giochi multiplayer da provare o che mancano a uno dei due, su Steam, Epic Games Store, GOG, Green Man Gaming e Fanatical. Scrive `data/multiplayer.json`. La prima volta ci mette qualche minuto (Steam accetta circa 200 richieste ogni 5 minuti), poi meno. Dopo, controllare la scheda "Offerte" e fare commit e push di `data/multiplayer.json` su `main` (è un contenuto).
+`python scripts/import_deals.py`, senza chiavi (store di Steam e CheapShark sono pubblici). Legge librerie e `data/games/`, chiede a Steam le modalità di ogni gioco (rilette solo dopo 30 giorni) e i prezzi dei giochi multiplayer da provare o che mancano a uno dei due, su Steam, Epic Games Store, GOG, Green Man Gaming e Fanatical. Aggiunge anche le novità che nessuno dei due ha (di tendenza e super sconti, soglie in cima allo script). Scrive `data/multiplayer.json`. La prima volta ci mette qualche minuto (Steam accetta circa 200 richieste ogni 5 minuti), poi meno. Dopo, controllare la scheda "Offerte" e fare commit e push di `data/multiplayer.json` su `main` (è un contenuto).
 
 ## Importare i giochi da Steam
 1. Una volta sola: copiare `.env.example` in `.env` e compilarlo con la chiave Steam (gratuita, da https://steamcommunity.com/dev/apikey) e gli account (`STEAM_ID_FILIPPO`, `STEAM_ID_FORNA`: SteamID64 di 17 cifre o link al profilo). Profilo e "Dettagli dei giochi" devono essere pubblici.
@@ -149,6 +150,7 @@ Aggiungere qui ogni nuova decisione, con data, in fondo alla tabella. Le discuss
 | 2026-12-06 | La stanza dell'ingresso si costruisce in Blender (modelli e materiali CC0 di Poly Haven) e si "cuoce": nel sito arrivano solo il modello compresso e le immagini con la luce, nella cartella `stanza/`. Accesso con password finta e mostrata a schermo. |
 | 2026-12-06 | La luce della stanza segue l'ora del dispositivo (giorno, pomeriggio, sera, notte) mescolando strati cotti, senza calcoli di luce nel browser. Per le animazioni del sito resta solo GSAP: Motion e Anime.js farebbero le stesse cose (doppioni), KokonutUI è per React e il sito non lo usa. |
 | 2026-12-06 | Offerte automatiche solo per i giochi multiplayer (quelli da provare e quelli che manca a uno dei due), dai 5 principali negozi PC: Steam (euro, store italiano) più Epic Games Store, GOG, Green Man Gaming e Fanatical tramite CheapShark (gratuito, senza chiave, prezzi in dollari non convertiti). Script `scripts/import_deals.py`, dati in `data/multiplayer.json`. Nel sito: filtro Tutti/Multiplayer/Co-op/PvP ed etichette delle modalità sulle copertine. In futuro si può passare a IsThereAnyDeal (chiave gratuita) per avere tutti i prezzi in euro. |
+| 2026-12-06 | Nella scheda Offerte anche giochi multiplayer che nessuno dei due ha: "Di tendenza" (più venduti su Steam) e "Super sconto" (almeno -70% e ottime recensioni), dalla ricerca dello store di Steam filtrata su Multigiocatore. Mostrati sotto i nostri, nel gruppo "Novità e super sconti". |
 
 ## Cosa vogliamo costruire, in ordine
 1. Archivio base: giochi giocati, da provare, link e immagini (fatto in versione iniziale).

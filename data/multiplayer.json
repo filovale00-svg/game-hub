@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-06T20:12:42Z",
+  "updatedAt": "2026-12-06T20:24:24Z",
   "stores": [
     "Steam",
     "Epic Games Store",
@@ -103,6 +103,42 @@
           "cut": 0,
           "currency": "USD",
           "url": "https://www.cheapshark.com/redirect?dealID=BViCTyHDy1Mo9zr5Q8BJcFzvRGwamDfVE94S3TzP6YQ%3D"
+        }
+      ]
+    },
+    "1086940": {
+      "name": "Baldur's Gate 3",
+      "modes": [
+        "multiplayer",
+        "co-op",
+        "online"
+      ],
+      "free": false,
+      "ownedBy": [],
+      "wishlist": false,
+      "checkedAt": "2026-12-06T20:24:24Z",
+      "badges": [
+        "tendenza"
+      ],
+      "rating": 96,
+      "reviews": 456158,
+      "cheapsharkId": "202278",
+      "offers": [
+        {
+          "store": "Steam",
+          "price": 59.99,
+          "regular": 59.99,
+          "cut": 0,
+          "currency": "EUR",
+          "url": "https://store.steampowered.com/app/1086940/"
+        },
+        {
+          "store": "GOG",
+          "price": 59.99,
+          "regular": 59.99,
+          "cut": 0,
+          "currency": "USD",
+          "url": "https://www.cheapshark.com/redirect?dealID=KR6JzYIE5jQz4X%2FqfqZL7uqeWAALnY%2Beipr2lwHIFGI%3D"
         }
       ]
     },
@@ -235,6 +271,34 @@
       "wishlist": false,
       "checkedAt": "2026-12-06T20:12:42Z"
     },
+    "960090": {
+      "name": "Bloons TD 6",
+      "modes": [
+        "multiplayer",
+        "co-op",
+        "online"
+      ],
+      "free": false,
+      "ownedBy": [],
+      "wishlist": false,
+      "checkedAt": "2026-12-06T20:22:01Z",
+      "badges": [
+        "super-sconto"
+      ],
+      "rating": 97,
+      "reviews": 234757,
+      "cheapsharkId": "196536",
+      "offers": [
+        {
+          "store": "Steam",
+          "price": 2.75,
+          "regular": 13.79,
+          "cut": 80,
+          "currency": "EUR",
+          "url": "https://store.steampowered.com/app/960090/"
+        }
+      ]
+    },
     "2406770": {
       "name": "Bodycam",
       "modes": [
@@ -303,6 +367,35 @@
       "checkedAt": "2026-12-06T20:12:42Z",
       "cheapsharkId": null,
       "offers": []
+    },
+    "4435490": {
+      "name": "Call of Duty®: Modern Warfare® 4",
+      "modes": [
+        "multiplayer",
+        "co-op",
+        "pvp",
+        "online"
+      ],
+      "free": false,
+      "ownedBy": [],
+      "wishlist": false,
+      "checkedAt": "2026-12-06T20:22:01Z",
+      "badges": [
+        "tendenza"
+      ],
+      "rating": 67,
+      "reviews": 6927,
+      "cheapsharkId": "324340",
+      "offers": [
+        {
+          "store": "Steam",
+          "price": 69.99,
+          "regular": 69.99,
+          "cut": 0,
+          "currency": "EUR",
+          "url": "https://store.steampowered.com/app/4435490/"
+        }
+      ]
     },
     "204450": {
       "name": "Call of Juarez Gunslinger",
@@ -488,6 +581,42 @@
         }
       ]
     },
+    "247080": {
+      "name": "Crypt of the NecroDancer",
+      "modes": [
+        "multiplayer",
+        "co-op",
+        "locale"
+      ],
+      "free": false,
+      "ownedBy": [],
+      "wishlist": false,
+      "checkedAt": "2026-12-06T20:22:01Z",
+      "badges": [
+        "super-sconto"
+      ],
+      "rating": 95,
+      "reviews": 12614,
+      "cheapsharkId": "119755",
+      "offers": [
+        {
+          "store": "Steam",
+          "price": 1.47,
+          "regular": 14.79,
+          "cut": 90,
+          "currency": "EUR",
+          "url": "https://store.steampowered.com/app/247080/"
+        },
+        {
+          "store": "GOG",
+          "price": 1.49,
+          "regular": 14.99,
+          "cut": 90,
+          "currency": "USD",
+          "url": "https://www.cheapshark.com/redirect?dealID=lrsvf%2FpbbYaIY8jJEYIhYFdVRbdB5rFU2iYWQIWABzM%3D"
+        }
+      ]
+    },
     "268910": {
       "name": "Cuphead",
       "modes": [
@@ -557,6 +686,43 @@
       "wishlist": false,
       "checkedAt": "2026-12-06T20:12:42Z"
     },
+    "381210": {
+      "name": "Dead by Daylight",
+      "modes": [
+        "multiplayer",
+        "co-op",
+        "pvp",
+        "online"
+      ],
+      "free": false,
+      "ownedBy": [],
+      "wishlist": false,
+      "checkedAt": "2026-12-06T20:22:01Z",
+      "badges": [
+        "tendenza"
+      ],
+      "rating": 79,
+      "reviews": 267144,
+      "cheapsharkId": "152058",
+      "offers": [
+        {
+          "store": "Steam",
+          "price": 7.99,
+          "regular": 19.99,
+          "cut": 60,
+          "currency": "EUR",
+          "url": "https://store.steampowered.com/app/381210/"
+        },
+        {
+          "store": "Green Man Gaming",
+          "price": 19.99,
+          "regular": 19.99,
+          "cut": 0,
+          "currency": "USD",
+          "url": "https://www.cheapshark.com/redirect?dealID=jU4FJxgG3tdCDbWe%2FvJFnLpGAroIrnaNNXm%2FsUyby2o%3D"
+        }
+      ]
+    },
     "744900": {
       "name": "Dead Frontier 2",
       "modes": [
@@ -598,6 +764,34 @@
       ],
       "wishlist": false,
       "checkedAt": "2026-12-06T20:12:42Z"
+    },
+    "5275590": {
+      "name": "Dirt Town",
+      "modes": [
+        "multiplayer",
+        "co-op",
+        "online"
+      ],
+      "free": false,
+      "ownedBy": [],
+      "wishlist": false,
+      "checkedAt": "2026-12-06T20:22:01Z",
+      "badges": [
+        "tendenza"
+      ],
+      "rating": 95,
+      "reviews": 1040,
+      "cheapsharkId": "340788",
+      "offers": [
+        {
+          "store": "Steam",
+          "price": 19.59,
+          "regular": 24.49,
+          "cut": 20,
+          "currency": "EUR",
+          "url": "https://store.steampowered.com/app/5275590/"
+        }
+      ]
     },
     "632470": {
       "name": "Disco Elysium",
@@ -892,6 +1086,58 @@
       "cheapsharkId": null,
       "offers": []
     },
+    "4530370": {
+      "name": "Football Manager 27",
+      "modes": [
+        "multiplayer",
+        "pvp",
+        "online"
+      ],
+      "free": false,
+      "ownedBy": [],
+      "wishlist": false,
+      "checkedAt": "2026-12-06T20:22:01Z",
+      "badges": [
+        "tendenza"
+      ],
+      "rating": 83,
+      "reviews": 1633,
+      "cheapsharkId": "333920",
+      "offers": [
+        {
+          "store": "Steam",
+          "price": 59.99,
+          "regular": 59.99,
+          "cut": 0,
+          "currency": "EUR",
+          "url": "https://store.steampowered.com/app/4530370/"
+        },
+        {
+          "store": "Green Man Gaming",
+          "price": 52.19,
+          "regular": 59.99,
+          "cut": 13,
+          "currency": "USD",
+          "url": "https://www.cheapshark.com/redirect?dealID=5zDBGwPiXMYRtDCacDvDxWObNGzGkVIuVlDNvjAdSyw%3D"
+        },
+        {
+          "store": "Fanatical",
+          "price": 55.19,
+          "regular": 59.99,
+          "cut": 8,
+          "currency": "USD",
+          "url": "https://www.cheapshark.com/redirect?dealID=TGj6Gg83EQ8ixeXiT6YPTuGTGPH8dq4sgb3%2BMniyzIo%3D"
+        },
+        {
+          "store": "Epic Games Store",
+          "price": 59.99,
+          "regular": 59.99,
+          "cut": 0,
+          "currency": "USD",
+          "url": "https://www.cheapshark.com/redirect?dealID=Cdl38F72BYYBnHtEzV7wSNU%2BT41tz9n%2FUm2c2pZNU6M%3D"
+        }
+      ]
+    },
     "1915380": {
       "name": "Garden Life: A Cozy Simulator",
       "modes": [],
@@ -901,6 +1147,104 @@
       ],
       "wishlist": false,
       "checkedAt": "2026-12-06T20:12:42Z"
+    },
+    "431240": {
+      "name": "Golf With Your Friends",
+      "modes": [
+        "multiplayer",
+        "pvp",
+        "online",
+        "locale"
+      ],
+      "free": false,
+      "ownedBy": [],
+      "wishlist": false,
+      "checkedAt": "2026-12-06T20:22:01Z",
+      "badges": [
+        "super-sconto"
+      ],
+      "rating": 88,
+      "reviews": 37720,
+      "cheapsharkId": "153060",
+      "offers": [
+        {
+          "store": "Steam",
+          "price": 4.99,
+          "regular": 49.99,
+          "cut": 90,
+          "currency": "EUR",
+          "url": "https://store.steampowered.com/app/431240/"
+        },
+        {
+          "store": "Fanatical",
+          "price": 12.83,
+          "regular": 14.99,
+          "cut": 14,
+          "currency": "USD",
+          "url": "https://www.cheapshark.com/redirect?dealID=3lewBcjKQxY3HcujUd0zVXv1%2BE9HUXqKeFlXuc8z0Jw%3D"
+        },
+        {
+          "store": "GOG",
+          "price": 14.99,
+          "regular": 14.99,
+          "cut": 0,
+          "currency": "USD",
+          "url": "https://www.cheapshark.com/redirect?dealID=E27bVS%2FkDG5dgZ1aNnpxhEAGBgzM7xlqRB6YoRl1XEY%3D"
+        },
+        {
+          "store": "Green Man Gaming",
+          "price": 14.99,
+          "regular": 14.99,
+          "cut": 0,
+          "currency": "USD",
+          "url": "https://www.cheapshark.com/redirect?dealID=cBoGKwyJkB%2BxDqNFqyhqO0%2BpkQXpVEG505xY7lxpoYM%3D"
+        }
+      ]
+    },
+    "3240220": {
+      "name": "Grand Theft Auto V Enhanced",
+      "modes": [
+        "multiplayer",
+        "co-op",
+        "pvp",
+        "online"
+      ],
+      "free": false,
+      "ownedBy": [],
+      "wishlist": false,
+      "checkedAt": "2026-12-06T20:22:01Z",
+      "badges": [
+        "tendenza"
+      ],
+      "rating": 82,
+      "reviews": 87033,
+      "cheapsharkId": "298615",
+      "offers": [
+        {
+          "store": "Steam",
+          "price": 19.79,
+          "regular": 44.99,
+          "cut": 56,
+          "currency": "EUR",
+          "url": "https://store.steampowered.com/app/3240220/"
+        },
+        {
+          "store": "Green Man Gaming",
+          "price": 29.99,
+          "regular": 29.99,
+          "cut": 0,
+          "currency": "USD",
+          "url": "https://www.cheapshark.com/redirect?dealID=Ug9lX00BYejHM3ZjuMjVtB34Qc%2BL0Mv2X1DfLx7jUUQ%3D"
+        },
+        {
+          "store": "Epic Games Store",
+          "price": 29.99,
+          "regular": 29.99,
+          "cut": 0,
+          "currency": "USD",
+          "url": "https://www.cheapshark.com/redirect?dealID=mMpQDtPBTm5bE8iNFOXw54XeaqN99Wvtvno80BrI1vM%3D"
+        }
+      ]
     },
     "5066010": {
       "name": "Here Comes the Horde",
@@ -967,6 +1311,35 @@
       "wishlist": false,
       "checkedAt": "2026-12-06T20:12:42Z"
     },
+    "1752080": {
+      "name": "HUNGER",
+      "modes": [
+        "multiplayer",
+        "co-op",
+        "pvp",
+        "online"
+      ],
+      "free": false,
+      "ownedBy": [],
+      "wishlist": false,
+      "checkedAt": "2026-12-06T20:22:01Z",
+      "badges": [
+        "tendenza"
+      ],
+      "rating": 78,
+      "reviews": 1474,
+      "cheapsharkId": null,
+      "offers": [
+        {
+          "store": "Steam",
+          "price": 35.95,
+          "regular": 39.95,
+          "cut": 10,
+          "currency": "EUR",
+          "url": "https://store.steampowered.com/app/1752080/"
+        }
+      ]
+    },
     "783770": {
       "name": "Ironsight",
       "modes": [
@@ -991,6 +1364,223 @@
       ],
       "wishlist": false,
       "checkedAt": "2026-12-06T20:12:42Z"
+    },
+    "578330": {
+      "name": "LEGO® City Undercover",
+      "modes": [
+        "multiplayer",
+        "locale"
+      ],
+      "free": false,
+      "ownedBy": [],
+      "wishlist": false,
+      "checkedAt": "2026-12-06T20:22:01Z",
+      "badges": [
+        "super-sconto"
+      ],
+      "rating": 90,
+      "reviews": 3770,
+      "cheapsharkId": "167316",
+      "offers": [
+        {
+          "store": "Steam",
+          "price": 4.49,
+          "regular": 29.99,
+          "cut": 85,
+          "currency": "EUR",
+          "url": "https://store.steampowered.com/app/578330/"
+        },
+        {
+          "store": "Fanatical",
+          "price": 19.19,
+          "regular": 19.99,
+          "cut": 4,
+          "currency": "USD",
+          "url": "https://www.cheapshark.com/redirect?dealID=leShRl26doqcjD7%2BPIYZX4%2BJtmlxhb0NFA7TRmFtNIo%3D"
+        },
+        {
+          "store": "Green Man Gaming",
+          "price": 19.99,
+          "regular": 19.99,
+          "cut": 0,
+          "currency": "USD",
+          "url": "https://www.cheapshark.com/redirect?dealID=38TdBJoU4xScq2CrhU9SoUZ8qFyIHm%2BFsCQWIe8vJDk%3D"
+        },
+        {
+          "store": "GOG",
+          "price": 19.99,
+          "regular": 19.99,
+          "cut": 0,
+          "currency": "USD",
+          "url": "https://www.cheapshark.com/redirect?dealID=0QY2pHzPa0ni6LORf8XiiAymK2EU0I%2BgiEFsTU%2Ff8l8%3D"
+        }
+      ]
+    },
+    "2950340": {
+      "name": "LEGO® Harry Potter™ Collection",
+      "modes": [
+        "multiplayer",
+        "co-op",
+        "locale"
+      ],
+      "free": false,
+      "ownedBy": [],
+      "wishlist": false,
+      "checkedAt": "2026-12-06T20:22:01Z",
+      "badges": [
+        "super-sconto"
+      ],
+      "rating": 82,
+      "reviews": 1607,
+      "cheapsharkId": "292301",
+      "offers": [
+        {
+          "store": "Steam",
+          "price": 3.99,
+          "regular": 39.99,
+          "cut": 90,
+          "currency": "EUR",
+          "url": "https://store.steampowered.com/app/2950340/"
+        },
+        {
+          "store": "Fanatical",
+          "price": 35.19,
+          "regular": 39.99,
+          "cut": 12,
+          "currency": "USD",
+          "url": "https://www.cheapshark.com/redirect?dealID=4Zf2L6JSVTvs1mFJ1HaCldPgUK2IBC6YEt25zWNrm1w%3D"
+        }
+      ]
+    },
+    "352400": {
+      "name": "LEGO® Jurassic World",
+      "modes": [
+        "multiplayer",
+        "locale"
+      ],
+      "free": false,
+      "ownedBy": [],
+      "wishlist": false,
+      "checkedAt": "2026-12-06T20:22:01Z",
+      "badges": [
+        "super-sconto"
+      ],
+      "rating": 90,
+      "reviews": 3675,
+      "cheapsharkId": "143051",
+      "offers": [
+        {
+          "store": "Steam",
+          "price": 3.99,
+          "regular": 19.99,
+          "cut": 80,
+          "currency": "EUR",
+          "url": "https://store.steampowered.com/app/352400/"
+        },
+        {
+          "store": "Fanatical",
+          "price": 18.99,
+          "regular": 19.99,
+          "cut": 5,
+          "currency": "USD",
+          "url": "https://www.cheapshark.com/redirect?dealID=ubw3PAWL6WSd919cuKszofWxVp1jkYOCBhN2NShhuGg%3D"
+        },
+        {
+          "store": "Green Man Gaming",
+          "price": 19.99,
+          "regular": 19.99,
+          "cut": 0,
+          "currency": "USD",
+          "url": "https://www.cheapshark.com/redirect?dealID=%2BVfcm8cp3wkdDhyVB36wimLMwSdh%2FNlqutNNfHygg1s%3D"
+        }
+      ]
+    },
+    "249130": {
+      "name": "LEGO® Marvel™ Super Heroes",
+      "modes": [
+        "multiplayer",
+        "locale"
+      ],
+      "free": false,
+      "ownedBy": [],
+      "wishlist": false,
+      "checkedAt": "2026-12-06T20:22:01Z",
+      "badges": [
+        "super-sconto"
+      ],
+      "rating": 94,
+      "reviews": 8494,
+      "cheapsharkId": "102285",
+      "offers": [
+        {
+          "store": "Steam",
+          "price": 3.99,
+          "regular": 19.99,
+          "cut": 80,
+          "currency": "EUR",
+          "url": "https://store.steampowered.com/app/249130/"
+        },
+        {
+          "store": "Fanatical",
+          "price": 18.99,
+          "regular": 19.99,
+          "cut": 5,
+          "currency": "USD",
+          "url": "https://www.cheapshark.com/redirect?dealID=D1uknaFkKRVz%2BeXnjYJ5UiH9Cu%2FFYm2pueoHj%2Bg6%2BPU%3D"
+        },
+        {
+          "store": "Green Man Gaming",
+          "price": 19.99,
+          "regular": 19.99,
+          "cut": 0,
+          "currency": "USD",
+          "url": "https://www.cheapshark.com/redirect?dealID=dj6SD5DiB7lrtDG0NbIrb3feCcHtvLLokpxs3HtF%2F0M%3D"
+        }
+      ]
+    },
+    "920210": {
+      "name": "LEGO® Star Wars™: The Skywalker Saga",
+      "modes": [
+        "multiplayer",
+        "co-op",
+        "locale"
+      ],
+      "free": false,
+      "ownedBy": [],
+      "wishlist": false,
+      "checkedAt": "2026-12-06T20:22:01Z",
+      "badges": [
+        "super-sconto"
+      ],
+      "rating": 89,
+      "reviews": 26862,
+      "cheapsharkId": "239704",
+      "offers": [
+        {
+          "store": "Steam",
+          "price": 4.99,
+          "regular": 49.99,
+          "cut": 90,
+          "currency": "EUR",
+          "url": "https://store.steampowered.com/app/920210/"
+        },
+        {
+          "store": "Fanatical",
+          "price": 44.49,
+          "regular": 49.99,
+          "cut": 11,
+          "currency": "USD",
+          "url": "https://www.cheapshark.com/redirect?dealID=H8xzjD%2BHVji2lZ2pgVjqaGbLSpmpAt4R6XIeZMLX2Ic%3D"
+        },
+        {
+          "store": "Green Man Gaming",
+          "price": 49.99,
+          "regular": 49.99,
+          "cut": 0,
+          "currency": "USD",
+          "url": "https://www.cheapshark.com/redirect?dealID=X6zfujnkHFl2uDcKvwTfVK3BgYjwPJBgMEpOAlqlKog%3D"
+        }
+      ]
     },
     "424840": {
       "name": "Little Nightmares",
@@ -1524,6 +2114,51 @@
       "wishlist": false,
       "checkedAt": "2026-12-06T20:12:42Z"
     },
+    "4084710": {
+      "name": "Rayman Legends Retold",
+      "modes": [
+        "multiplayer",
+        "co-op",
+        "pvp",
+        "locale"
+      ],
+      "free": false,
+      "ownedBy": [],
+      "wishlist": false,
+      "checkedAt": "2026-12-06T20:22:01Z",
+      "badges": [
+        "tendenza"
+      ],
+      "rating": 83,
+      "reviews": 1061,
+      "cheapsharkId": "323859",
+      "offers": [
+        {
+          "store": "Steam",
+          "price": 39.99,
+          "regular": 39.99,
+          "cut": 0,
+          "currency": "EUR",
+          "url": "https://store.steampowered.com/app/4084710/"
+        },
+        {
+          "store": "Green Man Gaming",
+          "price": 33.19,
+          "regular": 39.99,
+          "cut": 17,
+          "currency": "USD",
+          "url": "https://www.cheapshark.com/redirect?dealID=qDUaiyiW6xIGfril5Nia3sJ%2BCfAF5uWgY8PwdcgrDUE%3D"
+        },
+        {
+          "store": "Epic Games Store",
+          "price": 39.99,
+          "regular": 39.99,
+          "cut": 0,
+          "currency": "USD",
+          "url": "https://www.cheapshark.com/redirect?dealID=MlG6%2BgoMmuP91MAYEpvPXk6V8HihoasZ8X%2BSZY8kx6M%3D"
+        }
+      ]
+    },
     "1144200": {
       "name": "Ready or Not",
       "modes": [
@@ -1554,6 +2189,43 @@
       ],
       "wishlist": false,
       "checkedAt": "2026-12-06T20:12:42Z"
+    },
+    "1174180": {
+      "name": "Red Dead Redemption 2",
+      "modes": [
+        "multiplayer",
+        "co-op",
+        "pvp",
+        "online"
+      ],
+      "free": false,
+      "ownedBy": [],
+      "wishlist": false,
+      "checkedAt": "2026-12-06T20:22:01Z",
+      "badges": [
+        "tendenza"
+      ],
+      "rating": 92,
+      "reviews": 329628,
+      "cheapsharkId": "206516",
+      "offers": [
+        {
+          "store": "Steam",
+          "price": 14.99,
+          "regular": 59.99,
+          "cut": 75,
+          "currency": "EUR",
+          "url": "https://store.steampowered.com/app/1174180/"
+        },
+        {
+          "store": "Green Man Gaming",
+          "price": 59.99,
+          "regular": 59.99,
+          "cut": 0,
+          "currency": "USD",
+          "url": "https://www.cheapshark.com/redirect?dealID=vRipmlfXyzLEFZN3L1vD0CqlPlumbxzPAooThDLznDU%3D"
+        }
+      ]
     },
     "1557990": {
       "name": "Retail Royale",
@@ -1612,6 +2284,34 @@
       "wishlist": false,
       "checkedAt": "2026-12-06T20:12:42Z"
     },
+    "5279840": {
+      "name": "SCRAPSCRAP",
+      "modes": [
+        "multiplayer",
+        "co-op",
+        "online"
+      ],
+      "free": false,
+      "ownedBy": [],
+      "wishlist": false,
+      "checkedAt": "2026-12-06T20:22:01Z",
+      "badges": [
+        "tendenza"
+      ],
+      "rating": 97,
+      "reviews": 1754,
+      "cheapsharkId": "340498",
+      "offers": [
+        {
+          "store": "Steam",
+          "price": 6.23,
+          "regular": 7.79,
+          "cut": 20,
+          "currency": "EUR",
+          "url": "https://store.steampowered.com/app/5279840/"
+        }
+      ]
+    },
     "1482620": {
       "name": "Slappyball",
       "modes": [
@@ -1659,6 +2359,43 @@
       "wishlist": false,
       "checkedAt": "2026-12-06T20:12:42Z"
     },
+    "2001120": {
+      "name": "Split Fiction",
+      "modes": [
+        "multiplayer",
+        "co-op",
+        "online",
+        "locale"
+      ],
+      "free": false,
+      "ownedBy": [],
+      "wishlist": false,
+      "checkedAt": "2026-12-06T20:22:01Z",
+      "badges": [
+        "tendenza"
+      ],
+      "rating": 96,
+      "reviews": 24403,
+      "cheapsharkId": "295865",
+      "offers": [
+        {
+          "store": "Steam",
+          "price": 29.99,
+          "regular": 49.99,
+          "cut": 40,
+          "currency": "EUR",
+          "url": "https://store.steampowered.com/app/2001120/"
+        },
+        {
+          "store": "Epic Games Store",
+          "price": 49.99,
+          "regular": 49.99,
+          "cut": 0,
+          "currency": "USD",
+          "url": "https://www.cheapshark.com/redirect?dealID=k9IXyknWg42WNM7wAEbCzuE1PZbRln%2FEgnqlztDVS1A%3D"
+        }
+      ]
+    },
     "677620": {
       "name": "Splitgate",
       "modes": [
@@ -1673,6 +2410,85 @@
       ],
       "wishlist": false,
       "checkedAt": "2026-12-06T20:12:42Z"
+    },
+    "460920": {
+      "name": "Steep™",
+      "modes": [
+        "multiplayer",
+        "pvp",
+        "online"
+      ],
+      "free": false,
+      "ownedBy": [],
+      "wishlist": false,
+      "checkedAt": "2026-12-06T20:22:01Z",
+      "badges": [
+        "super-sconto"
+      ],
+      "rating": 84,
+      "reviews": 13209,
+      "cheapsharkId": "153990",
+      "offers": [
+        {
+          "store": "Steam",
+          "price": 4.49,
+          "regular": 29.99,
+          "cut": 85,
+          "currency": "EUR",
+          "url": "https://store.steampowered.com/app/460920/"
+        },
+        {
+          "store": "Green Man Gaming",
+          "price": 29.99,
+          "regular": 29.99,
+          "cut": 0,
+          "currency": "USD",
+          "url": "https://www.cheapshark.com/redirect?dealID=tfZdRyvVMRL6XgaPs20mV09Aj%2BtOKqEK8lzIwJ%2F4XqU%3D"
+        }
+      ]
+    },
+    "40980": {
+      "name": "Stronghold Legends: Steam Edition",
+      "modes": [
+        "multiplayer",
+        "co-op"
+      ],
+      "free": false,
+      "ownedBy": [],
+      "wishlist": false,
+      "checkedAt": "2026-12-06T20:22:01Z",
+      "badges": [
+        "super-sconto"
+      ],
+      "rating": 87,
+      "reviews": 1105,
+      "cheapsharkId": "158605",
+      "offers": [
+        {
+          "store": "Steam",
+          "price": 3.74,
+          "regular": 24.99,
+          "cut": 85,
+          "currency": "EUR",
+          "url": "https://store.steampowered.com/app/40980/"
+        },
+        {
+          "store": "Fanatical",
+          "price": 14.99,
+          "regular": 14.99,
+          "cut": 0,
+          "currency": "USD",
+          "url": "https://www.cheapshark.com/redirect?dealID=ManujzSoOin%2BVSu98ea7G7FeZ8ukYdV1f%2F2%2ByBQ7A4g%3D"
+        },
+        {
+          "store": "Green Man Gaming",
+          "price": 14.99,
+          "regular": 14.99,
+          "cut": 0,
+          "currency": "USD",
+          "url": "https://www.cheapshark.com/redirect?dealID=1gr36P7nyxtJ5aUaPlwl4qUs8p47iy3gUmOoeM4Ip5s%3D"
+        }
+      ]
     },
     "1677740": {
       "name": "Stumble Guys",
@@ -1970,6 +2786,50 @@
         }
       ]
     },
+    "1577120": {
+      "name": "The Quarry",
+      "modes": [
+        "multiplayer",
+        "co-op",
+        "locale"
+      ],
+      "free": false,
+      "ownedBy": [],
+      "wishlist": false,
+      "checkedAt": "2026-12-06T20:22:01Z",
+      "badges": [
+        "super-sconto"
+      ],
+      "rating": 83,
+      "reviews": 8561,
+      "cheapsharkId": "242111",
+      "offers": [
+        {
+          "store": "Steam",
+          "price": 6.99,
+          "regular": 69.99,
+          "cut": 90,
+          "currency": "EUR",
+          "url": "https://store.steampowered.com/app/1577120/"
+        },
+        {
+          "store": "Fanatical",
+          "price": 52.79,
+          "regular": 59.99,
+          "cut": 12,
+          "currency": "USD",
+          "url": "https://www.cheapshark.com/redirect?dealID=9IM0l9sGM7XQFWroQijyD7EGip62iBrBu4uk32aUlWA%3D"
+        },
+        {
+          "store": "Green Man Gaming",
+          "price": 59.99,
+          "regular": 59.99,
+          "cut": 0,
+          "currency": "USD",
+          "url": "https://www.cheapshark.com/redirect?dealID=HjVXsmJ1XLolO0OpecoPEpoj64IJ6214sm5ksupYUes%3D"
+        }
+      ]
+    },
     "1703340": {
       "name": "The Stanley Parable: Ultra Deluxe",
       "modes": [],
@@ -2014,6 +2874,23 @@
       ],
       "wishlist": false,
       "checkedAt": "2026-12-06T20:12:42Z"
+    },
+    "518790": {
+      "name": "theHunter: Call of the Wild™",
+      "modes": [
+        "multiplayer",
+        "co-op",
+        "online"
+      ],
+      "free": true,
+      "ownedBy": [],
+      "wishlist": false,
+      "checkedAt": "2026-12-06T20:22:01Z",
+      "badges": [
+        "super-sconto"
+      ],
+      "rating": 89,
+      "reviews": 77014
     },
     "475150": {
       "name": "Titan Quest Anniversary Edition",
@@ -2145,6 +3022,59 @@
         }
       ]
     },
+    "690640": {
+      "name": "Trine 4: The Nightmare Prince",
+      "modes": [
+        "multiplayer",
+        "co-op",
+        "online",
+        "locale"
+      ],
+      "free": false,
+      "ownedBy": [],
+      "wishlist": false,
+      "checkedAt": "2026-12-06T20:22:01Z",
+      "badges": [
+        "super-sconto"
+      ],
+      "rating": 93,
+      "reviews": 2925,
+      "cheapsharkId": "204421",
+      "offers": [
+        {
+          "store": "Steam",
+          "price": 2.99,
+          "regular": 29.99,
+          "cut": 90,
+          "currency": "EUR",
+          "url": "https://store.steampowered.com/app/690640/"
+        },
+        {
+          "store": "GOG",
+          "price": 5.99,
+          "regular": 29.99,
+          "cut": 80,
+          "currency": "USD",
+          "url": "https://www.cheapshark.com/redirect?dealID=paxPGZb%2BeZGtsIMzWN5IR9qLba0TRfe14KlFdyT3cgI%3D"
+        },
+        {
+          "store": "Fanatical",
+          "price": 25.49,
+          "regular": 29.99,
+          "cut": 15,
+          "currency": "USD",
+          "url": "https://www.cheapshark.com/redirect?dealID=r59mskvjQi69OMseQaHFwj%2FfPdUCVGWsLvoKW3Ki36c%3D"
+        },
+        {
+          "store": "Green Man Gaming",
+          "price": 29.99,
+          "regular": 29.99,
+          "cut": 0,
+          "currency": "USD",
+          "url": "https://www.cheapshark.com/redirect?dealID=wRj94TzdcbMcU0yGIROKKgaxKuiChM4gyQrc0IQMQLs%3D"
+        }
+      ]
+    },
     "302060": {
       "name": "Trucks & Trailers",
       "modes": [],
@@ -2245,6 +3175,95 @@
       "wishlist": false,
       "checkedAt": "2026-12-06T20:12:42Z"
     },
+    "2272360": {
+      "name": "Warhammer 40,000: Dawn of War IV",
+      "modes": [
+        "multiplayer",
+        "co-op",
+        "pvp",
+        "online"
+      ],
+      "free": false,
+      "ownedBy": [],
+      "wishlist": false,
+      "checkedAt": "2026-12-06T20:22:01Z",
+      "badges": [
+        "tendenza"
+      ],
+      "rating": 80,
+      "reviews": 5676,
+      "cheapsharkId": "323125",
+      "offers": [
+        {
+          "store": "Steam",
+          "price": 59.99,
+          "regular": 59.99,
+          "cut": 0,
+          "currency": "EUR",
+          "url": "https://store.steampowered.com/app/2272360/"
+        },
+        {
+          "store": "Fanatical",
+          "price": 52.19,
+          "regular": 59.99,
+          "cut": 13,
+          "currency": "USD",
+          "url": "https://www.cheapshark.com/redirect?dealID=Oxe8GWAfFPsWDBvxDZjqzyZ%2FKbJyuTi7bXL13uM2S6E%3D"
+        },
+        {
+          "store": "Green Man Gaming",
+          "price": 53.99,
+          "regular": 59.99,
+          "cut": 10,
+          "currency": "USD",
+          "url": "https://www.cheapshark.com/redirect?dealID=VJInJ%2FuRDdE0PuXfj9FvQrirW9UD80TWpTN1hUzUAIg%3D"
+        }
+      ]
+    },
+    "552500": {
+      "name": "Warhammer: Vermintide 2",
+      "modes": [
+        "multiplayer",
+        "co-op",
+        "online"
+      ],
+      "free": false,
+      "ownedBy": [],
+      "wishlist": false,
+      "checkedAt": "2026-12-06T20:22:01Z",
+      "badges": [
+        "super-sconto"
+      ],
+      "rating": 90,
+      "reviews": 44154,
+      "cheapsharkId": "174250",
+      "offers": [
+        {
+          "store": "Steam",
+          "price": 2.79,
+          "regular": 27.99,
+          "cut": 90,
+          "currency": "EUR",
+          "url": "https://store.steampowered.com/app/552500/"
+        },
+        {
+          "store": "Fanatical",
+          "price": 2.39,
+          "regular": 29.99,
+          "cut": 92,
+          "currency": "USD",
+          "url": "https://www.cheapshark.com/redirect?dealID=JGpINc61AfxQI66303EJkrVoFeH%2FQr87wFQJnIvEyVc%3D"
+        },
+        {
+          "store": "Green Man Gaming",
+          "price": 29.99,
+          "regular": 29.99,
+          "cut": 0,
+          "currency": "USD",
+          "url": "https://www.cheapshark.com/redirect?dealID=SLdDwD5HH5b9nCMcGrTEc72z9DHfN3tk4tajNcNbkho%3D"
+        }
+      ]
+    },
     "582500": {
       "name": "We Were Here",
       "modes": [
@@ -2259,6 +3278,59 @@
       ],
       "wishlist": false,
       "checkedAt": "2026-12-06T20:12:42Z"
+    },
+    "217200": {
+      "name": "Worms Armageddon",
+      "modes": [
+        "multiplayer",
+        "pvp",
+        "online",
+        "locale"
+      ],
+      "free": false,
+      "ownedBy": [],
+      "wishlist": false,
+      "checkedAt": "2026-12-06T20:22:01Z",
+      "badges": [
+        "super-sconto"
+      ],
+      "rating": 93,
+      "reviews": 3721,
+      "cheapsharkId": "89141",
+      "offers": [
+        {
+          "store": "Steam",
+          "price": 2.99,
+          "regular": 14.99,
+          "cut": 80,
+          "currency": "EUR",
+          "url": "https://store.steampowered.com/app/217200/"
+        },
+        {
+          "store": "GOG",
+          "price": 7.49,
+          "regular": 14.99,
+          "cut": 50,
+          "currency": "USD",
+          "url": "https://www.cheapshark.com/redirect?dealID=XsdiW%2Bu8bQGkXHscttDpnIpEg26DdawlBEtBfVPnsvc%3D"
+        },
+        {
+          "store": "Fanatical",
+          "price": 14.24,
+          "regular": 14.99,
+          "cut": 5,
+          "currency": "USD",
+          "url": "https://www.cheapshark.com/redirect?dealID=GJGdchtgNT51JA9ByYJ3MMsT5xvB9IsB%2BiaZw%2FSBvZ4%3D"
+        },
+        {
+          "store": "Green Man Gaming",
+          "price": 14.99,
+          "regular": 14.99,
+          "cut": 0,
+          "currency": "USD",
+          "url": "https://www.cheapshark.com/redirect?dealID=o8GD0WftPee4bfqJJVuyT1oED4x%2BnMKmT5eU1%2FBPg%2BU%3D"
+        }
+      ]
     },
     "1449850": {
       "name": "Yu-Gi-Oh!  Master Duel",
