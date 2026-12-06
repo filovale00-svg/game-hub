@@ -1735,3 +1735,55 @@ code {
   .card.poster:has(img.thumb:not(.pronta)) { animation: none; }
   .card.poster img.thumb, .card.poster .info, body::before, #luce-vetrina img { translate: none !important; }
 }
+
+/* ---------- Filtro modalità e offerte multiplayer ----------
+   Aggiunto da Filippo con le offerte (scripts/import_deals.py): stile provvisorio
+   con i colori del tema, da rivedere con Forna. */
+#filtri {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+#filtri button {
+  padding: 6px 14px;
+  color: var(--grigio);
+  font-family: var(--font-titoli);
+  font-size: 0.85rem;
+  font-weight: 600;
+  background: var(--vetro);
+  border: 1px solid var(--bordo);
+  border-radius: 999px;
+  cursor: pointer;
+  transition: color 0.25s var(--morbido), border-color 0.25s var(--morbido);
+}
+#filtri button:hover { color: var(--avorio); border-color: var(--bordo-forte); }
+#filtri button.active { color: var(--nero); background: var(--oro-chiaro); border-color: var(--oro-chiaro); }
+
+.tag.modo { background: rgba(185, 138, 46, 0.14); border-color: rgba(217, 174, 85, 0.45); color: var(--oro-chiaro); }
+
+.card.offerta .prezzi { list-style: none; margin: 12px 8px 0; padding: 0; display: grid; gap: 4px; }
+.card.offerta .prezzi a {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  padding: 7px 10px;
+  color: var(--avorio);
+  text-decoration: none;
+  background: var(--vetro);
+  border: 1px solid var(--bordo);
+  border-radius: var(--raggio-piccolo);
+  font-variant-numeric: tabular-nums;
+}
+.card.offerta .prezzi a:hover { border-color: var(--bordo-forte); }
+.card.offerta .prezzi .migliore a { border-color: rgba(217, 174, 85, 0.55); }
+.card.offerta .negozio { flex: 1; color: var(--grigio); font-size: 0.9rem; }
+.card.offerta .prezzi s { color: var(--grigio); font-size: 0.85rem; }
+.card.offerta .sconto {
+  padding: 1px 7px;
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: #fff;
+  background: var(--borgogna-viva);
+  border-radius: 999px;
+}
+.nota-prezzi { grid-column: 1 / -1; margin: 18px 8px 0; color: var(--grigio); font-size: 0.82rem; }

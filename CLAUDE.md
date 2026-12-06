@@ -25,10 +25,10 @@ Archivio condiviso di Filippo e Forna, due amici che giocano insieme su Discord:
 Aprire `index.html` con un doppio clic **non funziona**: il browser blocca `fetch` sui file locali (`file://`) e le liste restano vuote. Serve un piccolo server locale, dalla cartella del progetto:
 
 ```
-python3 -m http.server 8000
+python -m http.server 8000
 ```
 
-Su Windows, se `python3` non esiste, usare `python -m http.server 8000`. Poi aprire http://localhost:8000 e controllare che tutte e quattro le schede mostrino i dati senza errori nella console del browser. Per fermare il server: `Ctrl+C`.
+Su Windows usare `python` (o `py`): `python3` spesso apre il Microsoft Store invece di partire. Su Mac e Linux può servire `python3`. Poi aprire http://localhost:8000 e controllare che tutte e quattro le schede mostrino i dati senza errori nella console del browser. Per fermare il server: `Ctrl+C`.
 
 ## Schema dei dati
 Ogni elemento sta nel proprio file JSON. Il nome del file è il titolo in minuscolo con trattini, per esempio `data/games/hades.json`. Campi facoltativi: se un dato non c'è, ometterlo, mai inventarlo.
@@ -84,25 +84,50 @@ Se Steam non fornisce un dato, il campo resta `null`.
 | `date` | testo `AAAA-MM-GG` | no | Quando è stata vista l'offerta |
 | `url` | link | no | Link all'offerta (G2A solo come link manuale) |
 
+### `data/multiplayer.json`: modalità e offerte, automatico
+**Lo scrive solo `scripts/import_deals.py`: non modificarlo a mano.** Per ogni gioco che conosciamo (librerie Steam e `data/games/`), con chiave lo `steamAppId`:
+
+```json
+{
+  "updatedAt": "2026-12-06T20:00:00Z",
+  "stores": ["Steam", "Epic Games Store", "GOG", "Green Man Gaming", "Fanatical"],
+  "games": {
+    "218620": {
+      "name": "PAYDAY 2", "modes": ["multiplayer", "co-op", "online"], "free": false,
+      "ownedBy": ["filippo"], "wishlist": true, "checkedAt": "2026-12-06T20:00:00Z",
+      "offers": [
+        { "store": "Steam", "price": 4.74, "regular": 9.49, "cut": 50, "currency": "EUR", "url": "https://store.steampowered.com/app/218620/" }
+      ]
+    }
+  }
+}
+```
+- `modes`: `multiplayer`, `co-op`, `pvp`, `online`, `locale`, `mmo`, dalle categorie dello store di Steam. `[]` se non è multiplayer, `null` se Steam non lo dice (gioco tolto dallo store).
+- `offers` c'è solo per i giochi multiplayer non gratuiti che sono "da provare" o che mancano a uno dei due.
+- Prezzi: Steam in euro (store italiano); Epic, GOG, Green Man Gaming e Fanatical in dollari da CheapShark (`"currency": "USD"`), **mai convertiti**. Il sito mostra la valuta vera e lo sconto.
+
 ### `data/index.json`: elenco dei file
-Lo genera `python3 scripts/build_index.py`. **Va rilanciato ogni volta che si aggiunge, rinomina o toglie un file** in `data/games`, `data/archive` o `data/steam`. Se git segnala un conflitto su questo file, basta rilanciare lo script.
+Lo genera `python scripts/build_index.py`. **Va rilanciato ogni volta che si aggiunge, rinomina o toglie un file** in `data/games`, `data/archive` o `data/steam`. Se git segnala un conflitto su questo file, basta rilanciare lo script.
 
 Se si cambia lo schema, aggiornare insieme questa sezione, `app.js` e `scripts/build_index.py`, con una pull request.
 
+## Offerte dei giochi multiplayer
+`python scripts/import_deals.py`, senza chiavi (store di Steam e CheapShark sono pubblici). Legge librerie e `data/games/`, chiede a Steam le modalità di ogni gioco (rilette solo dopo 30 giorni) e i prezzi dei giochi multiplayer da provare o che mancano a uno dei due, su Steam, Epic Games Store, GOG, Green Man Gaming e Fanatical. Scrive `data/multiplayer.json`. La prima volta ci mette qualche minuto (Steam accetta circa 200 richieste ogni 5 minuti), poi meno. Dopo, controllare la scheda "Offerte" e fare commit e push di `data/multiplayer.json` su `main` (è un contenuto).
+
 ## Importare i giochi da Steam
 1. Una volta sola: copiare `.env.example` in `.env` e compilarlo con la chiave Steam (gratuita, da https://steamcommunity.com/dev/apikey) e gli account (`STEAM_ID_FILIPPO`, `STEAM_ID_FORNA`: SteamID64 di 17 cifre o link al profilo). Profilo e "Dettagli dei giochi" devono essere pubblici.
-2. Lanciare `python3 scripts/import_steam.py` (oppure `python3 scripts/import_steam.py filippo` per un solo account).
+2. Lanciare `python scripts/import_steam.py` (oppure `python scripts/import_steam.py filippo` per un solo account).
 3. Lo script scrive `data/steam/<nome>.json` con giochi posseduti, minuti giocati e copertina, poi aggiorna `data/index.json`. Se un profilo è privato o Steam non risponde, avvisa e lascia il file precedente com'era.
-4. Controllare il sito con `python3 -m http.server 8000`, poi commit e push di `data/steam/` e `data/index.json` (sono contenuti, vanno su `main`).
+4. Controllare il sito con `python -m http.server 8000`, poi commit e push di `data/steam/` e `data/index.json` (sono contenuti, vanno su `main`).
 
 Regole: la chiave sta solo in `.env`, non va mai stampata, scritta in altri file o messa nei messaggi di commit. Prima di ogni commit controllare con `git status` che `.env` non compaia. Se un dato manca, resta `null`: niente ore, prezzi o voti inventati.
 
 ## Regole di lavoro
 - Prima di iniziare, `git pull`. Prima di chiudere, commit chiari in italiano e `git push`.
-- **Contenuti** (aggiungere un gioco, un link, un'offerta): si creano o modificano solo i file in `data/`, direttamente su `main`, mantenendo lo schema qui sopra. Dopo aver aggiunto o tolto un file, lanciare `python3 scripts/build_index.py`. Non toccare il codice per un semplice contenuto.
+- **Contenuti** (aggiungere un gioco, un link, un'offerta): si creano o modificano solo i file in `data/`, direttamente su `main`, mantenendo lo schema qui sopra. Dopo aver aggiunto o tolto un file, lanciare `python scripts/build_index.py`. Non toccare il codice per un semplice contenuto.
 - **Codice e documentazione** (`index.html`, `style.css`, `app.js`, script, `CLAUDE.md`, schema dei dati): su un ramo (`git switch -c nome-modifica`) e con una pull request, così l'altro può guardarle prima.
 - Mai committare chiavi o token. Le chiavi vanno in `.env`, che è ignorato da git. Mai scrivere chiavi dentro file pubblicati dal sito.
-- Una modifica alla volta, piccola e verificabile. Dopo ogni modifica avviare `python3 -m http.server 8000` e controllare che la pagina funzioni (vedi "Come provarlo in locale").
+- Una modifica alla volta, piccola e verificabile. Dopo ogni modifica avviare `python -m http.server 8000` e controllare che la pagina funzioni (vedi "Come provarlo in locale").
 - Tono dei testi nel sito: amichevole e leggero, in italiano.
 
 ## Registro delle decisioni
@@ -115,14 +140,15 @@ Aggiungere qui ogni nuova decisione, con data, in fondo alla tabella. Le discuss
 | 2026-12-01 | Offerte tramite un servizio gratuito di confronto prezzi; G2A solo come link manuale. |
 | 2026-12-01 | Ruoli: Filippo cura struttura, dati, importazione Steam e Discord; Forna cura grafica e identità visiva. |
 | 2026-12-01 | Obiettivo finale: pagina leggera installabile su iPhone e Windows, con un bottone che apre direttamente il canale vocale Discord. Webhook Discord in una fase successiva. |
-| 2026-12-01 | Per provare il sito in locale si usa `python3 -m http.server`, non l'apertura diretta di `index.html`. |
+| 2026-12-01 | Per provare il sito in locale si usa `python -m http.server`, non l'apertura diretta di `index.html`. |
 | 2026-12-01 | Dati divisi in un file per gioco (`data/games/`), con i dati automatici di Steam separati (`data/steam/`, uno per account) da voti e note scritti a mano. Voti per persona. Elenco dei file generato da `scripts/build_index.py`. |
 | 2026-12-01 | Importazione Steam con `scripts/import_steam.py`, solo libreria standard di Python. Chiave in `.env`. Copertine dal CDN di Steam (immagine `header.jpg` del gioco). La variabile `STEAM_ID_AMICO` diventa `STEAM_ID_FORNA` (il nome vecchio è ancora accettato). |
 | 2026-12-06 | Nuova grafica di Forna: tema borgogna/oro con vetro e grana, copertine verticali di Steam (`library_600x900.jpg`), vetrina a rotazione in cima, scheda del gioco nella stessa pagina (link diretto `#gioco-<steamAppId>`). Animazioni con GSAP (Flip, SplitText, ScrollTrigger) da CDN, nei file `effetti.js` e `vetrina.js`. |
 | 2026-12-06 | Icona del sito di Forna in `icone/`: mirino oro attorno a un blocco borgogna con il quadratino oro. `icona.svg` per il browser, PNG 180 (iPhone), 192 e 512 (pronte per la pagina installabile). |
-| 2026-12-06 | In prova sul ramo `grafica/stanza-gaming`: gaming room 3D all'ingresso (Three.js da CDN, `stanza.js`), personalizzabile e salvata solo nel browser di chi visita. Da approvare con Filippo per il peso della libreria. |
+| 2026-12-06 | Gaming room 3D all'ingresso (Three.js da CDN, `stanza.js`), personalizzabile e salvata solo nel browser di chi visita. Approvata da Filippo insieme a GSAP: unite in `main` con le pull request #6 e #7. |
 | 2026-12-06 | La stanza dell'ingresso si costruisce in Blender (modelli e materiali CC0 di Poly Haven) e si "cuoce": nel sito arrivano solo il modello compresso e le immagini con la luce, nella cartella `stanza/`. Accesso con password finta e mostrata a schermo. |
 | 2026-12-06 | La luce della stanza segue l'ora del dispositivo (giorno, pomeriggio, sera, notte) mescolando strati cotti, senza calcoli di luce nel browser. Per le animazioni del sito resta solo GSAP: Motion e Anime.js farebbero le stesse cose (doppioni), KokonutUI è per React e il sito non lo usa. |
+| 2026-12-06 | Offerte automatiche solo per i giochi multiplayer (quelli da provare e quelli che manca a uno dei due), dai 5 principali negozi PC: Steam (euro, store italiano) più Epic Games Store, GOG, Green Man Gaming e Fanatical tramite CheapShark (gratuito, senza chiave, prezzi in dollari non convertiti). Script `scripts/import_deals.py`, dati in `data/multiplayer.json`. Nel sito: filtro Tutti/Multiplayer/Co-op/PvP ed etichette delle modalità sulle copertine. In futuro si può passare a IsThereAnyDeal (chiave gratuita) per avere tutti i prezzi in euro. |
 
 ## Cosa vogliamo costruire, in ordine
 1. Archivio base: giochi giocati, da provare, link e immagini (fatto in versione iniziale).

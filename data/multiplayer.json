@@ -1,0 +1,2278 @@
+{
+  "updatedAt": "2026-12-06T20:12:42Z",
+  "stores": [
+    "Steam",
+    "Epic Games Store",
+    "GOG",
+    "Green Man Gaming",
+    "Fanatical"
+  ],
+  "note": "Steam in euro (store italiano). Gli altri negozi in dollari (CheapShark, store USA), non convertiti.",
+  "games": {
+    "1172470": {
+      "name": "Apex Legends",
+      "modes": [
+        "multiplayer",
+        "co-op",
+        "pvp",
+        "online"
+      ],
+      "free": true,
+      "ownedBy": [
+        "forna"
+      ],
+      "wishlist": false,
+      "checkedAt": "2026-12-06T20:12:42Z"
+    },
+    "244210": {
+      "name": "Assetto Corsa",
+      "modes": [
+        "multiplayer",
+        "pvp",
+        "online"
+      ],
+      "free": false,
+      "ownedBy": [
+        "forna"
+      ],
+      "wishlist": false,
+      "checkedAt": "2026-12-06T20:12:42Z",
+      "cheapsharkId": "102717",
+      "offers": [
+        {
+          "store": "Steam",
+          "price": 19.99,
+          "regular": 19.99,
+          "cut": 0,
+          "currency": "EUR",
+          "url": "https://store.steampowered.com/app/244210/"
+        },
+        {
+          "store": "Fanatical",
+          "price": 16.59,
+          "regular": 19.99,
+          "cut": 17,
+          "currency": "USD",
+          "url": "https://www.cheapshark.com/redirect?dealID=bpWIIklfTIfOxltewtBvtpdKtEtOl1QP10E9XwhyiZ4%3D"
+        },
+        {
+          "store": "Green Man Gaming",
+          "price": 19.99,
+          "regular": 19.99,
+          "cut": 0,
+          "currency": "USD",
+          "url": "https://www.cheapshark.com/redirect?dealID=vbk09vLlVeAjCdtnJr0dyrwAjpD6q4PkaLDIoDvvyo0%3D"
+        }
+      ]
+    },
+    "805550": {
+      "name": "Assetto Corsa Competizione",
+      "modes": [
+        "multiplayer",
+        "pvp",
+        "online"
+      ],
+      "free": false,
+      "ownedBy": [
+        "forna"
+      ],
+      "wishlist": false,
+      "checkedAt": "2026-12-06T20:12:42Z",
+      "cheapsharkId": "191967",
+      "offers": [
+        {
+          "store": "Steam",
+          "price": 39.99,
+          "regular": 39.99,
+          "cut": 0,
+          "currency": "EUR",
+          "url": "https://store.steampowered.com/app/805550/"
+        },
+        {
+          "store": "Fanatical",
+          "price": 31.19,
+          "regular": 39.99,
+          "cut": 22,
+          "currency": "USD",
+          "url": "https://www.cheapshark.com/redirect?dealID=RWgfTuxL3ACGN3QnE8NNPCyRZbW13LLsXjukumh4U4o%3D"
+        },
+        {
+          "store": "Green Man Gaming",
+          "price": 39.99,
+          "regular": 39.99,
+          "cut": 0,
+          "currency": "USD",
+          "url": "https://www.cheapshark.com/redirect?dealID=BViCTyHDy1Mo9zr5Q8BJcFzvRGwamDfVE94S3TzP6YQ%3D"
+        }
+      ]
+    },
+    "35140": {
+      "name": "Batman: Arkham Asylum GOTY Edition",
+      "modes": [],
+      "free": false,
+      "ownedBy": [
+        "filippo"
+      ],
+      "wishlist": false,
+      "checkedAt": "2026-12-06T20:12:42Z"
+    },
+    "200260": {
+      "name": "Batman: Arkham City GOTY",
+      "modes": [],
+      "free": false,
+      "ownedBy": [
+        "filippo"
+      ],
+      "wishlist": false,
+      "checkedAt": "2026-12-06T20:12:42Z"
+    },
+    "208650": {
+      "name": "Batman™: Arkham Knight",
+      "modes": [],
+      "free": false,
+      "ownedBy": [
+        "filippo",
+        "forna"
+      ],
+      "wishlist": false,
+      "checkedAt": "2026-12-06T20:12:42Z"
+    },
+    "209000": {
+      "name": "Batman™: Arkham Origins",
+      "modes": [],
+      "free": false,
+      "ownedBy": [
+        "forna"
+      ],
+      "wishlist": false,
+      "checkedAt": "2026-12-06T20:12:42Z"
+    },
+    "1238840": {
+      "name": "Battlefield™ 1",
+      "modes": [
+        "multiplayer",
+        "pvp",
+        "online"
+      ],
+      "free": false,
+      "ownedBy": [
+        "filippo",
+        "forna"
+      ],
+      "wishlist": false,
+      "checkedAt": "2026-12-06T20:12:42Z"
+    },
+    "2807960": {
+      "name": "Battlefield™ 6",
+      "modes": [
+        "multiplayer",
+        "pvp",
+        "online"
+      ],
+      "free": false,
+      "ownedBy": [
+        "forna"
+      ],
+      "wishlist": false,
+      "checkedAt": "2026-12-06T20:12:42Z",
+      "cheapsharkId": null,
+      "offers": [
+        {
+          "store": "Steam",
+          "price": 69.99,
+          "regular": 69.99,
+          "cut": 0,
+          "currency": "EUR",
+          "url": "https://store.steampowered.com/app/2807960/"
+        }
+      ]
+    },
+    "475550": {
+      "name": "Beholder",
+      "modes": [],
+      "free": false,
+      "ownedBy": [
+        "forna"
+      ],
+      "wishlist": false,
+      "checkedAt": "2026-12-06T20:12:42Z"
+    },
+    "582660": {
+      "name": "Black Desert",
+      "modes": [
+        "multiplayer",
+        "co-op",
+        "pvp",
+        "online",
+        "mmo"
+      ],
+      "free": false,
+      "ownedBy": [
+        "filippo",
+        "forna"
+      ],
+      "wishlist": true,
+      "checkedAt": "2026-12-06T20:12:42Z",
+      "cheapsharkId": "231604",
+      "offers": [
+        {
+          "store": "Steam",
+          "price": 9.99,
+          "regular": 9.99,
+          "cut": 0,
+          "currency": "EUR",
+          "url": "https://store.steampowered.com/app/582660/"
+        }
+      ]
+    },
+    "365670": {
+      "name": "Blender",
+      "modes": [],
+      "free": true,
+      "ownedBy": [
+        "forna"
+      ],
+      "wishlist": false,
+      "checkedAt": "2026-12-06T20:12:42Z"
+    },
+    "2406770": {
+      "name": "Bodycam",
+      "modes": [
+        "multiplayer",
+        "pvp",
+        "online"
+      ],
+      "free": false,
+      "ownedBy": [
+        "forna"
+      ],
+      "wishlist": false,
+      "checkedAt": "2026-12-06T20:12:42Z",
+      "cheapsharkId": "287812",
+      "offers": [
+        {
+          "store": "Steam",
+          "price": 33.32,
+          "regular": 33.32,
+          "cut": 0,
+          "currency": "EUR",
+          "url": "https://store.steampowered.com/app/2406770/"
+        }
+      ]
+    },
+    "291550": {
+      "name": "Brawlhalla",
+      "modes": [
+        "multiplayer",
+        "co-op",
+        "pvp",
+        "online",
+        "locale"
+      ],
+      "free": true,
+      "ownedBy": [
+        "filippo",
+        "forna"
+      ],
+      "wishlist": false,
+      "checkedAt": "2026-12-06T20:12:42Z"
+    },
+    "302080": {
+      "name": "Bus Driver",
+      "modes": [],
+      "free": false,
+      "ownedBy": [
+        "filippo"
+      ],
+      "wishlist": false,
+      "checkedAt": "2026-12-06T20:12:42Z"
+    },
+    "1938090": {
+      "name": "Call of Duty®",
+      "modes": [
+        "multiplayer",
+        "co-op",
+        "pvp",
+        "online"
+      ],
+      "free": false,
+      "ownedBy": [
+        "filippo"
+      ],
+      "wishlist": false,
+      "checkedAt": "2026-12-06T20:12:42Z",
+      "cheapsharkId": null,
+      "offers": []
+    },
+    "204450": {
+      "name": "Call of Juarez Gunslinger",
+      "modes": [],
+      "free": false,
+      "ownedBy": [
+        "forna"
+      ],
+      "wishlist": false,
+      "checkedAt": "2026-12-06T20:12:42Z"
+    },
+    "255710": {
+      "name": "Cities: Skylines",
+      "modes": [],
+      "free": false,
+      "ownedBy": [
+        "filippo"
+      ],
+      "wishlist": false,
+      "checkedAt": "2026-12-06T20:12:42Z"
+    },
+    "1903340": {
+      "name": "Clair Obscur: Expedition 33",
+      "modes": [],
+      "free": false,
+      "ownedBy": [
+        "forna"
+      ],
+      "wishlist": false,
+      "checkedAt": "2026-12-06T20:12:42Z"
+    },
+    "2281730": {
+      "name": "Combat Master",
+      "modes": [
+        "multiplayer",
+        "pvp",
+        "online"
+      ],
+      "free": true,
+      "ownedBy": [
+        "filippo",
+        "forna"
+      ],
+      "wishlist": false,
+      "checkedAt": "2026-12-06T20:12:42Z"
+    },
+    "231430": {
+      "name": "Company of Heroes 2",
+      "modes": [
+        "multiplayer",
+        "co-op",
+        "pvp",
+        "online"
+      ],
+      "free": false,
+      "ownedBy": [
+        "forna"
+      ],
+      "wishlist": false,
+      "checkedAt": "2026-12-06T20:12:42Z",
+      "cheapsharkId": "87548",
+      "offers": [
+        {
+          "store": "Steam",
+          "price": 18.49,
+          "regular": 18.49,
+          "cut": 0,
+          "currency": "EUR",
+          "url": "https://store.steampowered.com/app/231430/"
+        },
+        {
+          "store": "Fanatical",
+          "price": 18.99,
+          "regular": 19.99,
+          "cut": 5,
+          "currency": "USD",
+          "url": "https://www.cheapshark.com/redirect?dealID=K%2BOyrGA4vClv%2B3hdFCV9z7Qkh%2FG%2FloPZiFfse%2F1h5NE%3D"
+        },
+        {
+          "store": "Green Man Gaming",
+          "price": 19.99,
+          "regular": 19.99,
+          "cut": 0,
+          "currency": "USD",
+          "url": "https://www.cheapshark.com/redirect?dealID=U9n%2Blt%2BEoWGpGIQ86GjcvVvuXTAFVP9sTz2luIEv6Cw%3D"
+        }
+      ]
+    },
+    "1396240": {
+      "name": "Contraband Police: Prologue",
+      "modes": [],
+      "free": true,
+      "ownedBy": [
+        "forna"
+      ],
+      "wishlist": false,
+      "checkedAt": "2026-12-06T20:12:42Z"
+    },
+    "730": {
+      "name": "Counter-Strike 2",
+      "modes": [
+        "multiplayer",
+        "online"
+      ],
+      "free": true,
+      "ownedBy": [
+        "forna"
+      ],
+      "wishlist": false,
+      "checkedAt": "2026-12-06T20:12:42Z"
+    },
+    "4252340": {
+      "name": "CPM 2",
+      "modes": [
+        "multiplayer",
+        "co-op",
+        "pvp",
+        "online",
+        "mmo"
+      ],
+      "free": true,
+      "ownedBy": [
+        "filippo",
+        "forna"
+      ],
+      "wishlist": false,
+      "checkedAt": "2026-12-06T20:12:42Z"
+    },
+    "1782210": {
+      "name": "Crab Game",
+      "modes": [
+        "multiplayer",
+        "co-op",
+        "pvp",
+        "online"
+      ],
+      "free": true,
+      "ownedBy": [
+        "filippo",
+        "forna"
+      ],
+      "wishlist": false,
+      "checkedAt": "2026-12-06T20:12:42Z"
+    },
+    "1158310": {
+      "name": "Crusader Kings III",
+      "modes": [
+        "multiplayer",
+        "pvp",
+        "online"
+      ],
+      "free": false,
+      "ownedBy": [
+        "filippo"
+      ],
+      "wishlist": false,
+      "checkedAt": "2026-12-06T20:12:42Z",
+      "cheapsharkId": "215441",
+      "offers": [
+        {
+          "store": "Steam",
+          "price": 49.99,
+          "regular": 49.99,
+          "cut": 0,
+          "currency": "EUR",
+          "url": "https://store.steampowered.com/app/1158310/"
+        },
+        {
+          "store": "Green Man Gaming",
+          "price": 49.99,
+          "regular": 49.99,
+          "cut": 0,
+          "currency": "USD",
+          "url": "https://www.cheapshark.com/redirect?dealID=94jQBiGRaAYsnZbviqISkbbgeYu4bgTplFuCDaxXSHA%3D"
+        },
+        {
+          "store": "Fanatical",
+          "price": 49.99,
+          "regular": 49.99,
+          "cut": 0,
+          "currency": "USD",
+          "url": "https://www.cheapshark.com/redirect?dealID=1Ca5JLs29IsZRYQk3%2BziehsWbf11kjUK0CGAoLTtGfU%3D"
+        }
+      ]
+    },
+    "268910": {
+      "name": "Cuphead",
+      "modes": [
+        "multiplayer",
+        "co-op",
+        "locale"
+      ],
+      "free": false,
+      "ownedBy": [
+        "forna"
+      ],
+      "wishlist": false,
+      "checkedAt": "2026-12-06T20:12:42Z",
+      "cheapsharkId": "172548",
+      "offers": [
+        {
+          "store": "Steam",
+          "price": 19.99,
+          "regular": 19.99,
+          "cut": 0,
+          "currency": "EUR",
+          "url": "https://store.steampowered.com/app/268910/"
+        },
+        {
+          "store": "Fanatical",
+          "price": 19.99,
+          "regular": 19.99,
+          "cut": 0,
+          "currency": "USD",
+          "url": "https://www.cheapshark.com/redirect?dealID=2WL3LvMk4egpUXz9aAMzXfHg21nMf7e4VwS6RsPS2uw%3D"
+        },
+        {
+          "store": "Green Man Gaming",
+          "price": 19.99,
+          "regular": 19.99,
+          "cut": 0,
+          "currency": "USD",
+          "url": "https://www.cheapshark.com/redirect?dealID=zbZp21MxpzPffyCA5BsdT%2BJd75JzQJcWql2MKWsFq%2Bw%3D"
+        },
+        {
+          "store": "GOG",
+          "price": 19.99,
+          "regular": 19.99,
+          "cut": 0,
+          "currency": "USD",
+          "url": "https://www.cheapshark.com/redirect?dealID=l69jRQ3a1jYCZ9qSx9mh2Rty%2BO4Gzm993qYFPnaZbLI%3D"
+        }
+      ]
+    },
+    "1091500": {
+      "name": "Cyberpunk 2077",
+      "modes": [],
+      "free": false,
+      "ownedBy": [
+        "forna"
+      ],
+      "wishlist": false,
+      "checkedAt": "2026-12-06T20:12:42Z"
+    },
+    "332950": {
+      "name": "Dark Deception",
+      "modes": [],
+      "free": true,
+      "ownedBy": [
+        "forna"
+      ],
+      "wishlist": false,
+      "checkedAt": "2026-12-06T20:12:42Z"
+    },
+    "744900": {
+      "name": "Dead Frontier 2",
+      "modes": [
+        "multiplayer",
+        "co-op",
+        "pvp",
+        "online",
+        "mmo"
+      ],
+      "free": true,
+      "ownedBy": [
+        "filippo",
+        "forna"
+      ],
+      "wishlist": false,
+      "checkedAt": "2026-12-06T20:12:42Z"
+    },
+    "1085660": {
+      "name": "Destiny 2",
+      "modes": [
+        "multiplayer",
+        "co-op",
+        "pvp",
+        "online"
+      ],
+      "free": true,
+      "ownedBy": [
+        "forna"
+      ],
+      "wishlist": false,
+      "checkedAt": "2026-12-06T20:12:42Z"
+    },
+    "1222140": {
+      "name": "Detroit: Become Human",
+      "modes": [],
+      "free": false,
+      "ownedBy": [
+        "forna"
+      ],
+      "wishlist": false,
+      "checkedAt": "2026-12-06T20:12:42Z"
+    },
+    "632470": {
+      "name": "Disco Elysium",
+      "modes": [],
+      "free": false,
+      "ownedBy": [
+        "filippo"
+      ],
+      "wishlist": false,
+      "checkedAt": "2026-12-06T20:12:42Z"
+    },
+    "2592160": {
+      "name": "Dispatch",
+      "modes": [],
+      "free": false,
+      "ownedBy": [
+        "forna"
+      ],
+      "wishlist": false,
+      "checkedAt": "2026-12-06T20:12:42Z"
+    },
+    "4331760": {
+      "name": "Drawquarium Demo",
+      "modes": [],
+      "free": true,
+      "ownedBy": [
+        "forna"
+      ],
+      "wishlist": false,
+      "checkedAt": "2026-12-06T20:12:42Z"
+    },
+    "5020310": {
+      "name": "Dub Together",
+      "modes": [
+        "multiplayer",
+        "pvp",
+        "online"
+      ],
+      "free": false,
+      "ownedBy": [
+        "forna"
+      ],
+      "wishlist": false,
+      "checkedAt": "2026-12-06T20:12:42Z",
+      "cheapsharkId": "330497",
+      "offers": [
+        {
+          "store": "Steam",
+          "price": 4.99,
+          "regular": 4.99,
+          "cut": 0,
+          "currency": "EUR",
+          "url": "https://store.steampowered.com/app/5020310/"
+        }
+      ]
+    },
+    "3405690": {
+      "name": "EA SPORTS FC™ 26",
+      "modes": [
+        "multiplayer",
+        "co-op",
+        "pvp",
+        "online",
+        "locale"
+      ],
+      "free": false,
+      "ownedBy": [
+        "forna"
+      ],
+      "wishlist": false,
+      "checkedAt": "2026-12-06T20:12:42Z",
+      "cheapsharkId": "305806",
+      "offers": [
+        {
+          "store": "Steam",
+          "price": 69.99,
+          "regular": 69.99,
+          "cut": 0,
+          "currency": "EUR",
+          "url": "https://store.steampowered.com/app/3405690/"
+        }
+      ]
+    },
+    "4080220": {
+      "name": "EA SPORTS FC™ 27",
+      "modes": [
+        "multiplayer",
+        "co-op",
+        "pvp",
+        "online",
+        "locale"
+      ],
+      "free": false,
+      "ownedBy": [
+        "forna"
+      ],
+      "wishlist": false,
+      "checkedAt": "2026-12-06T20:12:42Z",
+      "cheapsharkId": "327581",
+      "offers": [
+        {
+          "store": "Steam",
+          "price": 39.99,
+          "regular": 99.99,
+          "cut": 60,
+          "currency": "EUR",
+          "url": "https://store.steampowered.com/app/4080220/"
+        },
+        {
+          "store": "Epic Games Store",
+          "price": 69.99,
+          "regular": 69.99,
+          "cut": 0,
+          "currency": "USD",
+          "url": "https://www.cheapshark.com/redirect?dealID=1h7WLaQzICb8Fj3pJYh5dsAX2MhDE0VqA6GrX%2FpVWUI%3D"
+        }
+      ]
+    },
+    "996470": {
+      "name": "eFootball PES 2020",
+      "modes": [
+        "multiplayer",
+        "co-op",
+        "pvp",
+        "online",
+        "locale"
+      ],
+      "free": false,
+      "ownedBy": [
+        "forna"
+      ],
+      "wishlist": false,
+      "checkedAt": "2026-12-06T20:12:42Z",
+      "cheapsharkId": null,
+      "offers": []
+    },
+    "1665460": {
+      "name": "eFootball™",
+      "modes": [
+        "multiplayer",
+        "co-op",
+        "pvp",
+        "online",
+        "locale"
+      ],
+      "free": true,
+      "ownedBy": [
+        "forna"
+      ],
+      "wishlist": false,
+      "checkedAt": "2026-12-06T20:12:42Z"
+    },
+    "1301720": {
+      "name": "Escape Room - The Sick Colleague",
+      "modes": [
+        "multiplayer",
+        "co-op",
+        "online"
+      ],
+      "free": true,
+      "ownedBy": [
+        "filippo",
+        "forna"
+      ],
+      "wishlist": false,
+      "checkedAt": "2026-12-06T20:12:42Z"
+    },
+    "232010": {
+      "name": "Euro Truck Simulator",
+      "modes": [],
+      "free": false,
+      "ownedBy": [
+        "filippo"
+      ],
+      "wishlist": false,
+      "checkedAt": "2026-12-06T20:12:42Z"
+    },
+    "227300": {
+      "name": "Euro Truck Simulator 2",
+      "modes": [
+        "multiplayer",
+        "co-op",
+        "online"
+      ],
+      "free": false,
+      "ownedBy": [
+        "filippo"
+      ],
+      "wishlist": false,
+      "checkedAt": "2026-12-06T20:12:42Z",
+      "cheapsharkId": "93389",
+      "offers": [
+        {
+          "store": "Steam",
+          "price": 19.99,
+          "regular": 19.99,
+          "cut": 0,
+          "currency": "EUR",
+          "url": "https://store.steampowered.com/app/227300/"
+        }
+      ]
+    },
+    "1134570": {
+      "name": "F1 2021",
+      "modes": [
+        "multiplayer",
+        "pvp",
+        "online"
+      ],
+      "free": false,
+      "ownedBy": [
+        "filippo",
+        "forna"
+      ],
+      "wishlist": false,
+      "checkedAt": "2026-12-06T20:12:42Z"
+    },
+    "1708520": {
+      "name": "F1® Manager 2022",
+      "modes": [],
+      "free": false,
+      "ownedBy": [
+        "filippo"
+      ],
+      "wishlist": false,
+      "checkedAt": "2026-12-06T20:12:42Z"
+    },
+    "2287220": {
+      "name": "F1® Manager 2023",
+      "modes": [],
+      "free": false,
+      "ownedBy": [
+        "filippo"
+      ],
+      "wishlist": false,
+      "checkedAt": "2026-12-06T20:12:42Z"
+    },
+    "2591280": {
+      "name": "F1® Manager 2024",
+      "modes": [],
+      "free": false,
+      "ownedBy": [
+        "filippo"
+      ],
+      "wishlist": false,
+      "checkedAt": "2026-12-06T20:12:42Z"
+    },
+    "1506830": {
+      "name": "FIFA 22",
+      "modes": [
+        "multiplayer",
+        "co-op",
+        "pvp",
+        "online",
+        "locale",
+        "mmo"
+      ],
+      "free": false,
+      "ownedBy": [
+        "filippo",
+        "forna"
+      ],
+      "wishlist": false,
+      "checkedAt": "2026-12-06T20:12:42Z"
+    },
+    "1826570": {
+      "name": "First Class Escape 2: Head in the Clouds",
+      "modes": [
+        "multiplayer",
+        "co-op",
+        "online"
+      ],
+      "free": false,
+      "ownedBy": [
+        "filippo",
+        "forna"
+      ],
+      "wishlist": false,
+      "checkedAt": "2026-12-06T20:12:42Z"
+    },
+    "2252570": {
+      "name": "Football Manager 2024",
+      "modes": [
+        "multiplayer"
+      ],
+      "free": false,
+      "ownedBy": [
+        "filippo"
+      ],
+      "wishlist": false,
+      "checkedAt": "2026-12-06T20:12:42Z",
+      "cheapsharkId": null,
+      "offers": []
+    },
+    "1915380": {
+      "name": "Garden Life: A Cozy Simulator",
+      "modes": [],
+      "free": false,
+      "ownedBy": [
+        "forna"
+      ],
+      "wishlist": false,
+      "checkedAt": "2026-12-06T20:12:42Z"
+    },
+    "5066010": {
+      "name": "Here Comes the Horde",
+      "modes": [],
+      "free": false,
+      "ownedBy": [
+        "forna"
+      ],
+      "wishlist": false,
+      "checkedAt": "2026-12-06T20:12:42Z"
+    },
+    "1583230": {
+      "name": "High On Life",
+      "modes": [],
+      "free": false,
+      "ownedBy": [
+        "forna"
+      ],
+      "wishlist": false,
+      "checkedAt": "2026-12-06T20:12:42Z"
+    },
+    "374280": {
+      "name": "Hired Ops",
+      "modes": [
+        "multiplayer",
+        "pvp",
+        "online"
+      ],
+      "free": true,
+      "ownedBy": [
+        "forna"
+      ],
+      "wishlist": false,
+      "checkedAt": "2026-12-06T20:12:42Z"
+    },
+    "613100": {
+      "name": "House Flipper",
+      "modes": [],
+      "free": false,
+      "ownedBy": [
+        "filippo",
+        "forna"
+      ],
+      "wishlist": false,
+      "checkedAt": "2026-12-06T20:12:42Z"
+    },
+    "3934270": {
+      "name": "How Many Dudes?",
+      "modes": [],
+      "free": false,
+      "ownedBy": [
+        "forna"
+      ],
+      "wishlist": false,
+      "checkedAt": "2026-12-06T20:12:42Z"
+    },
+    "3326230": {
+      "name": "Hozy",
+      "modes": [],
+      "free": false,
+      "ownedBy": [
+        "forna"
+      ],
+      "wishlist": false,
+      "checkedAt": "2026-12-06T20:12:42Z"
+    },
+    "783770": {
+      "name": "Ironsight",
+      "modes": [
+        "multiplayer",
+        "pvp",
+        "online"
+      ],
+      "free": false,
+      "ownedBy": [
+        "filippo",
+        "forna"
+      ],
+      "wishlist": false,
+      "checkedAt": "2026-12-06T20:12:42Z"
+    },
+    "1977170": {
+      "name": "Jusant",
+      "modes": [],
+      "free": false,
+      "ownedBy": [
+        "forna"
+      ],
+      "wishlist": false,
+      "checkedAt": "2026-12-06T20:12:42Z"
+    },
+    "424840": {
+      "name": "Little Nightmares",
+      "modes": [],
+      "free": false,
+      "ownedBy": [
+        "forna"
+      ],
+      "wishlist": false,
+      "checkedAt": "2026-12-06T20:12:42Z"
+    },
+    "2149010": {
+      "name": "Little Nightmares Enhanced Edition",
+      "modes": [],
+      "free": false,
+      "ownedBy": [
+        "forna"
+      ],
+      "wishlist": false,
+      "checkedAt": "2026-12-06T20:12:42Z"
+    },
+    "2651280": {
+      "name": "Marvel's Spider-Man 2",
+      "modes": [],
+      "free": false,
+      "ownedBy": [
+        "filippo"
+      ],
+      "wishlist": false,
+      "checkedAt": "2026-12-06T20:12:42Z"
+    },
+    "1817070": {
+      "name": "Marvel’s Spider-Man Remastered",
+      "modes": [],
+      "free": false,
+      "ownedBy": [
+        "forna"
+      ],
+      "wishlist": false,
+      "checkedAt": "2026-12-06T20:12:42Z"
+    },
+    "43110": {
+      "name": "Metro 2033",
+      "modes": [],
+      "free": false,
+      "ownedBy": [
+        "forna"
+      ],
+      "wishlist": false,
+      "checkedAt": "2026-12-06T20:12:42Z"
+    },
+    "489520": {
+      "name": "Minion Masters",
+      "modes": [
+        "multiplayer",
+        "co-op",
+        "pvp",
+        "online"
+      ],
+      "free": true,
+      "ownedBy": [
+        "forna"
+      ],
+      "wishlist": false,
+      "checkedAt": "2026-12-06T20:12:42Z"
+    },
+    "976310": {
+      "name": "Mortal Kombat 11",
+      "modes": [
+        "multiplayer",
+        "pvp",
+        "online",
+        "locale"
+      ],
+      "free": false,
+      "ownedBy": [
+        "filippo"
+      ],
+      "wishlist": false,
+      "checkedAt": "2026-12-06T20:12:42Z",
+      "cheapsharkId": "196050",
+      "offers": [
+        {
+          "store": "Steam",
+          "price": 4.99,
+          "regular": 49.99,
+          "cut": 90,
+          "currency": "EUR",
+          "url": "https://store.steampowered.com/app/976310/"
+        },
+        {
+          "store": "Fanatical",
+          "price": 40.64,
+          "regular": 49.99,
+          "cut": 19,
+          "currency": "USD",
+          "url": "https://www.cheapshark.com/redirect?dealID=6njMu52y2eKX6JYQG%2BVPIC19Yu9WJnXG%2BdzZkIsyD0Y%3D"
+        },
+        {
+          "store": "Green Man Gaming",
+          "price": 49.99,
+          "regular": 49.99,
+          "cut": 0,
+          "currency": "USD",
+          "url": "https://www.cheapshark.com/redirect?dealID=NERRHrk4hhupsm9soYefmNTft2YcBjLXhqKHivmzMQE%3D"
+        }
+      ]
+    },
+    "1818750": {
+      "name": "MultiVersus",
+      "modes": [
+        "multiplayer",
+        "co-op",
+        "pvp",
+        "online"
+      ],
+      "free": false,
+      "ownedBy": [
+        "filippo",
+        "forna"
+      ],
+      "wishlist": false,
+      "checkedAt": "2026-12-06T20:12:42Z"
+    },
+    "1919590": {
+      "name": "NBA 2K23",
+      "modes": [
+        "multiplayer",
+        "co-op",
+        "pvp",
+        "online",
+        "locale"
+      ],
+      "free": false,
+      "ownedBy": [
+        "filippo"
+      ],
+      "wishlist": false,
+      "checkedAt": "2026-12-06T20:12:42Z",
+      "cheapsharkId": null,
+      "offers": []
+    },
+    "2878980": {
+      "name": "NBA 2K25",
+      "modes": [
+        "multiplayer",
+        "co-op",
+        "pvp",
+        "online",
+        "locale"
+      ],
+      "free": false,
+      "ownedBy": [
+        "filippo"
+      ],
+      "wishlist": false,
+      "checkedAt": "2026-12-06T20:12:42Z",
+      "cheapsharkId": null,
+      "offers": []
+    },
+    "3472040": {
+      "name": "NBA 2K26",
+      "modes": [
+        "multiplayer",
+        "co-op",
+        "pvp",
+        "online",
+        "locale"
+      ],
+      "free": false,
+      "ownedBy": [
+        "forna"
+      ],
+      "wishlist": false,
+      "checkedAt": "2026-12-06T20:12:42Z",
+      "cheapsharkId": "305539",
+      "offers": [
+        {
+          "store": "Steam",
+          "price": 69.99,
+          "regular": 69.99,
+          "cut": 0,
+          "currency": "EUR",
+          "url": "https://store.steampowered.com/app/3472040/"
+        },
+        {
+          "store": "Fanatical",
+          "price": 69.99,
+          "regular": 69.99,
+          "cut": 0,
+          "currency": "USD",
+          "url": "https://www.cheapshark.com/redirect?dealID=QpwVjdTcAFv7i8J9WlkVEIVwJElYPMVxO9D9ByluH%2BU%3D"
+        },
+        {
+          "store": "Green Man Gaming",
+          "price": 69.99,
+          "regular": 69.99,
+          "cut": 0,
+          "currency": "USD",
+          "url": "https://www.cheapshark.com/redirect?dealID=dua6N5u4HYIU5lUexFlvkjLixz5RHy0a4lzdZENh64A%3D"
+        }
+      ]
+    },
+    "275850": {
+      "name": "No Man's Sky",
+      "modes": [
+        "multiplayer",
+        "co-op",
+        "pvp",
+        "online"
+      ],
+      "free": false,
+      "ownedBy": [
+        "forna"
+      ],
+      "wishlist": false,
+      "checkedAt": "2026-12-06T20:12:42Z",
+      "cheapsharkId": "150691",
+      "offers": [
+        {
+          "store": "Steam",
+          "price": 58.99,
+          "regular": 58.99,
+          "cut": 0,
+          "currency": "EUR",
+          "url": "https://store.steampowered.com/app/275850/"
+        },
+        {
+          "store": "GOG",
+          "price": 23.99,
+          "regular": 59.99,
+          "cut": 60,
+          "currency": "USD",
+          "url": "https://www.cheapshark.com/redirect?dealID=OHD%2FRNk9XhJ9GZn3sGVB3Cx3rwVYp%2Fa0Mc5Pqyin3Og%3D"
+        },
+        {
+          "store": "Fanatical",
+          "price": 49.19,
+          "regular": 59.99,
+          "cut": 18,
+          "currency": "USD",
+          "url": "https://www.cheapshark.com/redirect?dealID=0Azkgc2xoTPlM6d8pyBB4xIjAmT25ftNtOR86QKf9Kk%3D"
+        },
+        {
+          "store": "Green Man Gaming",
+          "price": 59.99,
+          "regular": 59.99,
+          "cut": 0,
+          "currency": "USD",
+          "url": "https://www.cheapshark.com/redirect?dealID=%2Fd9eRREfCN5uG%2BLPH1ZHhJCOHjqKcU381mL4Rww4fic%3D"
+        }
+      ]
+    },
+    "224260": {
+      "name": "No More Room in Hell",
+      "modes": [
+        "multiplayer",
+        "co-op",
+        "online"
+      ],
+      "free": true,
+      "ownedBy": [
+        "filippo",
+        "forna"
+      ],
+      "wishlist": false,
+      "checkedAt": "2026-12-06T20:12:42Z"
+    },
+    "302590": {
+      "name": "Of Guards And Thieves",
+      "modes": [
+        "multiplayer",
+        "co-op",
+        "pvp",
+        "online",
+        "mmo"
+      ],
+      "free": true,
+      "ownedBy": [
+        "forna"
+      ],
+      "wishlist": false,
+      "checkedAt": "2026-12-06T20:12:42Z"
+    },
+    "1118520": {
+      "name": "Paralives",
+      "modes": [],
+      "free": false,
+      "ownedBy": [
+        "forna"
+      ],
+      "wishlist": false,
+      "checkedAt": "2026-12-06T20:12:42Z"
+    },
+    "218620": {
+      "name": "PAYDAY 2",
+      "modes": [
+        "multiplayer",
+        "co-op",
+        "online"
+      ],
+      "free": false,
+      "ownedBy": [
+        "filippo",
+        "forna"
+      ],
+      "wishlist": true,
+      "checkedAt": "2026-12-06T20:12:42Z",
+      "cheapsharkId": "97936",
+      "offers": [
+        {
+          "store": "Steam",
+          "price": 4.74,
+          "regular": 9.49,
+          "cut": 50,
+          "currency": "EUR",
+          "url": "https://store.steampowered.com/app/218620/"
+        },
+        {
+          "store": "Fanatical",
+          "price": 8.99,
+          "regular": 9.99,
+          "cut": 10,
+          "currency": "USD",
+          "url": "https://www.cheapshark.com/redirect?dealID=kBSRsS34ko6HFe1360mJLQAB41R5bFj2vwK2Igjt%2BrY%3D"
+        },
+        {
+          "store": "Epic Games Store",
+          "price": 9.99,
+          "regular": 9.99,
+          "cut": 0,
+          "currency": "USD",
+          "url": "https://www.cheapshark.com/redirect?dealID=jJfedkqA%2BDohv7O3hmcJUriOHKbW%2BkWUlvRg6XmsC2Q%3D"
+        },
+        {
+          "store": "Green Man Gaming",
+          "price": 9.99,
+          "regular": 9.99,
+          "cut": 0,
+          "currency": "USD",
+          "url": "https://www.cheapshark.com/redirect?dealID=68O6KiFx51LZNkXEFuPmiUCn7aPMIFrW6OKoJArRWLc%3D"
+        }
+      ]
+    },
+    "3527290": {
+      "name": "PEAK",
+      "modes": [
+        "multiplayer",
+        "co-op",
+        "online"
+      ],
+      "free": false,
+      "ownedBy": [
+        "filippo",
+        "forna"
+      ],
+      "wishlist": false,
+      "checkedAt": "2026-12-06T20:12:42Z"
+    },
+    "739630": {
+      "name": "Phasmophobia",
+      "modes": [
+        "multiplayer",
+        "co-op",
+        "online"
+      ],
+      "free": false,
+      "ownedBy": [
+        "filippo",
+        "forna"
+      ],
+      "wishlist": false,
+      "checkedAt": "2026-12-06T20:12:42Z"
+    },
+    "493340": {
+      "name": "Planet Coaster",
+      "modes": [],
+      "free": false,
+      "ownedBy": [
+        "filippo"
+      ],
+      "wishlist": false,
+      "checkedAt": "2026-12-06T20:12:42Z"
+    },
+    "2903560": {
+      "name": "Platform 8",
+      "modes": [],
+      "free": false,
+      "ownedBy": [
+        "forna"
+      ],
+      "wishlist": false,
+      "checkedAt": "2026-12-06T20:12:42Z"
+    },
+    "1241100": {
+      "name": "POLYGON",
+      "modes": [
+        "multiplayer",
+        "co-op",
+        "pvp",
+        "online",
+        "mmo"
+      ],
+      "free": true,
+      "ownedBy": [
+        "filippo",
+        "forna"
+      ],
+      "wishlist": false,
+      "checkedAt": "2026-12-06T20:12:42Z"
+    },
+    "658430": {
+      "name": "Professor Watts Word Search: Into The Ocean",
+      "modes": [],
+      "free": false,
+      "ownedBy": [
+        "forna"
+      ],
+      "wishlist": false,
+      "checkedAt": "2026-12-06T20:12:42Z"
+    },
+    "1961460": {
+      "name": "Project Playtime",
+      "modes": [
+        "multiplayer",
+        "co-op",
+        "online"
+      ],
+      "free": false,
+      "ownedBy": [
+        "forna"
+      ],
+      "wishlist": false,
+      "checkedAt": "2026-12-06T20:12:42Z",
+      "cheapsharkId": null,
+      "offers": []
+    },
+    "384180": {
+      "name": "Prominence Poker",
+      "modes": [
+        "multiplayer",
+        "pvp",
+        "online"
+      ],
+      "free": true,
+      "ownedBy": [
+        "filippo"
+      ],
+      "wishlist": false,
+      "checkedAt": "2026-12-06T20:12:42Z"
+    },
+    "1131720": {
+      "name": "Prop and Seek retired",
+      "modes": [
+        "multiplayer",
+        "co-op",
+        "pvp",
+        "online"
+      ],
+      "free": false,
+      "ownedBy": [
+        "filippo",
+        "forna"
+      ],
+      "wishlist": false,
+      "checkedAt": "2026-12-06T20:12:42Z"
+    },
+    "1363430": {
+      "name": "Propagation VR",
+      "modes": [],
+      "free": true,
+      "ownedBy": [
+        "forna"
+      ],
+      "wishlist": false,
+      "checkedAt": "2026-12-06T20:12:42Z"
+    },
+    "351510": {
+      "name": "Quiplash",
+      "modes": [
+        "multiplayer",
+        "pvp",
+        "locale"
+      ],
+      "free": false,
+      "ownedBy": [
+        "forna"
+      ],
+      "wishlist": false,
+      "checkedAt": "2026-12-06T20:12:42Z",
+      "cheapsharkId": "144657",
+      "offers": [
+        {
+          "store": "Steam",
+          "price": 9.99,
+          "regular": 9.99,
+          "cut": 0,
+          "currency": "EUR",
+          "url": "https://store.steampowered.com/app/351510/"
+        },
+        {
+          "store": "Fanatical",
+          "price": 8.79,
+          "regular": 9.99,
+          "cut": 12,
+          "currency": "USD",
+          "url": "https://www.cheapshark.com/redirect?dealID=de396jqtGt0rgTiuK9eC%2B8RhztOaS2%2FTFT%2F3RekivtI%3D"
+        },
+        {
+          "store": "Green Man Gaming",
+          "price": 9.99,
+          "regular": 9.99,
+          "cut": 0,
+          "currency": "USD",
+          "url": "https://www.cheapshark.com/redirect?dealID=te0VMRjeDoOGRJRJMjneW6rkdg%2BHIuclFa%2F1Nb9WNWM%3D"
+        }
+      ]
+    },
+    "211500": {
+      "name": "RaceRoom Racing Experience",
+      "modes": [
+        "multiplayer",
+        "pvp",
+        "online"
+      ],
+      "free": true,
+      "ownedBy": [
+        "filippo",
+        "forna"
+      ],
+      "wishlist": false,
+      "checkedAt": "2026-12-06T20:12:42Z"
+    },
+    "1144200": {
+      "name": "Ready or Not",
+      "modes": [
+        "multiplayer",
+        "co-op",
+        "online"
+      ],
+      "free": false,
+      "ownedBy": [
+        "filippo",
+        "forna"
+      ],
+      "wishlist": false,
+      "checkedAt": "2026-12-06T20:12:42Z"
+    },
+    "1404210": {
+      "name": "Red Dead Online",
+      "modes": [
+        "multiplayer",
+        "co-op",
+        "pvp",
+        "online"
+      ],
+      "free": false,
+      "ownedBy": [
+        "filippo",
+        "forna"
+      ],
+      "wishlist": false,
+      "checkedAt": "2026-12-06T20:12:42Z"
+    },
+    "1557990": {
+      "name": "Retail Royale",
+      "modes": [
+        "multiplayer",
+        "co-op",
+        "pvp",
+        "online"
+      ],
+      "free": false,
+      "ownedBy": [
+        "filippo",
+        "forna"
+      ],
+      "wishlist": false,
+      "checkedAt": "2026-12-06T20:12:42Z"
+    },
+    "4262460": {
+      "name": "ROB RUN",
+      "modes": [
+        "multiplayer",
+        "co-op",
+        "pvp",
+        "online",
+        "mmo"
+      ],
+      "free": true,
+      "ownedBy": [
+        "forna"
+      ],
+      "wishlist": false,
+      "checkedAt": "2026-12-06T20:12:42Z"
+    },
+    "872200": {
+      "name": "Rogue Company",
+      "modes": [
+        "multiplayer",
+        "co-op",
+        "pvp",
+        "online"
+      ],
+      "free": true,
+      "ownedBy": [
+        "forna"
+      ],
+      "wishlist": false,
+      "checkedAt": "2026-12-06T20:12:42Z"
+    },
+    "258760": {
+      "name": "Scania Truck Driving Simulator",
+      "modes": [],
+      "free": false,
+      "ownedBy": [
+        "filippo"
+      ],
+      "wishlist": false,
+      "checkedAt": "2026-12-06T20:12:42Z"
+    },
+    "1482620": {
+      "name": "Slappyball",
+      "modes": [
+        "multiplayer",
+        "co-op",
+        "pvp",
+        "online"
+      ],
+      "free": true,
+      "ownedBy": [
+        "filippo",
+        "forna"
+      ],
+      "wishlist": false,
+      "checkedAt": "2026-12-06T20:12:42Z"
+    },
+    "1173370": {
+      "name": "Slapshot: Rebound",
+      "modes": [
+        "multiplayer",
+        "co-op",
+        "pvp",
+        "online"
+      ],
+      "free": true,
+      "ownedBy": [
+        "filippo",
+        "forna"
+      ],
+      "wishlist": false,
+      "checkedAt": "2026-12-06T20:12:42Z"
+    },
+    "1326470": {
+      "name": "Sons Of The Forest",
+      "modes": [
+        "multiplayer",
+        "co-op",
+        "online"
+      ],
+      "free": false,
+      "ownedBy": [
+        "filippo",
+        "forna"
+      ],
+      "wishlist": false,
+      "checkedAt": "2026-12-06T20:12:42Z"
+    },
+    "677620": {
+      "name": "Splitgate",
+      "modes": [
+        "multiplayer",
+        "pvp",
+        "online"
+      ],
+      "free": true,
+      "ownedBy": [
+        "filippo",
+        "forna"
+      ],
+      "wishlist": false,
+      "checkedAt": "2026-12-06T20:12:42Z"
+    },
+    "1677740": {
+      "name": "Stumble Guys",
+      "modes": [
+        "multiplayer",
+        "pvp",
+        "online"
+      ],
+      "free": true,
+      "ownedBy": [
+        "filippo"
+      ],
+      "wishlist": false,
+      "checkedAt": "2026-12-06T20:12:42Z"
+    },
+    "2670630": {
+      "name": "Supermarket Simulator",
+      "modes": [
+        "multiplayer",
+        "co-op",
+        "online"
+      ],
+      "free": false,
+      "ownedBy": [
+        "filippo"
+      ],
+      "wishlist": false,
+      "checkedAt": "2026-12-06T20:12:42Z",
+      "cheapsharkId": "282683",
+      "offers": [
+        {
+          "store": "Steam",
+          "price": 19.99,
+          "regular": 19.99,
+          "cut": 0,
+          "currency": "EUR",
+          "url": "https://store.steampowered.com/app/2670630/"
+        },
+        {
+          "store": "Fanatical",
+          "price": 17.99,
+          "regular": 19.99,
+          "cut": 10,
+          "currency": "USD",
+          "url": "https://www.cheapshark.com/redirect?dealID=XgXPx6nbhWMXvkQoDdry7cE6aOJtE05vNtT%2FgIuwSOc%3D"
+        }
+      ]
+    },
+    "2709570": {
+      "name": "Supermarket Together",
+      "modes": [
+        "multiplayer",
+        "co-op",
+        "online"
+      ],
+      "free": true,
+      "ownedBy": [
+        "filippo",
+        "forna"
+      ],
+      "wishlist": false,
+      "checkedAt": "2026-12-06T20:12:42Z"
+    },
+    "46500": {
+      "name": "Syberia",
+      "modes": [],
+      "free": false,
+      "ownedBy": [
+        "forna"
+      ],
+      "wishlist": false,
+      "checkedAt": "2026-12-06T20:12:42Z"
+    },
+    "46510": {
+      "name": "Syberia 2",
+      "modes": [],
+      "free": false,
+      "ownedBy": [
+        "forna"
+      ],
+      "wishlist": false,
+      "checkedAt": "2026-12-06T20:12:42Z"
+    },
+    "1180660": {
+      "name": "Tell Me Why",
+      "modes": [],
+      "free": true,
+      "ownedBy": [
+        "forna"
+      ],
+      "wishlist": false,
+      "checkedAt": "2026-12-06T20:12:42Z"
+    },
+    "939850": {
+      "name": "The Dark Pictures Anthology: Man of Medan",
+      "modes": [
+        "multiplayer",
+        "pvp",
+        "online",
+        "locale"
+      ],
+      "free": false,
+      "ownedBy": [
+        "forna"
+      ],
+      "wishlist": false,
+      "checkedAt": "2026-12-06T20:12:42Z",
+      "cheapsharkId": "203101",
+      "offers": [
+        {
+          "store": "Steam",
+          "price": 19.99,
+          "regular": 19.99,
+          "cut": 0,
+          "currency": "EUR",
+          "url": "https://store.steampowered.com/app/939850/"
+        },
+        {
+          "store": "Fanatical",
+          "price": 17.39,
+          "regular": 19.99,
+          "cut": 13,
+          "currency": "USD",
+          "url": "https://www.cheapshark.com/redirect?dealID=Oz3RKaJA4OFNwjNYRZI1FI51tHcqsS32x1hjqLyEr24%3D"
+        }
+      ]
+    },
+    "1567020": {
+      "name": "The Dark Pictures Anthology: The Devil in Me",
+      "modes": [
+        "multiplayer",
+        "co-op",
+        "online",
+        "locale"
+      ],
+      "free": false,
+      "ownedBy": [
+        "filippo"
+      ],
+      "wishlist": false,
+      "checkedAt": "2026-12-06T20:12:42Z",
+      "cheapsharkId": "250280",
+      "offers": [
+        {
+          "store": "Steam",
+          "price": 39.99,
+          "regular": 39.99,
+          "cut": 0,
+          "currency": "EUR",
+          "url": "https://store.steampowered.com/app/1567020/"
+        },
+        {
+          "store": "Fanatical",
+          "price": 33.99,
+          "regular": 39.99,
+          "cut": 15,
+          "currency": "USD",
+          "url": "https://www.cheapshark.com/redirect?dealID=k7TpUYA2OWHcV5GqPxO6cd3hAdPP2FuJ4hmf9ksQnag%3D"
+        },
+        {
+          "store": "Green Man Gaming",
+          "price": 39.99,
+          "regular": 39.99,
+          "cut": 0,
+          "currency": "USD",
+          "url": "https://www.cheapshark.com/redirect?dealID=UgaPIRwZuvt3QGNcgTIQbyvoxna5vfPKNGd41MxDx64%3D"
+        }
+      ]
+    },
+    "2285890": {
+      "name": "The Dark Pictures Anthology: The Devil in Me - Friend's Pass",
+      "modes": [
+        "multiplayer",
+        "co-op",
+        "online",
+        "locale"
+      ],
+      "free": false,
+      "ownedBy": [
+        "filippo"
+      ],
+      "wishlist": false,
+      "checkedAt": "2026-12-06T20:12:42Z",
+      "cheapsharkId": null,
+      "offers": []
+    },
+    "2242760": {
+      "name": "The Escape: Together",
+      "modes": [
+        "multiplayer",
+        "co-op",
+        "online"
+      ],
+      "free": false,
+      "ownedBy": [
+        "filippo",
+        "forna"
+      ],
+      "wishlist": false,
+      "checkedAt": "2026-12-06T20:12:42Z"
+    },
+    "2653790": {
+      "name": "The Exit 8",
+      "modes": [],
+      "free": false,
+      "ownedBy": [
+        "forna"
+      ],
+      "wishlist": false,
+      "checkedAt": "2026-12-06T20:12:42Z"
+    },
+    "242760": {
+      "name": "The Forest",
+      "modes": [
+        "multiplayer",
+        "co-op",
+        "online"
+      ],
+      "free": false,
+      "ownedBy": [
+        "filippo",
+        "forna"
+      ],
+      "wishlist": false,
+      "checkedAt": "2026-12-06T20:12:42Z"
+    },
+    "1087760": {
+      "name": "The Gunk",
+      "modes": [],
+      "free": false,
+      "ownedBy": [
+        "forna"
+      ],
+      "wishlist": false,
+      "checkedAt": "2026-12-06T20:12:42Z"
+    },
+    "1888930": {
+      "name": "The Last of Us™ Part I",
+      "modes": [],
+      "free": false,
+      "ownedBy": [
+        "forna"
+      ],
+      "wishlist": false,
+      "checkedAt": "2026-12-06T20:12:42Z"
+    },
+    "2531310": {
+      "name": "The Last of Us™ Part II Remastered",
+      "modes": [],
+      "free": false,
+      "ownedBy": [
+        "forna"
+      ],
+      "wishlist": false,
+      "checkedAt": "2026-12-06T20:12:42Z"
+    },
+    "1304930": {
+      "name": "The Outlast Trials",
+      "modes": [
+        "multiplayer",
+        "co-op",
+        "online"
+      ],
+      "free": false,
+      "ownedBy": [
+        "forna"
+      ],
+      "wishlist": false,
+      "checkedAt": "2026-12-06T20:12:42Z",
+      "cheapsharkId": "260874",
+      "offers": [
+        {
+          "store": "Steam",
+          "price": 38.99,
+          "regular": 38.99,
+          "cut": 0,
+          "currency": "EUR",
+          "url": "https://store.steampowered.com/app/1304930/"
+        },
+        {
+          "store": "Epic Games Store",
+          "price": 39.99,
+          "regular": 39.99,
+          "cut": 0,
+          "currency": "USD",
+          "url": "https://www.cheapshark.com/redirect?dealID=4MHSLXhRIvK8KIn6fBb8Dg6rCgzmcPhN4%2Fqhldob1c0%3D"
+        },
+        {
+          "store": "Green Man Gaming",
+          "price": 39.99,
+          "regular": 39.99,
+          "cut": 0,
+          "currency": "USD",
+          "url": "https://www.cheapshark.com/redirect?dealID=W%2FN6eYIXH3UEWyDzYawAm%2Bsoh9i420phqzCtBzclJ8k%3D"
+        }
+      ]
+    },
+    "1703340": {
+      "name": "The Stanley Parable: Ultra Deluxe",
+      "modes": [],
+      "free": false,
+      "ownedBy": [
+        "forna"
+      ],
+      "wishlist": false,
+      "checkedAt": "2026-12-06T20:12:42Z"
+    },
+    "497730": {
+      "name": "The Wardrobe",
+      "modes": [],
+      "free": false,
+      "ownedBy": [
+        "forna"
+      ],
+      "wishlist": false,
+      "checkedAt": "2026-12-06T20:12:42Z"
+    },
+    "292030": {
+      "name": "The Witcher 3: Wild Hunt — Remastered",
+      "modes": [],
+      "free": false,
+      "ownedBy": [
+        "forna"
+      ],
+      "wishlist": false,
+      "checkedAt": "2026-12-06T20:12:42Z"
+    },
+    "253710": {
+      "name": "theHunter Classic",
+      "modes": [
+        "multiplayer",
+        "co-op",
+        "online"
+      ],
+      "free": false,
+      "ownedBy": [
+        "filippo",
+        "forna"
+      ],
+      "wishlist": false,
+      "checkedAt": "2026-12-06T20:12:42Z"
+    },
+    "475150": {
+      "name": "Titan Quest Anniversary Edition",
+      "modes": [
+        "multiplayer",
+        "co-op",
+        "pvp",
+        "online"
+      ],
+      "free": false,
+      "ownedBy": [
+        "forna"
+      ],
+      "wishlist": false,
+      "checkedAt": "2026-12-06T20:12:42Z",
+      "cheapsharkId": "158161",
+      "offers": [
+        {
+          "store": "Steam",
+          "price": 19.99,
+          "regular": 19.99,
+          "cut": 0,
+          "currency": "EUR",
+          "url": "https://store.steampowered.com/app/475150/"
+        },
+        {
+          "store": "Fanatical",
+          "price": 19.99,
+          "regular": 19.99,
+          "cut": 0,
+          "currency": "USD",
+          "url": "https://www.cheapshark.com/redirect?dealID=cfxiyOFe4Nx38KMqddb70xXJKyejKDxVyfqFzF20GDQ%3D"
+        },
+        {
+          "store": "GOG",
+          "price": 19.99,
+          "regular": 19.99,
+          "cut": 0,
+          "currency": "USD",
+          "url": "https://www.cheapshark.com/redirect?dealID=1p5x%2BQFhs4341ZVIJhaWk9V3kKFjYfbDObp0ehNTDdQ%3D"
+        },
+        {
+          "store": "Green Man Gaming",
+          "price": 19.99,
+          "regular": 19.99,
+          "cut": 0,
+          "currency": "USD",
+          "url": "https://www.cheapshark.com/redirect?dealID=VNwmTvcdHYFb9md5hXRp2QCk4Mg569m7e%2BBHcU%2B%2FGiM%3D"
+        }
+      ]
+    },
+    "1550270": {
+      "name": "Togges",
+      "modes": [],
+      "free": false,
+      "ownedBy": [
+        "forna"
+      ],
+      "wishlist": false,
+      "checkedAt": "2026-12-06T20:12:42Z"
+    },
+    "359550": {
+      "name": "Tom Clancy's Rainbow Six Siege",
+      "modes": [
+        "multiplayer",
+        "co-op",
+        "pvp",
+        "online"
+      ],
+      "free": true,
+      "ownedBy": [
+        "filippo",
+        "forna"
+      ],
+      "wishlist": false,
+      "checkedAt": "2026-12-06T20:12:42Z"
+    },
+    "623990": {
+      "name": "Tom Clancy's Rainbow Six Siege - Test Server",
+      "modes": null,
+      "free": null,
+      "ownedBy": [
+        "filippo",
+        "forna"
+      ],
+      "wishlist": false,
+      "checkedAt": "2026-12-06T20:12:42Z"
+    },
+    "1785650": {
+      "name": "TopSpin 2K25",
+      "modes": [
+        "multiplayer",
+        "co-op",
+        "pvp",
+        "online",
+        "locale"
+      ],
+      "free": false,
+      "ownedBy": [
+        "filippo"
+      ],
+      "wishlist": false,
+      "checkedAt": "2026-12-06T20:12:42Z",
+      "cheapsharkId": "283531",
+      "offers": [
+        {
+          "store": "Steam",
+          "price": 14.99,
+          "regular": 19.99,
+          "cut": 25,
+          "currency": "EUR",
+          "url": "https://store.steampowered.com/app/1785650/"
+        },
+        {
+          "store": "Fanatical",
+          "price": 17.49,
+          "regular": 19.99,
+          "cut": 13,
+          "currency": "USD",
+          "url": "https://www.cheapshark.com/redirect?dealID=v7e1CKbxeFMZOgKVhHXkIlXMcOtdz099YmoW7Wu07%2Bg%3D"
+        },
+        {
+          "store": "Green Man Gaming",
+          "price": 19.99,
+          "regular": 19.99,
+          "cut": 0,
+          "currency": "USD",
+          "url": "https://www.cheapshark.com/redirect?dealID=Bc3aAl09nNc8TivqzlClv6kDZzlapQ4EZeRXVqLhOtU%3D"
+        }
+      ]
+    },
+    "302060": {
+      "name": "Trucks & Trailers",
+      "modes": [],
+      "free": false,
+      "ownedBy": [
+        "filippo"
+      ],
+      "wishlist": false,
+      "checkedAt": "2026-12-06T20:12:42Z"
+    },
+    "408900": {
+      "name": "Unfortunate Spacemen",
+      "modes": [
+        "multiplayer",
+        "co-op",
+        "pvp",
+        "online"
+      ],
+      "free": true,
+      "ownedBy": [
+        "filippo",
+        "forna"
+      ],
+      "wishlist": false,
+      "checkedAt": "2026-12-06T20:12:42Z"
+    },
+    "304930": {
+      "name": "Unturned",
+      "modes": [
+        "multiplayer",
+        "co-op",
+        "pvp",
+        "online"
+      ],
+      "free": true,
+      "ownedBy": [
+        "filippo",
+        "forna"
+      ],
+      "wishlist": false,
+      "checkedAt": "2026-12-06T20:12:42Z"
+    },
+    "760160": {
+      "name": "Vampire: The Masquerade - Bloodhunt",
+      "modes": [
+        "multiplayer",
+        "pvp",
+        "online"
+      ],
+      "free": false,
+      "ownedBy": [
+        "forna"
+      ],
+      "wishlist": false,
+      "checkedAt": "2026-12-06T20:12:42Z",
+      "cheapsharkId": null,
+      "offers": []
+    },
+    "438100": {
+      "name": "VRChat",
+      "modes": [
+        "multiplayer",
+        "co-op",
+        "pvp",
+        "online",
+        "mmo"
+      ],
+      "free": true,
+      "ownedBy": [
+        "filippo",
+        "forna"
+      ],
+      "wishlist": false,
+      "checkedAt": "2026-12-06T20:12:42Z"
+    },
+    "431960": {
+      "name": "Wallpaper Engine",
+      "modes": [],
+      "free": false,
+      "ownedBy": [
+        "filippo",
+        "forna"
+      ],
+      "wishlist": false,
+      "checkedAt": "2026-12-06T20:12:42Z"
+    },
+    "230410": {
+      "name": "Warframe",
+      "modes": [
+        "multiplayer",
+        "co-op",
+        "online"
+      ],
+      "free": true,
+      "ownedBy": [
+        "forna"
+      ],
+      "wishlist": false,
+      "checkedAt": "2026-12-06T20:12:42Z"
+    },
+    "582500": {
+      "name": "We Were Here",
+      "modes": [
+        "multiplayer",
+        "co-op",
+        "online"
+      ],
+      "free": true,
+      "ownedBy": [
+        "filippo",
+        "forna"
+      ],
+      "wishlist": false,
+      "checkedAt": "2026-12-06T20:12:42Z"
+    },
+    "1449850": {
+      "name": "Yu-Gi-Oh!  Master Duel",
+      "modes": [
+        "multiplayer",
+        "pvp",
+        "online"
+      ],
+      "free": true,
+      "ownedBy": [
+        "filippo"
+      ],
+      "wishlist": false,
+      "checkedAt": "2026-12-06T20:12:42Z"
+    }
+  }
+}

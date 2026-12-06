@@ -5,12 +5,30 @@
 // data/games/*.json      un file per gioco, scritto a mano (stato, voti, note, tag)
 // data/steam/*.json      un file per account Steam, scritto solo da scripts/import_steam.py
 // data/archive/*.json    un file per link o immagine
-// data/deals.json        offerte
+// data/deals.json        offerte segnate a mano
+// data/multiplayer.json  modalità multiplayer e prezzi, scritto solo da scripts/import_deals.py
 
 const view = document.getElementById("view");
 const search = document.getElementById("search");
 let currentTab = "played";
+let currentMode = "tutti";
 let dataPromise = null;
+
+// Filtro per modalità di gioco (dati da data/multiplayer.json).
+const MODES = [
+  ["tutti", "Tutti"],
+  ["multiplayer", "Multiplayer"],
+  ["co-op", "Co-op"],
+  ["pvp", "PvP"],
+];
+const MODE_LABELS = { "co-op": "Co-op", pvp: "PvP", online: "Online", locale: "Locale", mmo: "MMO" };
+const filters = document.createElement("div");
+filters.id = "filtri";
+filters.setAttribute("role", "group");
+filters.setAttribute("aria-label", "Filtra per modalità");
+filters.innerHTML = MODES.map(([id, label]) =>
+  `<button type="button" data-mode="${id}" class="${id === currentMode ? "active" : ""}">${label}</button>`).join("");
+document.getElementById("tabs").after(filters);
 
 async function getJSON(path, fallback) {
   try {
@@ -37,24 +55,47 @@ function indexSteam(accounts) {
   return byId;
 }
 
+// Offerte dei giochi multiplayer: quelli "da provare" e quelli che manca a uno dei due.
+function multiplayerOffers(multi, steam) {
+  const games = multi.games || {};
+  const people = [...new Set(Object.values(games).flatMap(g => g.ownedBy || []))].sort();
+  return Object.entries(games)
+    .filter(([, g]) => Array.isArray(g.offers) && g.offers.length)
+    .map(([appid, g]) => ({
+      kind: "multiplayer",
+      appid: Number(appid),
+      title: g.name,
+      modes: g.modes || [],
+      wishlist: !!g.wishlist,
+      ownedBy: g.ownedBy || [],
+      missing: people.filter(p => !(g.ownedBy || []).includes(p)),
+      offers: [...g.offers].sort((a, b) => (b.cut || 0) - (a.cut || 0) || a.price - b.price),
+      cover: (steam[appid] && steam[appid].cover) || `https://cdn.cloudflare.steamstatic.com/steam/apps/${appid}/header.jpg`,
+      bestCut: Math.max(0, ...g.offers.map(o => o.cut || 0)),
+    }))
+    .sort((a, b) => b.wishlist - a.wishlist || b.bestCut - a.bestCut || String(a.title).localeCompare(String(b.title), "it"));
+}
+
 async function loadAll() {
   const index = await getJSON("data/index.json", { games: [], archive: [], steam: [] });
-  const [games, archive, steamAccounts, deals] = await Promise.all([
+  const [games, archive, steamAccounts, deals, multi] = await Promise.all([
     Promise.all((index.games || []).map(f => getJSON(`data/games/${f}`, null))),
     Promise.all((index.archive || []).map(f => getJSON(`data/archive/${f}`, null))),
     Promise.all((index.steam || []).map(f => getJSON(`data/steam/${f}`, null))),
     getJSON("data/deals.json", []),
+    getJSON("data/multiplayer.json", { games: {} }),
   ]);
   const steam = indexSteam(steamAccounts);
   const merged = games.filter(Boolean).map(g => {
     const s = g.steamAppId != null ? steam[g.steamAppId] : null;
-    return { ...g, steamHours: s ? s.hours : {}, cover: (s && s.cover) || g.image || null };
+    const m = g.steamAppId != null ? (multi.games || {})[g.steamAppId] : null;
+    return { ...g, steamHours: s ? s.hours : {}, cover: (s && s.cover) || g.image || null, modes: (m && m.modes) || [] };
   });
   const byTitle = (a, b) => String(a.title).localeCompare(String(b.title), "it");
   return {
     played: merged.filter(g => g.status === "giocato").sort(byTitle),
     wishlist: merged.filter(g => g.status === "da-provare").sort(byTitle),
-    deals,
+    deals: [...multiplayerOffers(multi, steam), ...(Array.isArray(deals) ? deals : [])],
     archive: archive.filter(Boolean),
   };
 }
@@ -69,9 +110,18 @@ function esc(s) {
 }
 
 const nameOf = who => String(who).charAt(0).toUpperCase() + String(who).slice(1);
+const names = list => list.map(nameOf).join(" e ");
 
 function tags(list) {
   return list && list.length ? `<div class="tags">${list.map(t => `<span class="tag">${esc(t)}</span>`).join("")}</div>` : "";
+}
+
+// Modalità di gioco come etichette (Co-op, PvP, Online...). "multiplayer" da solo non si mostra.
+function modes(list) {
+  const shown = (list || []).filter(m => MODE_LABELS[m]);
+  return shown.length
+    ? `<div class="tags modi">${shown.map(m => `<span class="tag modo">${esc(MODE_LABELS[m])}</span>`).join("")}</div>`
+    : "";
 }
 
 function scores(g) {
@@ -95,6 +145,31 @@ function cover(g) {
 
 const meta = parts => parts.filter(Boolean).join(" · ");
 
+function money(value, currency) {
+  if (value == null) return "";
+  try {
+    return new Intl.NumberFormat("it-IT", { style: "currency", currency: currency || "EUR" }).format(value);
+  } catch (e) {
+    return `${value} ${currency || ""}`;
+  }
+}
+
+// Prezzi nei negozi, dal più scontato. Il primo è evidenziato.
+function offerRows(offers) {
+  return `<ul class="prezzi">${offers.map((o, i) => `
+    <li class="${i === 0 ? "migliore" : ""}">
+      <a href="${esc(o.url)}" target="_blank" rel="noopener">
+        <span class="negozio">${esc(o.store)}</span>
+        ${o.cut > 0 ? `<s>${esc(money(o.regular, o.currency))}</s>` : ""}
+        <strong>${esc(money(o.price, o.currency))}</strong>
+        ${o.cut > 0 ? `<span class="sconto">-${esc(o.cut)}%</span>` : ""}
+      </a>
+    </li>`).join("")}</ul>`;
+}
+
+const DEALS_NOTE = `<p class="nota-prezzi">Steam in euro (store italiano). Epic, GOG, Green Man Gaming e Fanatical
+  in dollari (prezzi USA da CheapShark): per confrontarli conta lo sconto.</p>`;
+
 const renderers = {
   played: g => `
     <article class="card">
@@ -102,20 +177,33 @@ const renderers = {
       <div class="meta">${meta([esc(g.platform || ""), hours(g)])}</div>
       ${cover(g)}
       ${g.notes ? `<p>${esc(g.notes)}</p>` : ""}
+      ${modes(g.modes)}
       ${tags(g.tags)}
     </article>`,
   wishlist: g => `
     <article class="card">
       <h3>${esc(g.title)}</h3>
       <div class="meta">${meta([
-        `Proposto da ${esc(g.proposedBy || "?")}`,
+        g.proposedBy ? `Proposto da ${esc(g.proposedBy)}` : "",
         g.targetPrice != null ? `prezzo obiettivo ${esc(g.targetPrice)} €` : "",
       ])}</div>
       ${cover(g)}
       ${g.notes ? `<p>${esc(g.notes)}</p>` : ""}
+      ${modes(g.modes)}
       ${tags(g.tags)}
     </article>`,
-  deals: d => `
+  deals: d => d.kind === "multiplayer" ? `
+    <article class="card offerta">
+      <img class="thumb" src="${esc(d.cover)}" alt="${esc(d.title)}" loading="lazy" onerror="this.remove()">
+      <h3>${esc(d.title)} ${d.bestCut > 0 ? `<span class="score">fino a -${esc(d.bestCut)}%</span>` : ""}</h3>
+      <div class="meta">${meta([
+        d.wishlist ? "<strong>Da provare</strong>" : "",
+        d.ownedBy.length ? `ce l'ha ${esc(names(d.ownedBy))}` : "",
+        d.missing.length ? `manca a ${esc(names(d.missing))}` : "",
+      ])}</div>
+      ${modes(d.modes)}
+      ${offerRows(d.offers)}
+    </article>` : `
     <article class="card">
       <h3>${esc(d.title)}</h3>
       <div class="meta">${meta([esc(d.store || ""), d.price != null ? `<strong>${esc(d.price)} €</strong>` : "", esc(d.date || "")])}</div>
@@ -132,14 +220,27 @@ const renderers = {
     </article>`,
 };
 
+// La ricerca guarda solo titolo, tag, note, piattaforma, negozio, modalità e chi ha
+// proposto il gioco (non i nomi nelle ore: cercando "for" uscivano tutti i giochi).
+function searchText(i) {
+  return [i.title, i.platform, i.notes, i.proposedBy, i.store, ...(i.tags || []),
+    ...(i.modes || []).map(m => MODE_LABELS[m] || m)].filter(Boolean).join(" ").toLowerCase();
+}
+
+// Il filtro per modalità vale per giochi e offerte; l'archivio non ha modalità.
+function matchesMode(i) {
+  if (currentMode === "tutti" || currentTab === "archive") return true;
+  return (i.modes || []).includes(currentMode);
+}
+
 async function render() {
   const tab = currentTab;
   const items = await load(tab);
   if (tab !== currentTab) return;
   const q = search.value.trim().toLowerCase();
-  const filtered = items.filter(i => !q || JSON.stringify(i).toLowerCase().includes(q));
+  const filtered = items.filter(i => matchesMode(i) && (!q || searchText(i).includes(q)));
   view.innerHTML = filtered.length
-    ? filtered.map(renderers[tab]).join("")
+    ? filtered.map(renderers[tab]).join("") + (tab === "deals" ? DEALS_NOTE : "")
     : `<p class="empty">Niente da mostrare qui, per ora.</p>`;
 }
 
@@ -148,6 +249,13 @@ document.getElementById("tabs").addEventListener("click", e => {
   if (!btn) return;
   currentTab = btn.dataset.tab;
   document.querySelectorAll("#tabs button").forEach(b => b.classList.toggle("active", b === btn));
+  render();
+});
+filters.addEventListener("click", e => {
+  const btn = e.target.closest("button[data-mode]");
+  if (!btn) return;
+  currentMode = btn.dataset.mode;
+  filters.querySelectorAll("button").forEach(b => b.classList.toggle("active", b === btn));
   render();
 });
 search.addEventListener("input", render);
