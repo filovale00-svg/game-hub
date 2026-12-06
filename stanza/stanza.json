@@ -120,17 +120,12 @@
   }
  },
  "poster": {
-  "QuadroDx_Poster": [
+  "QuadroMensola_Poster": [
    0.0,
-   0.0,
-   -0.0
+   0.0236,
+   -0.359
   ],
-  "QuadroGrande_Poster": [
-   0.0,
-   0.0,
-   -0.0
-  ],
-  "QuadroPiccolo_Poster": [
+  "QuadroMuro_Poster": [
    0.0,
    0.0,
    -0.0
