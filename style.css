@@ -711,6 +711,163 @@ img.thumb {
 .bottone-dado:hover svg { transform: rotate(90deg); }
 
 /* ==========================================================
+   STANZA: la gaming room 3D all'ingresso (stanza.js)
+   ========================================================== */
+/* Mentre si vede la stanza, il sito sotto resta nascosto (ma al suo posto) */
+html.con-stanza body { overflow: hidden; }
+html.con-stanza body > :not(#stanza) { visibility: hidden; }
+
+#stanza {
+  position: fixed;
+  inset: 0;
+  z-index: 90; /* sotto la grana pellicola, che resta sopra anche alla stanza */
+  overflow: hidden;
+  background: var(--nero);
+}
+#stanza[hidden] { display: none; }
+.stanza-tela { display: block; width: 100%; height: 100%; touch-action: manipulation; }
+/* Velo scuro in alto e in basso: le scritte si leggono anche con la stanza chiara */
+#stanza::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background:
+    linear-gradient(to bottom, rgba(5, 3, 4, 0.55), transparent 16%),
+    linear-gradient(to top, rgba(5, 3, 4, 0.75), transparent 30%);
+}
+
+.stanza-marchio {
+  position: absolute;
+  top: 26px;
+  left: 28px;
+  font-family: var(--font-titoli);
+  font-size: clamp(1.5rem, 3vw, 2.1rem);
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: -0.02em;
+  pointer-events: none;
+}
+.stanza-marchio::after {
+  content: "";
+  display: inline-block;
+  width: 0.2em;
+  height: 0.2em;
+  margin-left: 0.12em;
+  background: var(--oro-chiaro);
+}
+
+.stanza-fondo-comandi {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: clamp(18px, 4vh, 40px);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 14px;
+  padding: 0 16px;
+  pointer-events: none;
+  transition: right 0.5s var(--morbido);
+}
+.stanza-suggerimento {
+  margin: 0;
+  color: var(--avorio);
+  font-size: 0.98rem;
+  text-shadow: 0 2px 12px rgba(0, 0, 0, 0.8);
+}
+.stanza-comandi { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; pointer-events: auto; }
+
+/* Pannello "Personalizza la stanza" */
+.stanza-pannello {
+  position: absolute;
+  top: 18px;
+  right: 18px;
+  bottom: 18px;
+  width: min(330px, calc(100% - 36px));
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  padding: 20px;
+  overflow-y: auto;
+  background: rgba(14, 8, 10, 0.72);
+  border: 1px solid var(--bordo-forte);
+  border-radius: 20px;
+  backdrop-filter: var(--sfocatura);
+  -webkit-backdrop-filter: var(--sfocatura);
+}
+.stanza-pannello[hidden] { display: none; }
+#stanza.personalizzando .stanza-fondo-comandi { right: 350px; }
+.stanza-pannello-testa { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.stanza-pannello-testa h2 { margin: 0; font-family: var(--font-titoli); font-size: 1.2rem; font-weight: 700; }
+.stanza-gruppi { display: flex; flex-direction: column; gap: 16px; }
+.stanza-gruppo { margin: 0; padding: 0; border: 0; }
+.stanza-gruppo legend {
+  margin-bottom: 8px;
+  padding: 0;
+  color: var(--grigio);
+  font-size: 0.85rem;
+  font-weight: 600;
+}
+.stanza-scelte { display: flex; flex-wrap: wrap; gap: 6px; }
+.stanza-scelta {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 7px 12px;
+  color: var(--avorio);
+  font: inherit;
+  font-size: 0.88rem;
+  background: rgba(255, 244, 240, 0.06);
+  border: 1px solid var(--bordo-forte);
+  border-radius: 999px;
+  cursor: pointer;
+  transition: background-color 0.2s, border-color 0.2s, color 0.2s;
+}
+.stanza-scelta:hover { border-color: rgba(217, 174, 85, 0.5); }
+.stanza-scelta[aria-pressed="true"] {
+  background: rgba(122, 20, 36, 0.7);
+  border-color: var(--oro-chiaro);
+}
+.stanza-scelta.interruttore[aria-pressed="false"] { color: var(--grigio); }
+.stanza-scelta:focus-visible,
+.stanza-ripristina:focus-visible { outline: 2px solid var(--oro-chiaro); outline-offset: 2px; }
+.campione { width: 12px; height: 12px; border-radius: 50%; box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.25); }
+.stanza-ripristina {
+  align-self: flex-start;
+  margin-top: auto;
+  padding: 0;
+  color: var(--grigio);
+  font: inherit;
+  font-size: 0.85rem;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  background: none;
+  border: 0;
+  cursor: pointer;
+}
+.stanza-ripristina:hover { color: var(--avorio); }
+
+/* Bottone nel sito per tornare nella stanza */
+.torna-stanza { align-self: center; padding: 8px 14px; font-size: 0.88rem; }
+
+@media (max-width: 760px) {
+  .stanza-marchio { top: 18px; left: 18px; }
+  /* Sul telefono il pannello sale dal basso */
+  .stanza-pannello {
+    top: auto;
+    left: 10px;
+    right: 10px;
+    bottom: 10px;
+    width: auto;
+    max-height: 56vh;
+    padding: 16px;
+  }
+  #stanza.personalizzando .stanza-fondo-comandi { display: none; }
+  .torna-stanza { order: 3; }
+}
+
+/* ==========================================================
    SCHEDA DEL GIOCO: si apre nella stessa pagina (vetrina.js)
    ========================================================== */
 #scheda-gioco {

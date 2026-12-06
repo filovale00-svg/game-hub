@@ -15,7 +15,7 @@ Archivio condiviso di Filippo e Forna, due amici che giocano insieme su Discord:
 
 ## Come è fatto
 - Sito statico: `index.html`, `style.css`, `app.js`. Nessun framework, nessun backend.
-- Grafica e movimento (cura di Forna): `effetti.js` (copertine verticali, animazioni della lista) e `vetrina.js` (vetrina a rotazione in cima e scheda dettagliata del gioco). Leggono i dati solo per mostrarli, non li modificano. Usano GSAP con i plugin Flip, SplitText e ScrollTrigger, gratuiti, caricati da CDN in `index.html`; se GSAP non si carica il sito funziona lo stesso, senza animazioni.
+- Grafica e movimento (cura di Forna): `effetti.js` (copertine verticali, animazioni della lista) e `vetrina.js` (vetrina a rotazione in cima e scheda dettagliata del gioco). Leggono i dati solo per mostrarli, non li modificano. `stanza.js` (in prova) mostra all'ingresso una gaming room 3D personalizzabile con Three.js da CDN: cliccando lo schermo del PC si entra nel sito; se il 3D non va, il sito si apre normalmente. Usano GSAP con i plugin Flip, SplitText e ScrollTrigger, gratuiti, caricati da CDN in `index.html`; se GSAP non si carica il sito funziona lo stesso, senza animazioni.
 - I dati stanno in `data/`, **un file per gioco** (vedi "Schema dei dati"), così Filippo e Forna non vanno in conflitto. `app.js` legge `data/index.json`, carica i file con `fetch` e li mostra.
 - `scripts/build_index.py` rigenera `data/index.json` e controlla che i file siano scritti bene.
 - Pubblicazione prevista con GitHub Pages dal ramo `main`.
@@ -119,6 +119,7 @@ Aggiungere qui ogni nuova decisione, con data, in fondo alla tabella. Le discuss
 | 2026-12-01 | Importazione Steam con `scripts/import_steam.py`, solo libreria standard di Python. Chiave in `.env`. Copertine dal CDN di Steam (immagine `header.jpg` del gioco). La variabile `STEAM_ID_AMICO` diventa `STEAM_ID_FORNA` (il nome vecchio è ancora accettato). |
 | 2026-12-06 | Nuova grafica di Forna: tema borgogna/oro con vetro e grana, copertine verticali di Steam (`library_600x900.jpg`), vetrina a rotazione in cima, scheda del gioco nella stessa pagina (link diretto `#gioco-<steamAppId>`). Animazioni con GSAP (Flip, SplitText, ScrollTrigger) da CDN, nei file `effetti.js` e `vetrina.js`. |
 | 2026-12-06 | Icona del sito di Forna in `icone/`: mirino oro attorno a un blocco borgogna con il quadratino oro. `icona.svg` per il browser, PNG 180 (iPhone), 192 e 512 (pronte per la pagina installabile). |
+| 2026-12-06 | In prova sul ramo `grafica/stanza-gaming`: gaming room 3D all'ingresso (Three.js da CDN, `stanza.js`), personalizzabile e salvata solo nel browser di chi visita. Da approvare con Filippo per il peso della libreria. |
 
 ## Cosa vogliamo costruire, in ordine
 1. Archivio base: giochi giocati, da provare, link e immagini (fatto in versione iniziale).

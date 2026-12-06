@@ -13,7 +13,30 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;600;700&family=Hanken+Grotesk:wght@400;500;600&display=swap">
-  <link rel="stylesheet" href="style.css?v=8">
+  <link rel="stylesheet" href="style.css?v=10">
+  <!-- Gaming room all'ingresso (stanza.js): si mostra solo se il browser supporta il 3D.
+       Se dopo 8 secondi non è pronta, si apre direttamente il sito. -->
+  <script>
+    (function () {
+      try {
+        if (location.hash.indexOf("#gioco-") === 0) return;
+        var c = document.createElement("canvas");
+        if (!(c.getContext("webgl2") || c.getContext("webgl"))) return;
+        document.documentElement.classList.add("con-stanza");
+        setTimeout(function () {
+          if (!window.__stanzaPronta) document.documentElement.classList.remove("con-stanza");
+        }, 8000);
+      } catch (e) {}
+    })();
+  </script>
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js",
+        "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"
+      }
+    }
+  </script>
 </head>
 <body>
   <header class="top">
@@ -43,7 +66,9 @@
   <script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/SplitText.min.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/ScrollTrigger.min.js"></script>
   <script src="app.js"></script>
-  <script src="effetti.js?v=8"></script>
-  <script src="vetrina.js?v=8"></script>
+  <script src="effetti.js?v=9"></script>
+  <script src="vetrina.js?v=9"></script>
+  <!-- Stanza 3D: Three.js, gratuito, da CDN -->
+  <script type="module" src="stanza.js?v=6"></script>
 </body>
 </html>
