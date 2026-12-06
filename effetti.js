@@ -53,6 +53,13 @@
       for (const el of [...card.children]) if (!el.matches("img")) info.append(el);
       card.append(info);
 
+      // Copertina disegnata col titolo: si vede solo se l'immagine manca (lo decide lo stile)
+      const vuota = document.createElement("span");
+      vuota.className = "copertina-vuota";
+      vuota.setAttribute("aria-hidden", "true");
+      vuota.textContent = card.dataset.flipId || "";
+      card.prepend(vuota);
+
       const img = card.querySelector("img.thumb");
       if (!img) continue;
       const originale = img.getAttribute("src");
@@ -157,9 +164,33 @@
     });
   }
 
+  // ---------- Lista vuota: un mirino e due parole su cosa fare ----------
+  const AIUTO = {
+    played: "I giochi che abbiamo provato finiscono qui.",
+    wishlist: "Proponi un gioco e lo mettiamo qui.",
+    deals: "Quando troviamo un prezzo buono lo segniamo qui.",
+    archive: "Guide, link e immagini da tenere finiscono qui.",
+  };
+  const ICONA_VUOTA = `<svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><path d="M4 8V4h4M16 4h4v4M20 16v4h-4M8 20H4v-4"/><rect x="9.5" y="9.5" width="5" height="5" rx="0.6" fill="currentColor" stroke="none"/></svg>`;
+  function decoraVuoto() {
+    const vuoto = view.querySelector(".empty:not(.decorato)");
+    if (!vuoto) return;
+    vuoto.classList.add("decorato");
+    const cercato = search.value.trim();
+    const testo = cercato ? `Nessun risultato per “${cercato}”. Prova con un'altra parola.` : AIUTO[sezioneAttiva()];
+    vuoto.insertAdjacentHTML("afterbegin", ICONA_VUOTA);
+    if (testo) {
+      const aiuto = document.createElement("span");
+      aiuto.className = "empty-aiuto";
+      aiuto.textContent = testo;
+      vuoto.append(aiuto);
+    }
+  }
+
   // app.js ha appena ridisegnato la lista (succede prima che lo schermo si aggiorni)
   const quandoCambiaLista = () => {
     preparaSchede();
+    decoraVuoto();
     if (!anima()) return;
     const schede = [...view.querySelectorAll(".card, .empty")];
     if (prossimaEntrata) {
@@ -285,4 +316,94 @@
     lasciaScheda();
     nascondiCopertina();
   });
+
+  // ---------- Copertine che compaiono quando l'immagine è pronta ----------
+  // Finché l'immagine arriva si vede un riflesso che scorre (CSS), poi la copertina sfuma dentro
+  function segnaCaricate() {
+    for (const img of view.querySelectorAll(".card.poster img.thumb:not(.pronta)")) {
+      if (img.complete && img.naturalWidth) img.classList.add("pronta");
+      else img.addEventListener("load", () => img.classList.add("pronta"), { once: true });
+    }
+  }
+  new MutationObserver(segnaCaricate).observe(view, { childList: true });
+  segnaCaricate();
+
+  // ---------- Il sito reagisce al mouse ----------
+  // Pochi effetti, tutti molto leggeri:
+  // - luce morbida che segue il cursore su copertine, schede e vetrina (con bordo che si accende)
+  // - profondità: dentro la copertina immagine e pannello si spostano in direzioni opposte
+  // - alcuni bottoni si avvicinano appena al cursore ("magnetici")
+  // - una luce dorata quasi invisibile accarezza le superfici di vetro, e lo sfondo si sposta un poco
+  // Sul telefono non c'è il mouse: lì valgono le risposte al tocco del CSS.
+  const SUPERFICI = ".card, .striscia.attiva, .scheda-poster";
+  const MAGNETI = ".bottone-dado, .vetrina-frecce .bottone, .torna-stanza, .scheda-chiudi, .scheda-azioni .bottone";
+  let evento = null, rafMouse = 0, superficie = null;
+  const spinte = new Map();
+
+  function riflessoDi(el) {
+    let r = el.querySelector(":scope > .riflesso");
+    if (!r) {
+      r = document.createElement("span");
+      r.className = "riflesso";
+      r.setAttribute("aria-hidden", "true");
+      el.append(r);
+    }
+    return r;
+  }
+  function lasciaSuperficie() {
+    if (!superficie) return;
+    superficie.classList.remove("illuminata");
+    superficie.style.setProperty("--nx", 0);
+    superficie.style.setProperty("--ny", 0);
+    superficie = null;
+  }
+  function aggiornaMouse() {
+    rafMouse = 0;
+    const e = evento;
+    const radiceStile = document.documentElement.style;
+    radiceStile.setProperty("--cx", `${e.clientX}px`);
+    radiceStile.setProperty("--cy", `${e.clientY}px`);
+    radiceStile.setProperty("--pnx", ((e.clientX / innerWidth) * 2 - 1).toFixed(3));
+    radiceStile.setProperty("--pny", ((e.clientY / innerHeight) * 2 - 1).toFixed(3));
+
+    const el = e.target.closest?.(SUPERFICI);
+    if (el !== superficie) {
+      lasciaSuperficie();
+      if (el) { riflessoDi(el); el.classList.add("illuminata"); superficie = el; }
+    }
+    if (superficie) {
+      const r = superficie.getBoundingClientRect();
+      const x = (e.clientX - r.left) / r.width, y = (e.clientY - r.top) / r.height;
+      superficie.style.setProperty("--mx", `${(x * 100).toFixed(1)}%`);
+      superficie.style.setProperty("--my", `${(y * 100).toFixed(1)}%`);
+      superficie.style.setProperty("--nx", ((x - 0.5) * 2).toFixed(3));
+      superficie.style.setProperty("--ny", ((y - 0.5) * 2).toFixed(3));
+    }
+
+    // Bottoni magnetici: si avvicinano di pochi pixel quando il cursore è vicino
+    for (const b of document.querySelectorAll(MAGNETI)) {
+      const r = b.getBoundingClientRect();
+      if (!r.width || r.bottom < 0 || r.top > innerHeight) continue;
+      const cx = r.left + r.width / 2, cy = r.top + r.height / 2;
+      const dx = e.clientX - cx, dy = e.clientY - cy;
+      const raggio = Math.max(r.width, r.height) / 2 + 36;
+      const dentro = Math.hypot(dx, dy) < raggio;
+      let s = spinte.get(b);
+      if (!s) {
+        s = { x: g.quickTo(b, "x", { duration: 0.5, ease: "power3.out" }), y: g.quickTo(b, "y", { duration: 0.5, ease: "power3.out" }), attivo: false };
+        spinte.set(b, s);
+      }
+      if (dentro) { s.x(dx * 0.22); s.y(dy * 0.28); s.attivo = true; }
+      else if (s.attivo) { s.attivo = false; g.to(b, { x: 0, y: 0, duration: 0.7, ease: "elastic.out(1, 0.45)", overwrite: "auto" }); }
+    }
+  }
+  if (g && mouse.matches) {
+    document.addEventListener("pointermove", e => {
+      if (e.pointerType !== "mouse" || calma.matches || document.documentElement.classList.contains("con-stanza")) return;
+      evento = e;
+      if (!rafMouse) rafMouse = requestAnimationFrame(aggiornaMouse);
+    }, { passive: true });
+    document.addEventListener("pointerleave", lasciaSuperficie);
+    document.documentElement.classList.add("con-mouse");
+  }
 })();

@@ -149,7 +149,8 @@
     return a;
   }
 
-  const quanteStrisce = () => (innerWidth < 560 ? 5 : innerWidth < 900 ? 6 : 7);
+  // Sul telefono meno strisce, così i nomi in verticale si leggono interi
+  const quanteStrisce = () => (innerWidth < 560 ? 4 : innerWidth < 900 ? 6 : 7);
 
   function testoOre(gm) {
     if (gm.status === "da-provare") return gm.proposedBy ? `Da provare, proposto da ${gm.proposedBy}` : "Da provare";
