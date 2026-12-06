@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <!-- Icona di Game Hub (Forna): il mirino oro del sito attorno a un blocco borgogna,
+       con il quadratino oro che sta anche dopo il titolo "Game Hub". -->
+  <defs>
+    <linearGradient id="borgogna" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#a3203a"/>
+      <stop offset="1" stop-color="#6a1020"/>
+    </linearGradient>
+  </defs>
+  <rect width="64" height="64" rx="14" fill="#050304"/>
+  <!-- Mirino: quattro angoli oro -->
+  <g fill="none" stroke="#d9ae55" stroke-width="4.5" stroke-linecap="square">
+    <path d="M9 21V9h12"/>
+    <path d="M43 9h12v12"/>
+    <path d="M55 43v12H43"/>
+    <path d="M21 55H9V43"/>
+  </g>
+  <!-- Blocco borgogna con il quadratino oro -->
+  <rect x="19" y="19" width="26" height="26" rx="5" fill="url(#borgogna)"/>
+  <rect x="35" y="35" width="7" height="7" rx="1" fill="#d9ae55"/>
+</svg>
