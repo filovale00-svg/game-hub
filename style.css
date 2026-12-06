@@ -711,7 +711,7 @@ img.thumb {
 .bottone-dado:hover svg { transform: rotate(90deg); }
 
 /* ==========================================================
-   STANZA: la gaming room 3D all'ingresso (stanza.js)
+   STANZA: l'ingresso nella gaming room (stanza.js)
    ========================================================== */
 /* Mentre si vede la stanza, il sito sotto resta nascosto (ma al suo posto) */
 html.con-stanza body { overflow: hidden; }
@@ -723,19 +723,35 @@ html.con-stanza body > :not(#stanza) { visibility: hidden; }
   z-index: 90; /* sotto la grana pellicola, che resta sopra anche alla stanza */
   overflow: hidden;
   background: var(--nero);
+  cursor: default;
 }
 #stanza[hidden] { display: none; }
-.stanza-tela { display: block; width: 100%; height: 100%; touch-action: manipulation; }
-/* Velo scuro in alto e in basso: le scritte si leggono anche con la stanza chiara */
+/* La foto della stanza (fatta in Blender) si vede subito, mentre il 3D si carica */
+.stanza-anteprima {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  filter: saturate(0.9) brightness(0.85);
+}
+#stanza.viva .stanza-anteprima { visibility: hidden; transition: visibility 0s 1.3s; }
+.stanza-tela { position: absolute; inset: 0; display: block; width: 100%; height: 100%; touch-action: manipulation; opacity: 0; }
+#stanza.viva .stanza-tela { opacity: 1; }
+#stanza.riserva .stanza-anteprima { cursor: pointer; filter: none; }
+/* Velo scuro in alto e in basso, come una ripresa cinematografica */
 #stanza::before {
   content: "";
   position: absolute;
   inset: 0;
+  z-index: 1;
   pointer-events: none;
   background:
-    linear-gradient(to bottom, rgba(5, 3, 4, 0.55), transparent 16%),
-    linear-gradient(to top, rgba(5, 3, 4, 0.75), transparent 30%);
+    linear-gradient(to bottom, rgba(5, 3, 4, 0.6), transparent 18%),
+    linear-gradient(to top, rgba(5, 3, 4, 0.8), transparent 32%),
+    radial-gradient(ellipse at center, transparent 55%, rgba(5, 3, 4, 0.55));
 }
+#stanza > :not(.stanza-anteprima, .stanza-tela) { z-index: 2; }
 
 .stanza-marchio {
   position: absolute;
@@ -756,6 +772,55 @@ html.con-stanza body > :not(#stanza) { visibility: hidden; }
   margin-left: 0.12em;
   background: var(--oro-chiaro);
 }
+.stanza-salta {
+  position: absolute;
+  top: 26px;
+  right: 28px;
+  padding: 6px 2px;
+  color: var(--grigio);
+  font: inherit;
+  font-size: 0.86rem;
+  background: none;
+  border: 0;
+  border-bottom: 1px solid rgba(255, 244, 240, 0.25);
+  cursor: pointer;
+  transition: color 0.2s, border-color 0.2s;
+}
+.stanza-salta:hover { color: var(--avorio); border-color: var(--oro-chiaro); }
+.stanza-salta:focus-visible { outline: 2px solid var(--oro-chiaro); outline-offset: 4px; }
+
+/* Caricamento: una riga sottile, niente rotelline */
+.stanza-carica {
+  position: absolute;
+  left: 50%;
+  bottom: clamp(26px, 6vh, 56px);
+  translate: -50% 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  color: var(--grigio);
+  font-size: 0.86rem;
+  transition: opacity 0.4s;
+}
+.stanza-carica span {
+  position: relative;
+  width: 120px;
+  height: 2px;
+  overflow: hidden;
+  background: rgba(255, 244, 240, 0.12);
+}
+.stanza-carica span::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  width: 40%;
+  background: var(--oro-chiaro);
+  animation: carica-stanza 1.3s ease-in-out infinite;
+}
+@keyframes carica-stanza { from { translate: -100% 0; } to { translate: 250% 0; } }
+#stanza.pronta .stanza-carica { opacity: 0; pointer-events: none; }
+#stanza:not(.pronta) .stanza-fondo-comandi { visibility: hidden; }
 
 .stanza-fondo-comandi {
   position: absolute;
@@ -778,12 +843,111 @@ html.con-stanza body > :not(#stanza) { visibility: hidden; }
 }
 .stanza-comandi { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; pointer-events: auto; }
 
-/* Pannello "Personalizza la stanza" */
+/* Schermata di accesso: sta esattamente sopra lo schermo del monitor 3D */
+.stanza-accesso {
+  position: absolute;
+  display: grid;
+  place-items: center;
+  margin: 0;
+  container-type: size;
+}
+.stanza-accesso[hidden] { display: none; }
+#stanza.riserva .stanza-accesso { background: rgba(10, 4, 6, 0.86); border-radius: 6px; }
+.accesso-scheda {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: clamp(6px, 2.4cqh, 16px);
+  width: min(420px, 78cqw);
+  text-align: center;
+}
+.accesso-icona {
+  width: clamp(36px, 13cqh, 64px);
+  aspect-ratio: 1;
+  background: url("icone/icona.svg") center / contain no-repeat;
+  filter: drop-shadow(0 6px 24px rgba(163, 32, 58, 0.55));
+}
+.accesso-saluto { margin: 0; color: var(--grigio); font-size: clamp(0.78rem, 3.6cqh, 1rem); }
+.accesso-titolo {
+  margin: 0;
+  font-family: var(--font-titoli);
+  font-size: clamp(1.4rem, 9cqh, 2.6rem);
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: -0.02em;
+}
+.accesso-titolo::after {
+  content: "";
+  display: inline-block;
+  width: 0.18em;
+  height: 0.18em;
+  margin-left: 0.1em;
+  background: var(--oro-chiaro);
+}
+.accesso-campo {
+  display: flex;
+  align-items: center;
+  width: 100%;
+  margin-top: clamp(2px, 1.5cqh, 10px);
+  padding: 4px 4px 4px 16px;
+  background: rgba(255, 244, 240, 0.07);
+  border: 1px solid var(--bordo-forte);
+  border-radius: 999px;
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  transition: border-color 0.2s, background-color 0.2s;
+}
+.accesso-campo:focus-within { border-color: var(--oro-chiaro); background: rgba(255, 244, 240, 0.1); }
+.accesso-campo input {
+  flex: 1;
+  min-width: 0;
+  padding: 8px 0;
+  color: var(--avorio);
+  font: inherit;
+  font-size: 1rem;
+  letter-spacing: 0.08em;
+  background: none;
+  border: 0;
+  outline: none;
+}
+.accesso-campo input::placeholder { color: var(--grigio); letter-spacing: 0; }
+.accesso-campo button {
+  display: grid;
+  place-items: center;
+  width: 38px;
+  height: 38px;
+  color: var(--avorio);
+  background: var(--borgogna, #7a1424);
+  border: 1px solid rgba(217, 174, 85, 0.5);
+  border-radius: 50%;
+  cursor: pointer;
+  transition: background-color 0.2s, transform 0.15s;
+}
+.accesso-campo button:hover { background: #a3203a; }
+.accesso-campo button:active { transform: scale(0.94); }
+.accesso-campo button:focus-visible { outline: 2px solid var(--oro-chiaro); outline-offset: 2px; }
+.accesso-aiuto { margin: 0; color: var(--grigio); font-size: clamp(0.72rem, 3.2cqh, 0.88rem); }
+.accesso-aiuto b { color: var(--oro-chiaro); font-weight: 600; }
+.accesso-aiuto.errore { color: #f0a8a8; }
+
+/* La luce dello schermo che si allarga fino a diventare il sito */
+.stanza-lampo {
+  position: absolute;
+  display: none;
+  z-index: 3;
+  border-radius: 6px;
+  pointer-events: none;
+  background:
+    radial-gradient(ellipse at 50% 60%, rgba(122, 20, 36, 0.55), transparent 70%),
+    var(--nero);
+  box-shadow: 0 0 120px 40px rgba(122, 20, 36, 0.35);
+}
+
+/* Pannello "Luci della stanza" */
 .stanza-pannello {
   position: absolute;
   top: 18px;
   right: 18px;
-  bottom: 18px;
   width: min(330px, calc(100% - 36px));
   display: flex;
   flex-direction: column;
@@ -797,18 +961,20 @@ html.con-stanza body > :not(#stanza) { visibility: hidden; }
   -webkit-backdrop-filter: var(--sfocatura);
 }
 .stanza-pannello[hidden] { display: none; }
-#stanza.personalizzando .stanza-fondo-comandi { right: 350px; }
+#stanza.personalizzando .stanza-salta { visibility: hidden; }
 .stanza-pannello-testa { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
 .stanza-pannello-testa h2 { margin: 0; font-family: var(--font-titoli); font-size: 1.2rem; font-weight: 700; }
-.stanza-gruppi { display: flex; flex-direction: column; gap: 16px; }
 .stanza-gruppo { margin: 0; padding: 0; border: 0; }
-.stanza-gruppo legend {
+.stanza-gruppo legend,
+.stanza-cursore span {
+  display: block;
   margin-bottom: 8px;
   padding: 0;
   color: var(--grigio);
   font-size: 0.85rem;
   font-weight: 600;
 }
+.stanza-cursore input { width: 100%; accent-color: var(--oro-chiaro); }
 .stanza-scelte { display: flex; flex-wrap: wrap; gap: 6px; }
 .stanza-scelta {
   display: inline-flex;
@@ -829,13 +995,11 @@ html.con-stanza body > :not(#stanza) { visibility: hidden; }
   background: rgba(122, 20, 36, 0.7);
   border-color: var(--oro-chiaro);
 }
-.stanza-scelta.interruttore[aria-pressed="false"] { color: var(--grigio); }
 .stanza-scelta:focus-visible,
 .stanza-ripristina:focus-visible { outline: 2px solid var(--oro-chiaro); outline-offset: 2px; }
 .campione { width: 12px; height: 12px; border-radius: 50%; box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.25); }
 .stanza-ripristina {
   align-self: flex-start;
-  margin-top: auto;
   padding: 0;
   color: var(--grigio);
   font: inherit;
@@ -848,11 +1012,21 @@ html.con-stanza body > :not(#stanza) { visibility: hidden; }
 }
 .stanza-ripristina:hover { color: var(--avorio); }
 
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
 /* Bottone nel sito per tornare nella stanza */
 .torna-stanza { align-self: center; padding: 8px 14px; font-size: 0.88rem; }
 
 @media (max-width: 760px) {
   .stanza-marchio { top: 18px; left: 18px; }
+  .stanza-salta { top: 18px; right: 18px; }
   /* Sul telefono il pannello sale dal basso */
   .stanza-pannello {
     top: auto;
@@ -865,6 +1039,9 @@ html.con-stanza body > :not(#stanza) { visibility: hidden; }
   }
   #stanza.personalizzando .stanza-fondo-comandi { display: none; }
   .torna-stanza { order: 3; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .stanza-carica span::after { animation-duration: 3s; }
 }
 
 /* ==========================================================

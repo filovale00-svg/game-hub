@@ -13,15 +13,14 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;600;700&family=Hanken+Grotesk:wght@400;500;600&display=swap">
-  <link rel="stylesheet" href="style.css?v=10">
-  <!-- Gaming room all'ingresso (stanza.js): si mostra solo se il browser supporta il 3D.
-       Se dopo 8 secondi non è pronta, si apre direttamente il sito. -->
+  <link rel="stylesheet" href="style.css?v=11">
+  <!-- Ingresso nella gaming room (stanza.js). Non si mostra se si apre il link di un gioco
+       o se in questa sessione si è già entrati. Se dopo 8 secondi non parte, si apre il sito. -->
   <script>
     (function () {
       try {
         if (location.hash.indexOf("#gioco-") === 0) return;
-        var c = document.createElement("canvas");
-        if (!(c.getContext("webgl2") || c.getContext("webgl"))) return;
+        if (sessionStorage.getItem("gamehub-dentro")) return;
         document.documentElement.classList.add("con-stanza");
         setTimeout(function () {
           if (!window.__stanzaPronta) document.documentElement.classList.remove("con-stanza");
@@ -68,7 +67,7 @@
   <script src="app.js"></script>
   <script src="effetti.js?v=9"></script>
   <script src="vetrina.js?v=9"></script>
-  <!-- Stanza 3D: Three.js, gratuito, da CDN -->
-  <script type="module" src="stanza.js?v=6"></script>
+  <!-- Stanza 3D: Three.js, gratuito, da CDN; il modello e le luci sono nella cartella stanza/ -->
+  <script type="module" src="stanza.js?v=9"></script>
 </body>
 </html>
