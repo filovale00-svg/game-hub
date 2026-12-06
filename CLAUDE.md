@@ -118,6 +118,7 @@ Aggiungere qui ogni nuova decisione, con data, in fondo alla tabella. Le discuss
 | 2026-12-01 | Dati divisi in un file per gioco (`data/games/`), con i dati automatici di Steam separati (`data/steam/`, uno per account) da voti e note scritti a mano. Voti per persona. Elenco dei file generato da `scripts/build_index.py`. |
 | 2026-12-01 | Importazione Steam con `scripts/import_steam.py`, solo libreria standard di Python. Chiave in `.env`. Copertine dal CDN di Steam (immagine `header.jpg` del gioco). La variabile `STEAM_ID_AMICO` diventa `STEAM_ID_FORNA` (il nome vecchio è ancora accettato). |
 | 2026-12-06 | Nuova grafica di Forna: tema borgogna/oro con vetro e grana, copertine verticali di Steam (`library_600x900.jpg`), vetrina a rotazione in cima, scheda del gioco nella stessa pagina (link diretto `#gioco-<steamAppId>`). Animazioni con GSAP (Flip, SplitText, ScrollTrigger) da CDN, nei file `effetti.js` e `vetrina.js`. |
+| 2026-12-06 | Icona del sito di Forna in `icone/`: mirino oro attorno a un blocco borgogna con il quadratino oro. `icona.svg` per il browser, PNG 180 (iPhone), 192 e 512 (pronte per la pagina installabile). |
 
 ## Cosa vogliamo costruire, in ordine
 1. Archivio base: giochi giocati, da provare, link e immagini (fatto in versione iniziale).
