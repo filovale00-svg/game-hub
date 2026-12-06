@@ -321,14 +321,14 @@ M_SCHEDA = mat_base("SchedaMadre", (0.03, 0.03, 0.032), 0.5, 0.3)
 pcbox("SchedaMadre", (0.006, 0.26, 0.3), (PCW / 2 - 0.02, -0.07, 0.05), M_SCHEDA, bevel=0.001)
 pcbox("Dissipatore", (0.02, 0.06, 0.1), (PCW / 2 - 0.035, 0.05, 0.14), M_METALLO_NERO)
 # GPU orizzontale con tre ventole
-pcbox("GPU", (0.12, 0.3, 0.05), (PCW / 2 - 0.085, -0.02, -0.03), mat_base("GPUScocca", (0.05, 0.05, 0.055), 0.35, 0.8))
-pcbox("GPULed", (0.002, 0.26, 0.006), (PCW / 2 - 0.146, -0.02, -0.01), M_LED)
+pcbox("GPU", (0.12, 0.28, 0.05), (PCW / 2 - 0.085, -0.06, -0.03), mat_base("GPUScocca", (0.05, 0.05, 0.055), 0.35, 0.8))
+pcbox("GPULed", (0.002, 0.24, 0.006), (PCW / 2 - 0.146, -0.06, -0.01), M_LED)
 # dissipatore CPU AIO con anello luminoso
 cilindro("PompaCPU", 0.032, 0.03, PCC + Vector((PCW / 2 - 0.04, -0.03, 0.09)), M_METALLO_NERO, C_PC, rot=(0, math.pi / 2, 0))
 toro("PompaAnello", 0.026, 0.003, PCC + Vector((PCW / 2 - 0.056, -0.03, 0.09)), M_LED_VENTOLE, C_PC, rot=(0, math.pi / 2, 0))
 for i in range(4):
-    pcbox(f"RAM{i}", (0.03, 0.007, 0.07), (PCW / 2 - 0.035, 0.07 + i * 0.012, 0.06), M_METALLO_NERO, bevel=0.001)
-    pcbox(f"RAMLed{i}", (0.026, 0.006, 0.004), (PCW / 2 - 0.035, 0.07 + i * 0.012, 0.097), M_LED_VENTOLE, bevel=0)
+    pcbox(f"RAM{i}", (0.03, 0.007, 0.07), (PCW / 2 - 0.035, -0.1 - i * 0.012, 0.06), M_METALLO_NERO, bevel=0.001)
+    pcbox(f"RAMLed{i}", (0.026, 0.006, 0.004), (PCW / 2 - 0.035, -0.1 - i * 0.012, 0.097), M_LED_VENTOLE, bevel=0)
 # tubi del liquido (curve)
 def tubo(nome, punti, r, mat, coll):
     cu = bpy.data.curves.new(nome, "CURVE")
@@ -375,13 +375,14 @@ def ventola(nome, centro, rot, d=0.12):
         metti(pa, C_PC)
     return fr
 
-# tre ventole sul fondo (soffiano verso l'alto) e tre sul lato posteriore
+# tre ventole sul fondo (soffiano verso l'alto), due sul tetto e tre sul fianco esterno:
+# soffiano verso fuori dalla scrivania e si vedono di faccia attraverso il vetro laterale
 for i in range(3):
     ventola(f"VentolaFondo{i}", PCC + Vector((-0.03, -0.14 + i * 0.135, -PCH / 2 + 0.04)), (0, 0, 0))
 for i in range(2):
     ventola(f"VentolaTetto{i}", PCC + Vector((-0.03, -0.1 + i * 0.135, PCH / 2 - 0.04)), (0, 0, 0))
 for i in range(3):
-    ventola(f"VentolaLato{i}", PCC + Vector((-0.065, -PCD / 2 + 0.03, -0.1 + i * 0.13)), (math.pi / 2, 0, 0))
+    ventola(f"VentolaLato{i}", PCC + Vector((PCW / 2 - 0.0245, PCD / 2 - 0.075, -0.13 + i * 0.13)), (0, math.pi / 2, 0))
 # striscia LED verticale sul montante (come nelle reference)
 pcbox("PCStrisciaLED", (0.004, 0.004, PCH - 0.07), (-PCW / 2 + 0.018, PCD / 2 - 0.018, 0), M_LED_VENTOLE, bevel=0)
 
