@@ -15,7 +15,8 @@
   const g = window.gsap;
   const Flip = window.Flip;
   const Split = window.SplitText;
-  if (g) g.registerPlugin(...[Flip, Split].filter(Boolean));
+  const Scroll = window.ScrollTrigger;
+  if (g) g.registerPlugin(...[Flip, Split, Scroll].filter(Boolean));
 
   const calma = matchMedia("(prefers-reduced-motion: reduce)");
   const anima = () => g && !calma.matches;
@@ -103,6 +104,42 @@
   let inRoulette = false;
   const divisi = new WeakMap();
 
+  // ---------- Luce dietro la vetrina ----------
+  // L'immagine grande del gioco in evidenza, sfocata e scura, dietro intestazione
+  // e vetrina. Sfuma nel nero verso il basso, così la vetrina "si scioglie" nella lista.
+  const luce = document.createElement("div");
+  luce.id = "luce-vetrina";
+  luce.setAttribute("aria-hidden", "true");
+  const luci = [new Image(), new Image()];
+  luci.forEach(img => { img.alt = ""; img.decoding = "async"; luce.append(img); });
+  let luceAttiva = 0;
+  let luceAttuale = "";
+
+  function misuraLuce() {
+    const fondo = vetrina.getBoundingClientRect().bottom + window.scrollY;
+    luce.style.height = Math.round(fondo + Math.min(260, innerHeight * 0.3)) + "px";
+  }
+
+  function cambiaLuce(gm) {
+    const src = gm.sfondo || gm.orizzontale;
+    if (!src || src === luceAttuale) return;
+    luceAttuale = src;
+    const prossimo = luci[1 - luceAttiva];
+    const precedente = luci[luceAttiva];
+    const mostra = () => {
+      if (luceAttuale !== src) return;
+      prossimo.classList.add("visibile");
+      precedente.classList.remove("visibile");
+      luceAttiva = 1 - luceAttiva;
+    };
+    prossimo.onload = mostra;
+    // Se manca l'immagine grande, va bene anche quella orizzontale
+    prossimo.onerror = () => {
+      if (gm.orizzontale && prossimo.src !== gm.orizzontale) prossimo.src = gm.orizzontale;
+    };
+    prossimo.src = src;
+  }
+
   function mescola(lista) {
     const a = [...lista];
     for (let i = a.length - 1; i > 0; i--) {
@@ -130,7 +167,7 @@
         <div class="vetrina-strisce"></div>
       </div>
       <div class="vetrina-comandi">
-        <button class="bottone" type="button" data-azione="dado">
+        <button class="bottone bottone-vetro bottone-dado" type="button" data-azione="dado">
           <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="4"/><circle cx="8.5" cy="8.5" r="1.3" fill="currentColor"/><circle cx="15.5" cy="15.5" r="1.3" fill="currentColor"/><circle cx="15.5" cy="8.5" r="1.3" fill="currentColor"/><circle cx="8.5" cy="15.5" r="1.3" fill="currentColor"/></svg>
           Cosa giochiamo stasera?
         </button>
@@ -161,13 +198,22 @@
             <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M8 7h9v9"/></svg>
           </span>
         </span>
+        <span class="striscia-mirino" aria-hidden="true"></span>
         <span class="striscia-tempo" aria-hidden="true"></span>`);
       contenitore.append(b);
       return b;
     });
 
+    const ambiente = document.getElementById("ambiente");
+    if (ambiente) ambiente.after(luce);
+    else document.body.prepend(luce);
+    misuraLuce();
+    addEventListener("resize", misuraLuce);
+    document.fonts?.ready.then(misuraLuce);
+
     collegaVetrina(contenitore);
     attiva(Math.floor(Math.random() * strisce.length), { subito: true });
+    collegaScorrimento();
 
     if (anima()) {
       g.from(strisce, {
@@ -210,6 +256,7 @@
     });
     const gm = scelti[i];
     window.GameHubEffetti?.sfondoPredefinito(gm.poster);
+    cambiaLuce(gm);
     precarica(gm);
     if (cambio && !subito) animaTesto(strisce[i]);
     if (cambio && subito && anima()) setTimeout(() => animaTesto(strisce[i]), 350);
@@ -301,13 +348,28 @@
     document.addEventListener("visibilitychange", () => pausa("nascosta", document.hidden));
   }
 
+  // ---------- Passaggio dalla vetrina alla lista ----------
+  // Scorrendo, la vetrina si allontana piano (scende un po', si rimpicciolisce e sfuma)
+  // e la luce dietro sale più lenta: la lista "entra" sopra senza uno stacco netto.
+  function collegaScorrimento() {
+    if (!anima() || !Scroll) return;
+    const pannello = vetrina.querySelector(".vetrina-pannello");
+    const comandi = vetrina.querySelector(".vetrina-comandi");
+    const fine = { trigger: vetrina, start: "top top", end: "bottom top", scrub: 0.6 };
+    g.to(pannello, { yPercent: 14, scale: 0.94, opacity: 0.25, ease: "none", scrollTrigger: fine });
+    g.to(comandi, { opacity: 0, y: -10, ease: "none", scrollTrigger: { ...fine, end: "center top" } });
+    g.to(luce, { yPercent: -12, ease: "none", scrollTrigger: { trigger: vetrina, start: "top top", end: "bottom top", scrub: true } });
+    // La vetrina è appena comparsa e ha spinto giù la lista: ricalcola le posizioni
+    requestAnimationFrame(() => Scroll.refresh());
+  }
+
   // ---------- "Cosa giochiamo stasera?" ----------
   async function roulette(bottone) {
     if (inRoulette || strisce.length < 2) return;
     inRoulette = true;
     bottone.disabled = true;
     tempo?.kill();
-    const pannello = vetrina.querySelector(".vetrina-pannello");
+    const contenitore = vetrina.querySelector(".vetrina-strisce");
     vetrina.scrollIntoView({ behavior: anima() ? "smooth" : "auto", block: "center" });
 
     const finale = Math.floor(Math.random() * strisce.length);
@@ -326,7 +388,8 @@
       inRoulette = false;
       animaTesto(strisce[finale]);
       avviaTempo();
-      g.fromTo(pannello, { boxShadow: "0 0 0 0 rgba(217,174,85,0.9)" }, { boxShadow: "0 0 0 14px rgba(217,174,85,0)", duration: 0.9, ease: "power2.out", clearProps: "boxShadow" });
+      // Piccolo "colpo" quando la ruota si ferma
+      g.fromTo(contenitore, { scale: 0.985 }, { scale: 1, duration: 0.7, ease: "back.out(3)", clearProps: "transform" });
     } else {
       inRoulette = false;
       attiva(finale);

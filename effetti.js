@@ -5,7 +5,8 @@
 //
 // - i giochi diventano copertine verticali (immagine "library" di Steam, se esiste)
 // - "pillola" che scivola sotto la sezione attiva
-// - entrata delle copertine quando si apre la pagina o si cambia sezione
+// - entrata delle copertine quando si apre la pagina o si cambia sezione,
+//   e quelle più in basso compaiono man mano che si scorre (ScrollTrigger)
 // - mentre cerchi, le copertine scivolano al loro nuovo posto (GSAP Flip)
 // - copertine che si inclinano appena seguendo il mouse
 // - sfondo che prende i colori della copertina sotto il mouse
@@ -15,7 +16,8 @@
 (() => {
   const g = window.gsap;
   const Flip = window.Flip;
-  if (g && Flip) g.registerPlugin(Flip);
+  const Scroll = window.ScrollTrigger;
+  if (g) g.registerPlugin(...[Flip, Scroll].filter(Boolean));
 
   const calma = matchMedia("(prefers-reduced-motion: reduce)");
   const mouse = matchMedia("(hover: hover) and (pointer: fine)");
@@ -123,8 +125,12 @@
     if (anima() && Flip) statoFlip = Flip.getState(view.querySelectorAll(".card[data-flip-id]"));
   });
 
+  let comparse = [];
   function entrata(schede) {
+    comparse.forEach(t => t.kill());
+    comparse = [];
     const visibili = schede.filter(el => el.getBoundingClientRect().top < innerHeight);
+    const sotto = schede.filter(el => !visibili.includes(el));
     g.from(visibili, {
       autoAlpha: 0,
       y: 18,
@@ -132,6 +138,22 @@
       ease: "power3.out",
       stagger: 0.03,
       clearProps: "opacity,visibility,transform",
+    });
+    // Le copertine più in basso salgono al loro posto quando arrivano sullo schermo
+    if (!Scroll || !sotto.length) return;
+    g.set(sotto, { autoAlpha: 0, y: 34 });
+    comparse = Scroll.batch(sotto, {
+      start: "top 92%",
+      once: true,
+      onEnter: els => g.to(els, {
+        autoAlpha: 1,
+        y: 0,
+        duration: 0.8,
+        ease: "expo.out",
+        stagger: 0.06,
+        overwrite: true,
+        clearProps: "opacity,visibility,transform",
+      }),
     });
   }
 
