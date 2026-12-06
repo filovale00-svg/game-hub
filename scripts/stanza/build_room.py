@@ -375,14 +375,14 @@ def ventola(nome, centro, rot, d=0.12):
         metti(pa, C_PC)
     return fr
 
-# tre ventole sul fondo (soffiano verso l'alto), due sul tetto e tre sul fianco esterno:
-# soffiano verso fuori dalla scrivania e si vedono di faccia attraverso il vetro laterale
+# tre ventole sul fondo (soffiano verso l'alto), due sul tetto e tre in colonna subito dietro
+# il vetro laterale: guardano verso il centro della scrivania, cioè verso il monitor
 for i in range(3):
     ventola(f"VentolaFondo{i}", PCC + Vector((-0.03, -0.14 + i * 0.135, -PCH / 2 + 0.04)), (0, 0, 0))
 for i in range(2):
     ventola(f"VentolaTetto{i}", PCC + Vector((-0.03, -0.1 + i * 0.135, PCH / 2 - 0.04)), (0, 0, 0))
 for i in range(3):
-    ventola(f"VentolaLato{i}", PCC + Vector((PCW / 2 - 0.0245, PCD / 2 - 0.075, -0.13 + i * 0.13)), (0, math.pi / 2, 0))
+    ventola(f"VentolaLato{i}", PCC + Vector((-PCW / 2 + 0.022, 0.06, -0.13 + i * 0.13)), (0, math.pi / 2, 0))
 # striscia LED verticale sul montante (come nelle reference)
 pcbox("PCStrisciaLED", (0.004, 0.004, PCH - 0.07), (-PCW / 2 + 0.018, PCD / 2 - 0.018, 0), M_LED_VENTOLE, bevel=0)
 
@@ -757,8 +757,11 @@ luce("LuceMensola1", "AREA", (-0.15, 0.19, MENSOLA1 - 0.02), 7, (1.0, 0.07, 0.13
 luce("LuceMensola2", "AREA", (-0.35, 0.19, MENSOLA2 - 0.02), 5, (1.0, 0.07, 0.13), rot=(math.radians(-25), 0, 0), shape="RECTANGLE", size=0.94, size_y=0.02)
 # lampada a fungo
 luce("LuceFungo", "POINT", LF + Vector((0, 0, 0.07)), 14, LUCE_CALDA, shadow_soft_size=0.05)
-# lampada da scrivania (spot caldo sul piano)
-luce("LuceLampada", "SPOT", (-0.7, 0.35, PIANO + 0.48), 30, LUCE_CALDA, rot=(math.radians(25), math.radians(-28), 0),
+# lampada da scrivania: lo spot parte dalla lampadina del modello (misurata in Blender) e punta
+# dove guarda il paralume, cioè avanti e in basso verso il bordo della scrivania
+DIR_LAMPADA = Vector((-0.006, 0.48, -0.877)).normalized()
+luce("LuceLampada", "SPOT", Vector((-0.864, 0.274, 1.439)) + DIR_LAMPADA * 0.03, 30, LUCE_CALDA,
+     rot=DIR_LAMPADA.to_track_quat("-Z", "Y").to_euler(),
      spot_size=math.radians(70), spot_blend=0.6, shadow_soft_size=0.03)
 # dentro il PC
 lpc = luce("LucePC", "AREA", PCC + Vector((-0.02, 0.0, PCH / 2 - 0.07)), 9, (1.0, 0.92, 0.88), rot=(0, 0, 0), size=0.2, size_y=0.3)
