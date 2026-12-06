@@ -149,7 +149,7 @@
     return a;
   }
 
-  const quanteStrisce = () => (innerWidth < 560 ? 5 : innerWidth < 900 ? 7 : 9);
+  const quanteStrisce = () => (innerWidth < 560 ? 5 : innerWidth < 900 ? 6 : 7);
 
   function testoOre(gm) {
     if (gm.status === "da-provare") return gm.proposedBy ? `Da provare, proposto da ${gm.proposedBy}` : "Da provare";
@@ -157,10 +157,25 @@
     return tot != null ? `${ore(tot)} ore giocate in totale` : "";
   }
 
-  function costruisciVetrina() {
-    const conCopertina = giochi.filter(gm => gm.poster);
+  // Controlla che l'immagine esista davvero (alcuni giochi su Steam non ne hanno)
+  function esiste(src) {
+    return new Promise(ok => {
+      if (!src) return ok(false);
+      const img = new Image();
+      const t = setTimeout(() => ok(false), 5000);
+      img.onload = () => { clearTimeout(t); ok(img.naturalWidth > 0); };
+      img.onerror = () => { clearTimeout(t); ok(false); };
+      img.src = src;
+    });
+  }
+
+  async function costruisciVetrina() {
+    // In vetrina solo giochi con una copertina vera: niente riquadri vuoti
+    const candidati = mescola(giochi.filter(gm => gm.poster));
+    const prove = await Promise.all(candidati.map(async gm => (await esiste(gm.poster)) || (await esiste(gm.orizzontale))));
+    const conCopertina = candidati.filter((_, i) => prove[i]);
     if (conCopertina.length < 3) return;
-    scelti = mescola(conCopertina).slice(0, quanteStrisce());
+    scelti = conCopertina.slice(0, quanteStrisce());
 
     vetrina.innerHTML = `
       <div class="vetrina-pannello">
