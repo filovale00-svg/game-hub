@@ -131,9 +131,9 @@ M_FOGLIA = mat_base("Foglia", (0.04, 0.12, 0.03), 0.55, sheen=0.3)
 def led(nome, colore, forza):
     return mat_base(nome, (0.0, 0.0, 0.0), 0.5, emissione=colore, forza=forza)
 
-M_LED = led("LED_Accento", (1.0, 0.07, 0.13), 10.0)        # borgogna acceso
-M_LED_VENTOLE = led("LED_Ventole", (1.0, 0.86, 0.78), 10.0)
-M_LED_BARRA = led("LED_Barra", (1.0, 0.80, 0.62), 25.0)
+M_LED = led("LED_Accento", (1.0, 0.07, 0.13), 1.5)         # borgogna, strisce nascoste
+M_LED_VENTOLE = led("LED_Ventole", (1.0, 0.86, 0.78), 0.7)
+M_LED_BARRA = led("LED_Barra", (1.0, 0.80, 0.62), 8.0)
 M_LAMPADA_FUNGO = led("Lampada_Fungo", LUCE_CALDA, 18.0)
 M_HEX = led("Esagoni", (1.0, 0.55, 0.30), 0.8)
 
@@ -399,10 +399,13 @@ ventola("VentolaRetro", pcv(-PCL / 2 + 0.012 + 0.0135, -0.02, 0.07), (0, math.pi
 pcbox("PCStrisciaLED", (PCL - 0.04, 0.004, 0.004), (0, PCW / 2 - 0.012, -PCH / 2 + 0.03), M_LED_VENTOLE, bevel=0)
 pcbox("PCStrisciaLED2", (0.004, PCW - 0.04, 0.004), (PCL / 2 - 0.012, 0, -PCH / 2 + 0.03), M_LED_VENTOLE, bevel=0)
 
-# ---- mensole sospese in noce con striscia LED sotto
+# ---- mensole sospese in noce con strisce LED nascoste: un profilo nero contro il muro, sotto e sopra,
+# con la striscia rivolta verso il muro. Dalla stanza non si vede la striscia, solo la luce che sfuma sul muro.
 def mensola(nome, x, z, larg, prof=0.22):
     box(nome, (larg, prof, 0.03), (x, prof / 2, z), M_NOCE, C_DECOR, bevel=0.004, seg=3)
-    box(nome + "_LED", (larg - 0.06, 0.008, 0.004), (x, prof - 0.03, z - 0.017), M_LED, C_DECOR, bevel=0)
+    for lato, dz in (("Sotto", -0.021), ("Sopra", 0.021)):
+        box(nome + f"_Profilo{lato}", (larg - 0.06, 0.012, 0.012), (x, 0.016, z + dz), M_METALLO_NERO, C_DECOR, bevel=0.001)
+        box(nome + f"_LED{lato}", (larg - 0.08, 0.002, 0.006), (x, 0.0095, z + dz), M_LED, C_DECOR, bevel=0)
     for sx in (-1, 1):
         box(nome + f"_Staffa{sx}", (0.02, prof - 0.03, 0.04), (x + sx * (larg / 2 - 0.12), (prof - 0.03) / 2, z - 0.035), M_METALLO_NERO, C_DECOR)
 MENSOLA1 = PIANO + 0.8     # sopra il monitor
@@ -792,11 +795,15 @@ def luce(nome, tipo, pos, energia, colore, rot=(0, 0, 0), **kw):
     return o
 
 # barra del monitor: luce verso il basso e un alone sul muro
-luce("LuceBarra", "AREA", (MON.x, 0.15, top + 0.005), 6, (1.0, 0.82, 0.65), shape="RECTANGLE", size=0.44, size_y=0.01)
-luce("LuceBarraMuro", "AREA", (MON.x, 0.11, top + 0.02), 4, (1.0, 0.78, 0.6), rot=(math.radians(-110), 0, 0), shape="RECTANGLE", size=0.44, size_y=0.01)
-# LED sotto le mensole (borgogna), lavano il muro
-luce("LuceMensola1", "AREA", (-0.15, 0.19, MENSOLA1 - 0.02), 7, (1.0, 0.07, 0.13), rot=(math.radians(-25), 0, 0), shape="RECTANGLE", size=1.28, size_y=0.02)
-luce("LuceMensola2", "AREA", (-0.35, 0.19, MENSOLA2 - 0.02), 5, (1.0, 0.07, 0.13), rot=(math.radians(-25), 0, 0), shape="RECTANGLE", size=0.94, size_y=0.02)
+luce("LuceBarra", "AREA", (MON.x, 0.15, top + 0.005), 4, (1.0, 0.82, 0.65), shape="RECTANGLE", size=0.44, size_y=0.01)
+luce("LuceBarraMuro", "AREA", (MON.x, 0.11, top + 0.02), 1.2, (1.0, 0.78, 0.6), rot=(math.radians(-110), 0, 0), shape="RECTANGLE", size=0.44, size_y=0.01)
+# LED nascosti nelle mensole (borgogna): radenti al muro, sotto verso il basso e sopra verso l'alto,
+# così sul muro resta una sfumatura che si spegne piano invece di una macchia piena
+for n, xm, zm, lg, e in (("1", -0.15, MENSOLA1, 1.27, 1.3), ("2", -0.35, MENSOLA2, 0.92, 1.0)):
+    luce("LuceMensola" + n, "AREA", (xm, 0.05, zm - 0.03), e, (1.0, 0.07, 0.13), rot=(math.radians(-38), 0, 0), shape="RECTANGLE", size=lg, size_y=0.05)
+    luce("LuceMensola" + n + "Su", "AREA", (xm, 0.05, zm + 0.04), e * 0.5, (1.0, 0.07, 0.13), rot=(math.radians(-142), 0, 0), shape="RECTANGLE", size=lg, size_y=0.05)
+# striscia nascosta sotto il bordo dietro della scrivania: alone sul muro e sul pavimento dietro
+luce("LuceScrivaniaRetro", "AREA", (-0.12, 0.045, PIANO - 0.035), 2.0, (1.0, 0.07, 0.13), rot=(math.radians(-55), 0, 0), shape="RECTANGLE", size=1.75, size_y=0.01)
 # lampada a fungo
 luce("LuceFungo", "POINT", LF + Vector((0, 0, 0.07)), 14, LUCE_CALDA, shadow_soft_size=0.05)
 # lampada da scrivania: lo spot parte dalla lampadina del modello (misurata in Blender) e punta
@@ -806,12 +813,12 @@ luce("LuceLampada", "SPOT", Vector((-0.864, 0.274, 1.439)) + DIR_LAMPADA * 0.03,
      rot=DIR_LAMPADA.to_track_quat("-Z", "Y").to_euler(),
      spot_size=math.radians(70), spot_blend=0.6, shadow_soft_size=0.03)
 # dentro il PC
-lpc = luce("LucePC", "AREA", pcv(0, 0.04, 0.145), 9, (1.0, 0.92, 0.88), rot=(0, 0, 0), size=0.3, size_y=0.12)
-lpc2 = luce("LucePCBasso", "AREA", pcv(0, 0.04, -0.17), 5, (1.0, 0.92, 0.88), rot=(math.pi, 0, 0), size=0.3, size_y=0.12)
+lpc = luce("LucePC", "AREA", pcv(0, 0.04, 0.145), 4, (1.0, 0.92, 0.88), rot=(0, 0, 0), size=0.3, size_y=0.12)
+lpc2 = luce("LucePCBasso", "AREA", pcv(0, 0.04, -0.17), 2.5, (1.0, 0.92, 0.88), rot=(math.pi, 0, 0), size=0.3, size_y=0.12)
 # striscia LED dietro al monitor: alone sul muro (nel sito prende il colore dei LED)
-luce("LuceMonitorRetro", "AREA", (MON.x, 0.09, CENTRO_SCHERMO.z + 0.02), 3, (1.0, 0.07, 0.13), rot=(-math.pi / 2, 0, 0), shape="RECTANGLE", size=0.42, size_y=0.2)
+luce("LuceMonitorRetro", "AREA", (MON.x, 0.09, CENTRO_SCHERMO.z + 0.02), 1.6, (1.0, 0.07, 0.13), rot=(-math.pi / 2, 0, 0), shape="RECTANGLE", size=0.5, size_y=0.26)
 # esagoni
-luce("LuceEsagoni", "AREA", (MURO_DX - 0.05, 0.45, 1.8), 3, (1.0, 0.6, 0.36), rot=(0, math.radians(-90), 0), shape="RECTANGLE", size=0.4, size_y=0.6)
+luce("LuceEsagoni", "AREA", (MURO_DX - 0.05, 0.45, 1.8), 1.5, (1.0, 0.6, 0.36), rot=(0, math.radians(-90), 0), shape="RECTANGLE", size=0.4, size_y=0.6)
 # riempimento molto morbido: lampada da soffitto spenta, solo un po' di luce di stanza
 luce("Riempimento", "AREA", (-0.6, 2.6, 2.3), 14, (1.0, 0.72, 0.5), rot=(math.radians(40), 0, 0), size=1.5)
 # luce del giorno (finestra sul muro sinistro, fuori inquadratura): usata solo per lo strato "giorno"
