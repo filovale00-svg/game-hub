@@ -192,13 +192,13 @@ for sx in (-1, 1):
     box(f"Colonna{sx}", (0.07, 0.05, PIANO - 0.06), (x, 0.43, (PIANO - 0.03) / 2 + 0.01), M_METALLO_NERO, C_SCRIVANIA)
 box("Traversa", (LARGH - 0.2, 0.05, 0.06), (X0, 0.43, PIANO - 0.06), M_METALLO_NERO, C_SCRIVANIA)
 # alzata per il monitor
-box("Alzata", (1.15, 0.24, 0.022), (-0.05, 0.17, PIANO + 0.09), M_NOCE, C_SCRIVANIA, bevel=0.004, seg=3)
+box("Alzata", (1.0, 0.24, 0.022), (-0.15, 0.17, PIANO + 0.09), M_NOCE, C_SCRIVANIA, bevel=0.004, seg=3)
 for sx in (-1, 1):
-    box(f"PiedeAlzata{sx}", (0.018, 0.2, 0.08), (-0.05 + sx * 0.54, 0.17, PIANO + 0.04), M_METALLO_NERO, C_SCRIVANIA)
-box("Tappetino", (0.92, 0.38, 0.004), (-0.05, 0.55, PIANO + 0.002), M_TAPPETINO, C_SCRIVANIA, bevel=0.002)
+    box(f"PiedeAlzata{sx}", (0.018, 0.2, 0.08), (-0.15 + sx * 0.47, 0.17, PIANO + 0.04), M_METALLO_NERO, C_SCRIVANIA)
+box("Tappetino", (0.92, 0.38, 0.004), (-0.15, 0.55, PIANO + 0.002), M_TAPPETINO, C_SCRIVANIA, bevel=0.002)
 
 # ---- monitor 27"
-MON = Vector((-0.05, 0.15, PIANO + 0.1))
+MON = Vector((-0.15, 0.15, PIANO + 0.1))   # centrato sotto la mensola
 SCR_W, SCR_H = 0.60, 0.338
 CENTRO_SCHERMO = Vector((MON.x, 0.135, MON.z + 0.22))
 box("MonitorScocca", (SCR_W + 0.012, 0.02, SCR_H + 0.03), CENTRO_SCHERMO + Vector((0, -0.006, -0.008)), M_PLASTICA_NERA, C_SCRIVANIA, bevel=0.004)
@@ -266,7 +266,7 @@ box("BarraClip", (0.04, 0.05, 0.02), (MON.x, 0.12, top + 0.005), M_METALLO_NERO,
 
 # ---- casse
 for sx in (-1, 1):
-    x = MON.x + sx * 0.45
+    x = MON.x + sx * 0.43
     c = Vector((x, 0.19, PIANO + 0.122))
     box(f"Cassa{sx}", (0.135, 0.16, 0.22), (c.x, c.y, PIANO + 0.1 + 0.11), M_NOCE, C_SCRIVANIA, bevel=0.006, seg=3)
     box(f"CassaFronte{sx}", (0.125, 0.004, 0.21), (c.x, c.y + 0.08, PIANO + 0.21), M_TESSUTO_CASSA, C_SCRIVANIA, bevel=0.002)
@@ -276,7 +276,7 @@ for sx in (-1, 1):
     toro(f"TweeterAnello{sx}", 0.018, 0.0025, (c.x, c.y + 0.087, PIANO + 0.265), M_ORO, C_SCRIVANIA, rot=(math.pi / 2, 0, 0))
 
 # ---- tastiera e mouse
-KB = Vector((-0.08, 0.53, PIANO + 0.004))
+KB = Vector((-0.18, 0.53, PIANO + 0.004))
 box("TastieraBase", (0.36, 0.125, 0.022), (KB.x, KB.y, KB.z + 0.011), M_PLASTICA_BIANCA, C_SCRIVANIA, bevel=0.004, rot=(0.06, 0, 0))
 bpy.ops.mesh.primitive_cube_add(size=1, location=(KB.x - 0.152, KB.y + 0.01, KB.z + 0.0))
 tasto = bpy.context.object
@@ -293,7 +293,7 @@ metti(tasto, C_SCRIVANIA)
 box("TastoInvio", (0.03, 0.017, 0.011), (KB.x + 0.155, KB.y + 0.0, KB.z + 0.032), mat_base("TastoBorgogna", BORGOGNA, 0.5), C_SCRIVANIA, bevel=0.002, rot=(0.06, 0, 0))
 box("TastoEsc", (0.0165, 0.0165, 0.011), (KB.x - 0.16, KB.y + 0.045, KB.z + 0.036), bpy.data.materials["TastoBorgogna"], C_SCRIVANIA, bevel=0.002, rot=(0.06, 0, 0))
 # mouse: ellissoide schiacciato
-bpy.ops.mesh.primitive_uv_sphere_add(radius=1, location=(0.25, 0.55, PIANO + 0.016), segments=32, ring_count=16)
+bpy.ops.mesh.primitive_uv_sphere_add(radius=1, location=(0.15, 0.55, PIANO + 0.016), segments=32, ring_count=16)
 mouse = bpy.context.object
 mouse.name = "Mouse"
 mouse.scale = (0.032, 0.058, 0.02)
@@ -302,33 +302,44 @@ mouse.data.materials.append(M_PLASTICA_NERA)
 bpy.ops.object.shade_smooth()
 metti(mouse, C_SCRIVANIA)
 
-# ---- PC: case a doppia camera, vetro su fronte e lato sinistro
-PCW, PCD, PCH = 0.29, 0.44, 0.47
-PCC = Vector((0.66, 0.34, PIANO + 0.02 + PCH / 2))
+# ---- PC: case a doppia camera come nelle reference (vetro laterale grande + vetro frontale, angolo senza montante).
+# Il vetro laterale guarda la stanza (+y), il vetro frontale guarda il monitor (-x). Dentro, come in un PC vero:
+# scheda madre sulla parete di fondo, scheda video orizzontale sotto la CPU, colonna di 3 ventole accanto alla
+# scheda madre (rivolte verso il vetro), 3 ventole sul fondo, 3 sotto il radiatore sul tetto, 1 di scarico sul retro.
+# Coordinate del case: L = lunghezza (+ verso il fronte), P = profondità (+ verso il vetro laterale), H = altezza.
+PCL, PCW, PCH = 0.40, 0.26, 0.47
+PCC = Vector((0.62, 0.075 + PCW / 2, PIANO + 0.02 + PCH / 2))   # in fondo a sinistra, contro il muro
+def pcv(L, P, H):
+    return PCC + Vector((-L, P, H))
 def pcbox(nome, dim, off, mat, bevel=0.003):
-    return box(nome, dim, PCC + Vector(off), mat, C_PC, bevel=bevel)
-for i, sx in enumerate((-1, 1)):
-    for sy in (-1, 1):
-        pcbox(f"PiedePC{sx}{sy}", (0.04, 0.05, 0.02), (sx * 0.11, sy * 0.17, -PCH / 2 - 0.01), M_METALLO_NERO)
-pcbox("PCFondo", (PCW, PCD, 0.025), (0, 0, -PCH / 2 + 0.0125), M_METALLO_NERO)
-pcbox("PCTetto", (PCW, PCD, 0.025), (0, 0, PCH / 2 - 0.0125), M_METALLO_NERO)
-pcbox("PCRetro", (PCW, 0.012, PCH), (0, -PCD / 2 + 0.006, 0), M_METALLO_NERO)
-pcbox("PCLatoDx", (0.012, PCD, PCH), (PCW / 2 - 0.006, 0, 0), M_METALLO_NERO)
-pcbox("PCMontante", (0.02, 0.02, PCH - 0.05), (-PCW / 2 + 0.01, PCD / 2 - 0.01, 0), M_METALLO_NERO, bevel=0.004)
-pcbox("PCVetroFronte", (PCW - 0.02, 0.005, PCH - 0.05), (0.0, PCD / 2 - 0.004, 0), M_VETRO, bevel=0.001)
-pcbox("PCVetroLato", (0.005, PCD - 0.02, PCH - 0.05), (-PCW / 2 + 0.004, 0, 0), M_VETRO, bevel=0.001)
+    return box(nome, dim, pcv(*off), mat, C_PC, bevel=bevel)
+for sl in (-1, 1):
+    for sp in (-1, 1):
+        pcbox(f"PiedePC{sl}{sp}", (0.05, 0.04, 0.02), (sl * 0.15, sp * 0.09, -PCH / 2 - 0.01), M_METALLO_NERO)
+pcbox("PCFondo", (PCL, PCW, 0.025), (0, 0, -PCH / 2 + 0.0125), M_METALLO_NERO)
+pcbox("PCTetto", (PCL, PCW, 0.025), (0, 0, PCH / 2 - 0.0125), M_METALLO_NERO)
+pcbox("PCRetro", (0.012, PCW, PCH), (-PCL / 2 + 0.006, 0, 0), M_METALLO_NERO)
+pcbox("PCParete", (PCL, 0.012, PCH), (0, -PCW / 2 + 0.006, 0), M_METALLO_NERO)
+pcbox("PCVetroLato", (PCL - 0.02, 0.005, PCH - 0.05), (0, PCW / 2 - 0.004, 0), M_VETRO, bevel=0.001)
+pcbox("PCVetroFronte", (0.005, PCW - 0.02, PCH - 0.05), (PCL / 2 - 0.004, 0, 0), M_VETRO, bevel=0.001)
+# scheda madre sulla parete di fondo, con pannello I/O verso il retro
 M_SCHEDA = mat_base("SchedaMadre", (0.03, 0.03, 0.032), 0.5, 0.3)
-pcbox("SchedaMadre", (0.006, 0.26, 0.3), (PCW / 2 - 0.02, -0.07, 0.05), M_SCHEDA, bevel=0.001)
-pcbox("Dissipatore", (0.02, 0.06, 0.1), (PCW / 2 - 0.035, 0.05, 0.14), M_METALLO_NERO)
-# GPU orizzontale con tre ventole
-pcbox("GPU", (0.12, 0.28, 0.05), (PCW / 2 - 0.085, -0.06, -0.03), mat_base("GPUScocca", (0.05, 0.05, 0.055), 0.35, 0.8))
-pcbox("GPULed", (0.002, 0.24, 0.006), (PCW / 2 - 0.146, -0.06, -0.01), M_LED)
-# dissipatore CPU AIO con anello luminoso
-cilindro("PompaCPU", 0.032, 0.03, PCC + Vector((PCW / 2 - 0.04, -0.03, 0.09)), M_METALLO_NERO, C_PC, rot=(0, math.pi / 2, 0))
-toro("PompaAnello", 0.026, 0.003, PCC + Vector((PCW / 2 - 0.056, -0.03, 0.09)), M_LED_VENTOLE, C_PC, rot=(0, math.pi / 2, 0))
+pcbox("SchedaMadre", (0.21, 0.006, 0.26), (-0.075, -0.115, 0.06), M_SCHEDA, bevel=0.001)
+pcbox("SchedaIO", (0.03, 0.025, 0.08), (-0.165, -0.1, 0.14), M_METALLO_NERO)
+pcbox("SchedaVRM", (0.07, 0.015, 0.02), (-0.09, -0.105, 0.172), M_METALLO_NERO)
+pcbox("Cavo24pin", (0.012, 0.02, 0.1), (0.045, -0.105, 0.06), mat_base("CavoGuaina", (0.02, 0.02, 0.022), 0.55))
+# scheda video orizzontale sotto la CPU: esce dalla scheda madre verso il vetro, ventole verso il basso
+pcbox("GPU", (0.24, 0.12, 0.05), (-0.065, -0.058, -0.035), mat_base("GPUScocca", (0.05, 0.05, 0.055), 0.35, 0.8))
+pcbox("GPULed", (0.2, 0.003, 0.008), (-0.065, 0.0035, -0.02), M_LED, bevel=0)
+pcbox("StaffePCI", (0.006, 0.12, 0.07), (-0.185, -0.058, -0.05), M_METALLO_NERO, bevel=0.001)
+# pompa del liquido sulla CPU con anello luminoso rivolto al vetro, e quattro banchi di RAM
+cilindro("PompaCPU", 0.03, 0.03, pcv(-0.07, -0.097, 0.09), M_METALLO_NERO, C_PC, rot=(math.pi / 2, 0, 0))
+toro("PompaAnello", 0.024, 0.003, pcv(-0.07, -0.081, 0.09), M_LED_VENTOLE, C_PC, rot=(math.pi / 2, 0, 0))
 for i in range(4):
-    pcbox(f"RAM{i}", (0.03, 0.007, 0.07), (PCW / 2 - 0.035, -0.1 - i * 0.012, 0.06), M_METALLO_NERO, bevel=0.001)
-    pcbox(f"RAMLed{i}", (0.026, 0.006, 0.004), (PCW / 2 - 0.035, -0.1 - i * 0.012, 0.097), M_LED_VENTOLE, bevel=0)
+    pcbox(f"RAM{i}", (0.007, 0.03, 0.075), (-0.012 + i * 0.01, -0.097, 0.1), M_METALLO_NERO, bevel=0.001)
+    pcbox(f"RAMLed{i}", (0.006, 0.026, 0.004), (-0.012 + i * 0.01, -0.097, 0.139), M_LED_VENTOLE, bevel=0)
+# radiatore sul tetto
+pcbox("Radiatore", (0.38, 0.12, 0.026), (0, -0.02, PCH / 2 - 0.025 - 0.013), M_METALLO_NERO, bevel=0.002)
 # tubi del liquido (curve)
 def tubo(nome, punti, r, mat, coll):
     cu = bpy.data.curves.new(nome, "CURVE")
@@ -345,8 +356,8 @@ def tubo(nome, punti, r, mat, coll):
     coll.objects.link(o)
     return o
 M_TUBO = mat_base("TuboNero", (0.02, 0.02, 0.02), 0.35, sheen=0.2)
-for k, dz in enumerate((0.0, 0.025)):
-    tubo(f"TuboAIO{k}", [PCC + Vector((PCW / 2 - 0.06, -0.03, 0.09 + dz)), PCC + Vector((0.0, 0.02, 0.17 + dz)), PCC + Vector((-0.02, 0.1, 0.205))], 0.006, M_TUBO, C_PC)
+for k, dl in enumerate((0.0, 0.022)):
+    tubo(f"TuboAIO{k}", [pcv(-0.06 + dl, -0.082, 0.1), pcv(0.03 + dl, -0.03, 0.135), pcv(0.16 + dl * 0.5, -0.04, 0.19)], 0.006, M_TUBO, C_PC)
 
 def ventola(nome, centro, rot, d=0.12):
     """Ventola 120 mm: cornice, anello LED, mozzo e pale."""
@@ -375,17 +386,18 @@ def ventola(nome, centro, rot, d=0.12):
         metti(pa, C_PC)
     return fr
 
-# tre ventole sul fondo, spostate verso il lato esterno e il davanti (soffiano verso l'alto),
-# due sul tetto e tre in colonna sul fianco sinistro, dentro il case: guardano verso il centro
-# della scrivania, cioè verso il monitor, e si vedono attraverso il vetro laterale
-for i in range(3):
-    ventola(f"VentolaFondo{i}", PCC + Vector((0.055, -0.13 + i * 0.135, -PCH / 2 + 0.04)), (0, 0, 0))
-for i in range(2):
-    ventola(f"VentolaTetto{i}", PCC + Vector((-0.03, -0.1 + i * 0.135, PCH / 2 - 0.04)), (0, 0, 0))
-for i in range(3):
-    ventola(f"VentolaLato{i}", PCC + Vector((PCW / 2 - 0.0245, PCD / 2 - 0.075, -0.12 + i * 0.13)), (0, math.pi / 2, 0))
-# striscia LED verticale sul montante (come nelle reference)
-pcbox("PCStrisciaLED", (0.004, 0.004, PCH - 0.07), (-PCW / 2 + 0.018, PCD / 2 - 0.018, 0), M_LED_VENTOLE, bevel=0)
+VERSO_VETRO = (-math.pi / 2, 0, 0)     # asse della ventola verso +y, cioè verso il vetro laterale
+for i in range(3):   # colonna accanto alla scheda madre, sulla parete di fondo, guarda il vetro
+    ventola(f"VentolaLato{i}", pcv(0.128, -PCW / 2 + 0.012 + 0.0135, -0.127 + i * 0.127), VERSO_VETRO)
+for i in range(3):   # sul fondo, soffiano verso l'alto
+    ventola(f"VentolaFondo{i}", pcv(-0.125 + i * 0.125, 0.0, -PCH / 2 + 0.025 + 0.0135), (0, 0, 0))
+for i in range(3):   # sotto il radiatore
+    ventola(f"VentolaTetto{i}", pcv(-0.125 + i * 0.125, -0.02, PCH / 2 - 0.051 - 0.0135), (0, 0, 0))
+# scarico sul retro, in alto
+ventola("VentolaRetro", pcv(-PCL / 2 + 0.012 + 0.0135, -0.02, 0.07), (0, math.pi / 2, 0))
+# strisce LED lungo il bordo basso dei due vetri (come nelle reference)
+pcbox("PCStrisciaLED", (PCL - 0.04, 0.004, 0.004), (0, PCW / 2 - 0.012, -PCH / 2 + 0.03), M_LED_VENTOLE, bevel=0)
+pcbox("PCStrisciaLED2", (0.004, PCW - 0.04, 0.004), (PCL / 2 - 0.012, 0, -PCH / 2 + 0.03), M_LED_VENTOLE, bevel=0)
 
 # ---- mensole sospese in noce con striscia LED sotto
 def mensola(nome, x, z, larg, prof=0.22):
@@ -508,19 +520,17 @@ def importa(nome, pos, rot_z=0.0, scala=1.0, coll=C_DECOR):
 
 importa("potted_plant_04", (-0.4, 0.12, MENSOLA1 + 0.015), rot_z=1.2, scala=0.8)
 importa("desk_lamp_arm_01", (-0.95, 0.12, PIANO), rot_z=math.radians(-30))
-importa("rubber_duck_toy", (0.12, 0.1, MENSOLA1 + 0.015), rot_z=math.radians(200), scala=0.4)
-importa("alarm_clock_01", (0.32, 0.11, MENSOLA1 + 0.015), rot_z=math.radians(185))
 
 # tazza con sottobicchiere e cavi dietro la scrivania
 M_CERAMICA = mat_base("Ceramica", (0.72, 0.68, 0.62), 0.25, coat=0.6)
-cilindro("Sottobicchiere", 0.045, 0.006, (0.42, 0.62, PIANO + 0.003), M_NOCE, C_SCRIVANIA, bevel=0.002)
-cilindro("Tazza", 0.036, 0.085, (0.42, 0.62, PIANO + 0.0485), M_CERAMICA, C_SCRIVANIA, bevel=0.004)
-cilindro("Caffe", 0.032, 0.002, (0.42, 0.62, PIANO + 0.08), mat_base("Caffe", (0.03, 0.012, 0.005), 0.05), C_SCRIVANIA)
-toro("Manico", 0.022, 0.006, (0.46, 0.62, PIANO + 0.05), M_CERAMICA, C_SCRIVANIA, rot=(math.pi / 2, 0, 0))
+cilindro("Sottobicchiere", 0.045, 0.006, (0.5, 0.55, PIANO + 0.003), M_NOCE, C_SCRIVANIA, bevel=0.002)
+cilindro("Tazza", 0.036, 0.085, (0.5, 0.55, PIANO + 0.0485), M_CERAMICA, C_SCRIVANIA, bevel=0.004)
+cilindro("Caffe", 0.032, 0.002, (0.5, 0.55, PIANO + 0.08), mat_base("Caffe", (0.03, 0.012, 0.005), 0.05), C_SCRIVANIA)
+toro("Manico", 0.022, 0.006, (0.54, 0.55, PIANO + 0.05), M_CERAMICA, C_SCRIVANIA, rot=(math.pi / 2, 0, 0))
 M_CAVO = mat_base("Cavo", (0.012, 0.012, 0.012), 0.5)
 tubo("CavoMonitor", [Vector((MON.x, 0.085, MON.z + 0.15)), Vector((MON.x + 0.02, 0.05, PIANO + 0.02)), Vector((MON.x + 0.1, 0.03, PIANO - 0.2)), Vector((MON.x + 0.25, 0.02, 0.0))], 0.003, M_CAVO, C_SCRIVANIA)
 for sx in (-1, 1):
-    tubo(f"CavoCassa{sx}", [Vector((MON.x + sx * 0.45, 0.12, PIANO + 0.12)), Vector((MON.x + sx * 0.4, 0.04, PIANO + 0.01)), Vector((MON.x + sx * 0.3, 0.025, PIANO - 0.3)), Vector((MON.x + sx * 0.15, 0.02, 0.0))], 0.0025, M_CAVO, C_SCRIVANIA)
+    tubo(f"CavoCassa{sx}", [Vector((MON.x + sx * 0.43, 0.12, PIANO + 0.12)), Vector((MON.x + sx * 0.38, 0.04, PIANO + 0.01)), Vector((MON.x + sx * 0.3, 0.025, PIANO - 0.3)), Vector((MON.x + sx * 0.15, 0.02, 0.0))], 0.0025, M_CAVO, C_SCRIVANIA)
 tubo("CavoLampada", [Vector((-0.95, 0.05, PIANO + 0.05)), Vector((-0.93, 0.02, PIANO - 0.1)), Vector((-0.9, 0.02, 0.0))], 0.0025, M_CAVO, C_SCRIVANIA)
 
 
@@ -642,12 +652,12 @@ vasetto("VasoEdera1", Vector((0.08, 0.13, MENSOLA2 + 0.015)), mat=M_VASO_NERO)
 edera("Edera1a", Vector((0.1, 0.2, MENSOLA2 + 0.09)), 0.34, 0.03, 1)
 edera("Edera1b", Vector((0.05, 0.21, MENSOLA2 + 0.08)), 0.24, 0.02, 4)
 edera("Edera1c", Vector((0.13, 0.2, MENSOLA2 + 0.07)), 0.3, 0.03, 9)
-vasetto("VasoEdera2", Vector((0.47, 0.12, MENSOLA1 + 0.015)), r=0.05, h=0.08)
-edera("Edera2a", Vector((0.49, 0.17, MENSOLA1 + 0.08)), 0.48, 0.03, 2)
-edera("Edera2b", Vector((0.45, 0.18, MENSOLA1 + 0.07)), 0.3, 0.025, 6)
+vasetto("VasoEdera2", Vector((0.4, 0.12, MENSOLA1 + 0.015)), r=0.05, h=0.08)
+edera("Edera2a", Vector((0.39, 0.17, MENSOLA1 + 0.08)), 0.36, 0.03, 2)
+edera("Edera2b", Vector((0.37, 0.18, MENSOLA1 + 0.07)), 0.3, 0.025, 6)
 
 # --- cuffie sul supporto (a destra del monitor, nella foto)
-CF = Vector((-0.74, 0.24, PIANO))
+CF = Vector((-0.8, 0.3, PIANO))
 cilindro("SupportoCuffieBase", 0.055, 0.012, CF + Vector((0, 0, 0.006)), M_METALLO_NERO, C_SCRIVANIA, bevel=0.003)
 cilindro("SupportoCuffieAsta", 0.007, 0.25, CF + Vector((0, 0, 0.135)), M_METALLO_NERO, C_SCRIVANIA)
 box("SupportoCuffieTesta", (0.09, 0.03, 0.012), CF + Vector((0, 0, 0.262)), M_METALLO_NERO, C_SCRIVANIA, bevel=0.005)
@@ -655,7 +665,7 @@ bpy.ops.mesh.primitive_torus_add(major_radius=0.085, minor_radius=0.011, locatio
 arco = bpy.context.object; arco.name = "CuffieArchetto"
 bpy.ops.object.mode_set(mode="EDIT")
 bm = bmesh.from_edit_mesh(arco.data)
-for v in [v for v in bm.verts if v.co.y > 0.02]:   # tengo solo la metà superiore (in coordinate locali)
+for v in [v for v in bm.verts if v.co.y < -0.02]:   # tengo solo la metà superiore: la y locale diventa l'alto
     bm.verts.remove(v)
 bmesh.update_edit_mesh(arco.data)
 bpy.ops.object.mode_set(mode="OBJECT")
@@ -666,7 +676,7 @@ for sx in (-1, 1):
     toro(f"CuffiaAnelloOro{sx}", 0.04, 0.002, CF + Vector((sx * 0.103, 0, 0.16)), M_ORO, C_SCRIVANIA, rot=(0, math.pi / 2, 0))
 
 # --- controller bianco sul tappetino
-CT = Vector((-0.4, 0.62, PIANO + 0.006))
+CT = Vector((-0.5, 0.63, PIANO + 0.006))
 ctr = bpy.data.objects.new("Controller", None); C_SCRIVANIA.objects.link(ctr)
 def pz(o): o.parent = ctr; return o
 pz(box("ControllerCorpo", (0.12, 0.06, 0.03), (0, 0, 0.02), M_PLASTICA_BIANCA, C_SCRIVANIA, bevel=0.014, seg=4))
@@ -680,12 +690,43 @@ for i, (dx, dy) in enumerate(((0.045, -0.012), (0.057, 0.0), (0.045, 0.012), (0.
 ctr.location = CT
 ctr.rotation_euler = (0, 0, math.radians(160))
 
+# --- console portatile su un supportino, sulla mensola bassa (forma generica, non un modello reale)
+cons = bpy.data.objects.new("ConsolePortatile", None); C_DECOR.objects.link(cons)
+for o in (box("ConsoleSupportoBase", (0.08, 0.05, 0.008), (0, 0, 0.004), M_PLASTICA_NERA, C_DECOR, bevel=0.002),
+          box("ConsoleSupportoSchiena", (0.06, 0.008, 0.055), (0, -0.016, 0.034), M_PLASTICA_NERA, C_DECOR, bevel=0.002, rot=(0.25, 0, 0))):
+    o.parent = cons
+corpo = bpy.data.objects.new("ConsoleCorpo", None); C_DECOR.objects.link(corpo)
+corpo.parent = cons; corpo.location = (0, 0.004, 0.047); corpo.rotation_euler = (0.25, 0, 0)
+M_SCHERMO_CONSOLE = mat_base("SchermoConsole", (0.012, 0.01, 0.012), 0.08)
+pezzi = [box("ConsoleScocca", (0.17, 0.018, 0.075), (0, 0, 0), M_PLASTICA_BIANCA, C_DECOR, bevel=0.012, seg=3),
+         box("ConsoleSchermo", (0.088, 0.002, 0.052), (0, 0.009, 0.003), M_SCHERMO_CONSOLE, C_DECOR, bevel=0.001),
+         box("ConsoleCroce1", (0.018, 0.004, 0.006), (-0.063, 0.0095, 0.01), M_PLASTICA_NERA, C_DECOR, bevel=0.001),
+         box("ConsoleCroce2", (0.006, 0.004, 0.018), (-0.063, 0.0095, 0.01), M_PLASTICA_NERA, C_DECOR, bevel=0.001)]
+for i, (dx, dz) in enumerate(((0.008, 0), (-0.008, 0), (0, 0.008), (0, -0.008))):
+    pezzi.append(cilindro(f"ConsoleTasto{i}", 0.0035, 0.004, (0.063 + dx, 0.0095, 0.01 + dz),
+                          bpy.data.materials["TastoBorgogna"] if i == 0 else M_PLASTICA_NERA, C_DECOR, rot=(math.pi / 2, 0, 0)))
+for sx in (-1, 1):
+    pezzi.append(cilindro(f"ConsoleStick{sx}", 0.0065, 0.005, (sx * 0.063, 0.01, -0.02), M_PLASTICA_NERA, C_DECOR, rot=(math.pi / 2, 0, 0)))
+for o in pezzi:
+    o.parent = corpo
+cons.location = (0.06, 0.1, MENSOLA1 + 0.015)
+cons.rotation_euler = (0, 0, math.radians(-8))
+
+# --- custodie di videogiochi in piedi (copertine generiche nei colori di Game Hub) e una appoggiata
+colori_custodie = [BORGOGNA, (0.03, 0.03, 0.035), (0.75, 0.70, 0.62), (0.45, 0.3, 0.1), (0.1, 0.12, 0.16)]
+for i, colm in enumerate(colori_custodie):
+    xc = 0.19 + i * 0.0155
+    box(f"Custodia{i}", (0.014, 0.135, 0.19), (xc, 0.105, MENSOLA1 + 0.015 + 0.095), mat_base(f"Custodia{i}", colm, 0.35, coat=0.5), C_DECOR, bevel=0.0015)
+    box(f"CustodiaBanda{i}", (0.0142, 0.004, 0.024), (xc, 0.172, MENSOLA1 + 0.015 + 0.17), M_ORO if i % 2 == 0 else M_PLASTICA_BIANCA, C_DECOR, bevel=0)
+box("CustodiaAppoggiata", (0.014, 0.135, 0.19), (0.295, 0.105, MENSOLA1 + 0.015 + 0.093), mat_base("CustodiaApp", (0.5, 0.1, 0.1), 0.35, coat=0.5), C_DECOR, bevel=0.0015, rot=(0, -0.3, 0))
+
+
 # --- blocchetto di appunti con penna e foglietti adesivi
-box("Blocchetto", (0.1, 0.14, 0.008), (-0.68, 0.6, PIANO + 0.004), M_CARTA, C_SCRIVANIA, bevel=0.001, rot=(0, 0, 0.25))
+box("Blocchetto", (0.1, 0.14, 0.008), (-0.8, 0.6, PIANO + 0.004), M_CARTA, C_SCRIVANIA, bevel=0.001, rot=(0, 0, 0.25))
 for i in range(6):
-    box(f"Riga{i}", (0.07, 0.001, 0.0005), (-0.68 + 0.003 * i, 0.56 + 0.014 * i, PIANO + 0.0085), mat_base("Inchiostro", (0.15, 0.15, 0.2), 0.6), C_SCRIVANIA, bevel=0, rot=(0, 0, 0.25))
-cilindro("Penna", 0.004, 0.13, (-0.62, 0.6, PIANO + 0.012), M_PLASTICA_NERA, C_SCRIVANIA, rot=(math.pi / 2, 0, 0.5))
-box("PostIt", (0.05, 0.05, 0.001), (0.14, 0.1, PIANO + 0.25), mat_base("PostItGiallo", (0.85, 0.66, 0.2), 0.8), C_SCRIVANIA, bevel=0, rot=(math.pi / 2, 0, 0.06))
+    box(f"Riga{i}", (0.07, 0.001, 0.0005), (-0.8 + 0.003 * i, 0.56 + 0.014 * i, PIANO + 0.0085), mat_base("Inchiostro", (0.15, 0.15, 0.2), 0.6), C_SCRIVANIA, bevel=0, rot=(0, 0, 0.25))
+cilindro("Penna", 0.004, 0.13, (-0.74, 0.6, PIANO + 0.012), M_PLASTICA_NERA, C_SCRIVANIA, rot=(math.pi / 2, 0, 0.5))
+box("PostIt", (0.05, 0.05, 0.001), (0.04, 0.1, PIANO + 0.25), mat_base("PostItGiallo", (0.85, 0.66, 0.2), 0.8), C_SCRIVANIA, bevel=0, rot=(math.pi / 2, 0, 0.06))
 
 # --- collezionabili sulla mensola alta (figure stilizzate, non personaggi reali)
 def figura(nome, pos, corpo, testa, accento, rot=0.0):
@@ -697,7 +738,7 @@ def figura(nome, pos, corpo, testa, accento, rot=0.0):
         o.parent = r
     r.location = pos; r.rotation_euler = (0, 0, rot + math.pi)
 figura("Figura1", (-0.76, 0.12, MENSOLA2 + 0.015), (0.04, 0.04, 0.045), (0.75, 0.6, 0.5), BORGOGNA, 0.2)
-figura("Figura2", (-0.02, 0.12, MENSOLA1 + 0.015), (0.42, 0.04, 0.06), (0.8, 0.66, 0.55), (0.03, 0.03, 0.03), -0.25)
+figura("Figura2", (-0.1, 0.12, MENSOLA1 + 0.015), (0.42, 0.04, 0.06), (0.8, 0.66, 0.55), (0.03, 0.03, 0.03), -0.25)
 # pila di libri orizzontali sulla mensola alta
 for i, colm in enumerate(((0.08, 0.08, 0.09), (0.55, 0.47, 0.36), (0.36, 0.05, 0.07))):
     box(f"LibroPila{i}", (0.16 - i * 0.01, 0.12, 0.025), (-0.52, 0.1, MENSOLA2 + 0.028 + i * 0.026), mat_base(f"LibroPila{i}", colm, 0.7), C_DECOR, bevel=0.002, rot=(0, 0, 0.05 * i))
@@ -765,8 +806,10 @@ luce("LuceLampada", "SPOT", Vector((-0.864, 0.274, 1.439)) + DIR_LAMPADA * 0.03,
      rot=DIR_LAMPADA.to_track_quat("-Z", "Y").to_euler(),
      spot_size=math.radians(70), spot_blend=0.6, shadow_soft_size=0.03)
 # dentro il PC
-lpc = luce("LucePC", "AREA", PCC + Vector((-0.02, 0.0, PCH / 2 - 0.07)), 9, (1.0, 0.92, 0.88), rot=(0, 0, 0), size=0.2, size_y=0.3)
-lpc2 = luce("LucePCBasso", "AREA", PCC + Vector((-0.02, 0.0, -PCH / 2 + 0.07)), 5, (1.0, 0.92, 0.88), rot=(math.pi, 0, 0), size=0.2, size_y=0.3)
+lpc = luce("LucePC", "AREA", pcv(0, 0.04, 0.145), 9, (1.0, 0.92, 0.88), rot=(0, 0, 0), size=0.3, size_y=0.12)
+lpc2 = luce("LucePCBasso", "AREA", pcv(0, 0.04, -0.17), 5, (1.0, 0.92, 0.88), rot=(math.pi, 0, 0), size=0.3, size_y=0.12)
+# striscia LED dietro al monitor: alone sul muro (nel sito prende il colore dei LED)
+luce("LuceMonitorRetro", "AREA", (MON.x, 0.09, CENTRO_SCHERMO.z + 0.02), 3, (1.0, 0.07, 0.13), rot=(-math.pi / 2, 0, 0), shape="RECTANGLE", size=0.42, size_y=0.2)
 # esagoni
 luce("LuceEsagoni", "AREA", (MURO_DX - 0.05, 0.45, 1.8), 3, (1.0, 0.6, 0.36), rot=(0, math.radians(-90), 0), shape="RECTANGLE", size=0.4, size_y=0.6)
 # riempimento molto morbido: lampada da soffitto spenta, solo un po' di luce di stanza
