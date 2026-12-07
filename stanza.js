@@ -345,7 +345,7 @@ function aggiornaCamera(t) {
 // ---------- Oggetti con cui si può interagire ----------
 // posizioni prese dalla scena di Blender (in metri, assi di three.js)
 const LAMPADA = new THREE.Sphere(new THREE.Vector3(-0.89, 1.42, -0.22), 0.11);
-const PC = new THREE.Box3(new THREE.Vector3(0.51, 0.77, -0.56), new THREE.Vector3(0.81, 1.24, -0.12));
+const PC = new THREE.Box3(new THREE.Vector3(0.42, 0.75, -0.335), new THREE.Vector3(0.82, 1.24, -0.075));
 const raggio = new THREE.Raycaster();
 const puntoNdc = new THREE.Vector2();
 function bersaglio(x, y) {

@@ -14,7 +14,7 @@ def escluso(n):
     return (n in ("Schermo", "ScrittaTitolo", "QuadratinoOro", "CampoPassword")
             or n.startswith("Mirino") or n.startswith("PCVetro") or n.endswith("_Poster"))
 
-LUCI_LED = ("LuceMensola1", "LuceMensola2", "LuceEsagoni")
+LUCI_LED = ("LuceMensola1", "LuceMensola2", "LuceMensola1Su", "LuceMensola2Su", "LuceScrivaniaRetro", "LuceEsagoni", "LuceMonitorRetro")
 MAT_LED = ("LED_Accento", "Esagoni")
 
 def gruppo_di(o):
