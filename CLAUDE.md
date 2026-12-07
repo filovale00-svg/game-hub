@@ -123,6 +123,7 @@ Aggiungere qui ogni nuova decisione, con data, in fondo alla tabella. Le discuss
 | 2026-12-06 | In prova sul ramo `grafica/stanza-gaming`: gaming room 3D all'ingresso (Three.js da CDN, `stanza.js`), personalizzabile e salvata solo nel browser di chi visita. Da approvare con Filippo per il peso della libreria. |
 | 2026-12-06 | La stanza dell'ingresso si costruisce in Blender (modelli e materiali CC0 di Poly Haven) e si "cuoce": nel sito arrivano solo il modello compresso e le immagini con la luce, nella cartella `stanza/`. Accesso con password finta e mostrata a schermo. |
 | 2026-12-06 | La luce della stanza segue l'ora del dispositivo (giorno, pomeriggio, sera, notte) mescolando strati cotti, senza calcoli di luce nel browser. Per le animazioni del sito resta solo GSAP: Motion e Anime.js farebbero le stesse cose (doppioni), KokonutUI è per React e il sito non lo usa. |
+| 2026-12-07 | Cambia la regola del 2026-12-06: plugin e librerie che fanno cose simili (GSAP, Motion, anime.js, Kokonut UI, frontend-design) possono convivere. Per ogni richiesta si prepara un'opzione per ciascuno oppure si sceglie quello che rende meglio, mai due insieme sulla stessa cosa. Le librerie si caricano da CDN e solo dove servono. Kokonut UI (React) non si installa: i suoi componenti si usano come modello e si rifanno in HTML, CSS e JavaScript. unslop serve solo per controllare l'impaginazione. |
 
 ## Cosa vogliamo costruire, in ordine
 1. Archivio base: giochi giocati, da provare, link e immagini (fatto in versione iniziale).

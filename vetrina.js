@@ -271,12 +271,27 @@
       s.setAttribute("aria-current", k === i ? "true" : "false");
     });
     const gm = scelti[i];
+    mettiLargo(strisce[i], gm);
     window.GameHubEffetti?.sfondoPredefinito(gm.poster);
     cambiaLuce(gm);
     precarica(gm);
     if (cambio && !subito) animaTesto(strisce[i]);
     if (cambio && subito && anima()) setTimeout(() => animaTesto(strisce[i]), 350);
     avviaTempo();
+  }
+
+  // Sulla striscia aperta mettiamo l'immagine larga di Steam (library_hero): è fatta per
+  // i banner, quindi resta nitida e ben inquadrata. Se non c'è, resta la copertina verticale.
+  function mettiLargo(striscia, gm) {
+    if (!gm.sfondo || striscia.querySelector(".striscia-largo")) return;
+    const img = new Image();
+    img.className = "striscia-largo";
+    img.alt = "";
+    img.decoding = "async";
+    img.onload = () => img.classList.add("pronta");
+    img.onerror = () => img.remove();
+    img.src = gm.sfondo;
+    (striscia.querySelector("img") || striscia.firstChild)?.after(img);
   }
 
   // Prossimo gioco a caso (mai lo stesso di adesso)

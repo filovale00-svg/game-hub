@@ -393,10 +393,37 @@
         s = { x: g.quickTo(b, "x", { duration: 0.5, ease: "power3.out" }), y: g.quickTo(b, "y", { duration: 0.5, ease: "power3.out" }), attivo: false };
         spinte.set(b, s);
       }
+      // L'anello di luce del dado guarda verso il cursore (0° = in alto, in senso orario)
+      if (b.classList.contains("bottone-dado")) b.style.setProperty("--ang", `${(Math.atan2(dx, -dy) * 180 / Math.PI).toFixed(1)}deg`);
       if (dentro) { s.x(dx * 0.22); s.y(dy * 0.28); s.attivo = true; }
       else if (s.attivo) { s.attivo = false; g.to(b, { x: 0, y: 0, duration: 0.7, ease: "elastic.out(1, 0.45)", overwrite: "auto" }); }
     }
   }
+  // Quando tiri il dado l'anello gira insieme alla ruota della vetrina:
+  // parte veloce, continua finché la ruota gira (il bottone resta "disabled") e rallenta con lei
+  document.addEventListener("click", e => {
+    const dado = e.target.closest?.(".bottone-dado");
+    if (!g || !dado || calma.matches || dado.classList.contains("lancio")) return;
+    const giro = { a: 0 };
+    const scrivi = () => dado.style.setProperty("--giro", `${giro.a.toFixed(1)}deg`);
+    dado.classList.add("lancio");
+    const corsa = g.to(giro, { a: "+=360", duration: 0.55, ease: "none", repeat: -1, onUpdate: scrivi });
+    g.fromTo(corsa, { timeScale: 0.2 }, { timeScale: 1, duration: 0.35, ease: "power2.out" });
+    const ferma = () => {
+      corsa.kill();
+      // si ferma al giro intero successivo, così l'arco torna dov'era senza scatti
+      // la frenata parte alla stessa velocità della corsa (power3.out parte a 3 × distanza / durata)
+      const arrivo = Math.ceil((giro.a + 180) / 360) * 360;
+      g.to(giro, {
+        a: arrivo, duration: (3 * (arrivo - giro.a)) / (360 / 0.55), ease: "power3.out", onUpdate: scrivi,
+        onComplete: () => { dado.classList.remove("lancio"); dado.style.removeProperty("--giro"); },
+      });
+    };
+    // la vetrina riabilita il bottone quando la ruota si ferma
+    const guarda = new MutationObserver(() => { if (!dado.disabled) { guarda.disconnect(); ferma(); } });
+    guarda.observe(dado, { attributes: true, attributeFilter: ["disabled"] });
+    setTimeout(() => { if (!dado.disabled && dado.classList.contains("lancio") && corsa.isActive()) { guarda.disconnect(); ferma(); } }, 120);
+  });
   if (g && mouse.matches) {
     document.addEventListener("pointermove", e => {
       if (e.pointerType !== "mouse" || calma.matches || document.documentElement.classList.contains("con-stanza")) return;
