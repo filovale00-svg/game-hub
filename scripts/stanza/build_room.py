@@ -375,14 +375,15 @@ def ventola(nome, centro, rot, d=0.12):
         metti(pa, C_PC)
     return fr
 
-# tre ventole sul fondo (soffiano verso l'alto), due sul tetto e tre in colonna subito dietro
-# il vetro laterale: guardano verso il centro della scrivania, cioè verso il monitor
+# tre ventole sul fondo, spostate verso il lato esterno e il davanti (soffiano verso l'alto),
+# due sul tetto e tre in colonna sul fianco sinistro, dentro il case: guardano verso il centro
+# della scrivania, cioè verso il monitor, e si vedono attraverso il vetro laterale
 for i in range(3):
-    ventola(f"VentolaFondo{i}", PCC + Vector((-0.03, -0.14 + i * 0.135, -PCH / 2 + 0.04)), (0, 0, 0))
+    ventola(f"VentolaFondo{i}", PCC + Vector((0.055, -0.13 + i * 0.135, -PCH / 2 + 0.04)), (0, 0, 0))
 for i in range(2):
     ventola(f"VentolaTetto{i}", PCC + Vector((-0.03, -0.1 + i * 0.135, PCH / 2 - 0.04)), (0, 0, 0))
 for i in range(3):
-    ventola(f"VentolaLato{i}", PCC + Vector((-PCW / 2 + 0.022, 0.06, -0.13 + i * 0.13)), (0, math.pi / 2, 0))
+    ventola(f"VentolaLato{i}", PCC + Vector((PCW / 2 - 0.0245, PCD / 2 - 0.075, -0.12 + i * 0.13)), (0, math.pi / 2, 0))
 # striscia LED verticale sul montante (come nelle reference)
 pcbox("PCStrisciaLED", (0.004, 0.004, PCH - 0.07), (-PCW / 2 + 0.018, PCD / 2 - 0.018, 0), M_LED_VENTOLE, bevel=0)
 
